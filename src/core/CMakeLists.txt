@@ -6,6 +6,8 @@ qt_add_library(cabinet_core STATIC
     money/DecimalInput.cpp
     licensing/License.h
     licensing/License.cpp
+    domain/Patient.h
+    domain/Patient.cpp
 )
 
 target_include_directories(cabinet_core PUBLIC "${PROJECT_SOURCE_DIR}/src")

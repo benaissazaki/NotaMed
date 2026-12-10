@@ -1,3 +1,4 @@
 cabinet_add_test(tst_decimal_input SOURCES tst_decimal_input.cpp LIBS cabinet_core)
 cabinet_add_test(tst_search_normalizer SOURCES tst_search_normalizer.cpp LIBS cabinet_core)
 cabinet_add_test(tst_license SOURCES tst_license.cpp LIBS cabinet_core)
+cabinet_add_test(tst_patient SOURCES tst_patient.cpp LIBS cabinet_core)

@@ -9,3 +9,7 @@ set_tests_properties(tst_app PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=offscreen")
 cabinet_add_test(tst_license_manager
     SOURCES tst_license_manager.cpp TestEnvironment.h
     LIBS cabinet_appmodule ${cabinet_qml_plugins})
+
+cabinet_add_test(tst_patient_form
+    SOURCES tst_patient_form.cpp TestEnvironment.h
+    LIBS cabinet_appmodule ${cabinet_qml_plugins})

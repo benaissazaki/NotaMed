@@ -1,6 +1,7 @@
 #pragma once
 
 #include "LicenseManager.h"
+#include "data/repositories/PatientRepository.h"
 
 #include <QObject>
 #include <QString>
@@ -49,16 +50,22 @@ public:
 
     [[nodiscard]] LicenseManager* license() { return &m_license; }
 
+    [[nodiscard]] data::PatientRepository& patients() { return m_patients; }
+    // Call after any change to patients, so lists refresh.
+    void notifyPatientsChanged() { emit patientsChanged(); }
+
     [[nodiscard]] bool onboarded() const;
     Q_INVOKABLE void completeOnboarding();
 
 signals:
     void onboardedChanged();
+    void patientsChanged();
 
 private:
     data::Database& m_db;
     QString m_filesDirectory;
     LicenseManager m_license;
+    data::PatientRepository m_patients;
 };
 
 } // namespace cabinet::app

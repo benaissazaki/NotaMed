@@ -9,6 +9,8 @@ qt_add_qml_module(cabinet_appmodule
         pages/DashboardPage.qml
         pages/LicenseSection.qml
         pages/OnboardingPage.qml
+        pages/PatientDetail.qml
+        pages/PatientsPage.qml
         pages/SettingsPage.qml
         pages/Sidebar.qml
         pages/WelcomePage.qml
@@ -21,12 +23,17 @@ qt_add_qml_module(cabinet_appmodule
         controllers/LicenseManager.h
         controllers/LicenseManager.cpp
         controllers/PreviewFiles.h
+        controllers/PatientFormController.h
+        controllers/PatientFormController.cpp
+        models/PatientListModel.h
+        models/PatientListModel.cpp
 )
 
 # Headers are included by file name from generated QML type registration code.
 target_include_directories(cabinet_appmodule PUBLIC
     "${CMAKE_CURRENT_SOURCE_DIR}"
     "${CMAKE_CURRENT_SOURCE_DIR}/controllers"
+    "${CMAKE_CURRENT_SOURCE_DIR}/models"
 )
 
 target_link_libraries(cabinet_appmodule

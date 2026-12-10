@@ -1,5 +1,7 @@
 #include "AppServices.h"
 
+#include "data/Database.h"
+
 #include <QCoreApplication>
 #include <QQmlEngine>
 #include <QSettings>
@@ -23,6 +25,7 @@ AppServices::AppServices(data::Database& db, QString filesDirectory, QByteArray 
     , m_filesDirectory(std::move(filesDirectory))
     , m_license(db, m_filesDirectory, QCoreApplication::applicationName(),
                 std::move(licensePublicKey), QSysInfo::machineUniqueId())
+    , m_patients(db.connection())
 {
 }
 

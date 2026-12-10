@@ -62,11 +62,19 @@ private:
 
     void setLanguage(const QString& code)
     {
-        auto* language =
-            m_engine->singletonInstance<cabinet::app::LanguageManager*>("Cabinet.App", "LanguageManager");
+        auto* language = m_engine->singletonInstance<cabinet::app::LanguageManager*>(
+            "Cabinet.App", "LanguageManager");
         QVERIFY(language);
         language->setLanguage(code);
         QTest::qWait(100);
+    }
+
+    // Types `text` (ASCII) into the window, key by key.
+    void type(const char* text)
+    {
+        for (const char* c = text; *c != 0; ++c) {
+            QTest::keyClick(window(), *c);
+        }
     }
 
     void setDark(bool dark)
@@ -136,8 +144,8 @@ private slots:
         QTest::qWait(500);
         QVERIFY(m_env->services->onboarded());
         QVERIFY(findPage("AppShell"));
-        QVERIFY(findPage("DashboardPage"));
-        screenshot(language + QStringLiteral("-3-dashboard"));
+        QVERIFY(findPage("PatientsPage"));
+        screenshot(language + QStringLiteral("-3-patients"));
     }
 
     void shell_data() { languages(); }
@@ -168,6 +176,91 @@ private slots:
         shell->setProperty("section", QStringLiteral("dashboard"));
         QTest::qWait(300);
         screenshot(language + QStringLiteral("-6-dashboard-narrow"));
+    }
+
+    void patients()
+    {
+        m_env->services->completeOnboarding();
+        cabinet::core::Patient p;
+        p.lastName = QStringLiteral("Benali");
+        p.firstName = QStringLiteral("Fatima");
+        p.birthDate = QDate(1950, 3, 12);
+        p.phone = QStringLiteral("0555 12 34 56");
+        p.insertionDate = QDate(2024, 1, 15);
+        const QString id = m_env->services->patients().create(p).id.toString(QUuid::WithoutBraces);
+        p.lastName = QStringLiteral("Zerrouki");
+        p.firstName = QStringLiteral("Amine");
+        p.birthDate = {};
+        m_env->services->patients().create(p);
+
+        start();
+        QObject* page = findPage("PatientsPage"); // the first section
+        QVERIFY(page);
+        QTest::qWait(300);
+        screenshot(QStringLiteral("fr-10-patients"));
+
+        QVERIFY(QMetaObject::invokeMethod(page, "select", Q_ARG(QVariant, id)));
+        QTest::qWait(300);
+        QVERIFY(findPage("PatientDetail"));
+        screenshot(QStringLiteral("fr-11-patient"));
+
+        QVERIFY(QMetaObject::invokeMethod(page, "startNew"));
+        QTest::qWait(300);
+        screenshot(QStringLiteral("fr-12-new-patient"));
+    }
+
+    // The keyboard path a doctor takes: type a name, Enter, Esc; and nothing typed after
+    // closing a file lands in it.
+    void patientsByKeyboard()
+    {
+        m_env->services->completeOnboarding();
+        cabinet::core::Patient p;
+        p.lastName = QStringLiteral("Benali");
+        p.firstName = QStringLiteral("Fatima");
+        p.insertionDate = QDate::currentDate();
+        m_env->services->patients().create(p);
+        p.lastName = QStringLiteral("Zerrouki");
+        p.firstName = QStringLiteral("Amine");
+        m_env->services->patients().create(p);
+
+        start();
+        QObject* shell = findPage("AppShell");
+        QObject* page = findPage("PatientsPage");
+        QVERIFY(page);
+        QTest::qWait(100);
+
+        // The search has the focus: typing filters, Enter opens the first patient found.
+        type("zerr");
+        QTest::keyClick(window(), Qt::Key_Return);
+        QTest::qWait(100);
+        QVERIFY(page->property("showingDetail").toBool());
+        QVERIFY(findPage("PatientDetail"));
+
+        // Esc closes the file, a second Esc clears the search.
+        QTest::keyClick(window(), Qt::Key_Escape);
+        QTest::qWait(100);
+        QVERIFY(!page->property("showingDetail").toBool());
+        QTest::keyClick(window(), Qt::Key_Escape);
+
+        // Ctrl+N, then Esc: what is typed next goes to the search, not the closed form.
+        QTest::keyClick(window(), Qt::Key_N, Qt::ControlModifier);
+        QTest::qWait(100);
+        QVERIFY(page->property("showingDetail").toBool());
+        QTest::keyClick(window(), Qt::Key_Escape);
+        QTest::qWait(100);
+        QVERIFY(!page->property("showingDetail").toBool());
+        type("ben");
+        QVERIFY(!shell->property("hasUnsavedChanges").toBool());
+
+        // Down enters the list, Enter opens the selected patient.
+        QTest::keyClick(window(), Qt::Key_Down);
+        QTest::keyClick(window(), Qt::Key_Return);
+        QTest::qWait(100);
+        QVERIFY(page->property("showingDetail").toBool());
+        QCOMPARE(page->property("selectedId").toString(), m_env->services->patients()
+                                                              .list(QStringLiteral("benali"))
+                                                              .front()
+                                                              .id.toString(QUuid::WithoutBraces));
     }
 
     void licensing_data() { languages(); }
@@ -213,10 +306,11 @@ private slots:
     {
         m_env->services->completeOnboarding();
         start();
-        auto* language =
-            m_engine->singletonInstance<cabinet::app::LanguageManager*>("Cabinet.App", "LanguageManager");
+        auto* language = m_engine->singletonInstance<cabinet::app::LanguageManager*>(
+            "Cabinet.App", "LanguageManager");
         QCOMPARE(language->language(), QStringLiteral("fr"));
-        QCOMPARE(cabinet::app::LanguageManager::supportedLanguages(), QStringList{QStringLiteral("fr")});
+        QCOMPARE(cabinet::app::LanguageManager::supportedLanguages(),
+                 QStringList{QStringLiteral("fr")});
         QCOMPARE(QGuiApplication::layoutDirection(), Qt::LeftToRight);
         QCOMPARE(QLocale().language(), QLocale::French);
     }

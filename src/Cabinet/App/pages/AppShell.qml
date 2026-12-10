@@ -13,9 +13,10 @@ Page {
     id: shell
 
     // A key of `sections`.
-    property string section: "dashboard"
+    property string section: "patients"
 
     readonly property var sections: [
+        { key: "patients", icon: "clients", title: qsTr("Patients") },
         { key: "dashboard", icon: "dashboard", title: qsTr("Dashboard") },
         { key: "settings", icon: "settings", title: qsTr("Settings") }
     ]
@@ -95,7 +96,9 @@ Page {
                 id: content
                 Layout.fillWidth: true
                 Layout.fillHeight: true
-                sourceComponent: shell.section === "settings" ? settingsPage : dashboardPage
+                sourceComponent: shell.section === "patients" ? patientsPage
+                               : shell.section === "settings" ? settingsPage
+                               : dashboardPage
             }
         }
     }
@@ -103,6 +106,11 @@ Page {
     Component {
         id: dashboardPage
         DashboardPage {}
+    }
+
+    Component {
+        id: patientsPage
+        PatientsPage {}
     }
 
     Component {
