@@ -8,6 +8,8 @@ qt_add_qml_module(cabinet_appmodule
         pages/AppShell.qml
         pages/DashboardPage.qml
         pages/LicenseSection.qml
+        pages/MedicationDialog.qml
+        pages/MedicationsPage.qml
         pages/OnboardingPage.qml
         pages/PatientDetail.qml
         pages/PatientsPage.qml
@@ -27,6 +29,10 @@ qt_add_qml_module(cabinet_appmodule
         controllers/PatientFormController.cpp
         models/PatientListModel.h
         models/PatientListModel.cpp
+        controllers/MedicationFormController.h
+        controllers/MedicationFormController.cpp
+        models/MedicationListModel.h
+        models/MedicationListModel.cpp
 )
 
 # Headers are included by file name from generated QML type registration code.

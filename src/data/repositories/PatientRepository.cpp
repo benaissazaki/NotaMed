@@ -61,17 +61,10 @@ std::vector<Patient> PatientRepository::list(const QString& search) const
 {
     return detail::guarded([&] {
         const QStringList words = core::searchWords(search);
-        std::string query = std::string("SELECT ") + kColumns + " FROM patient";
-        for (qsizetype i = 0; i < words.size(); ++i) {
-            query += i == 0 ? " WHERE " : " AND ";
-            query += "instr(search_text, ?) > 0";
-        }
-        query += " ORDER BY search_text";
-
-        SQLite::Statement statement(m_db, query);
-        for (qsizetype i = 0; i < words.size(); ++i) {
-            statement.bind(static_cast<int>(i) + 1, sql::toSql(words.at(i)));
-        }
+        SQLite::Statement statement(m_db, std::string("SELECT ") + kColumns + " FROM patient" +
+                                              detail::searchCondition(words) +
+                                              " ORDER BY search_text");
+        detail::bindWords(statement, words);
         std::vector<Patient> patients;
         while (statement.executeStep()) {
             patients.push_back(read(statement));

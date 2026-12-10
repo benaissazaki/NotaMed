@@ -263,6 +263,79 @@ private slots:
                                                               .id.toString(QUuid::WithoutBraces));
     }
 
+    // Adding, renaming and deleting medications, by keyboard as a doctor would.
+    void medications()
+    {
+        m_env->services->completeOnboarding();
+        cabinet::core::Medication m;
+        m.name = QStringLiteral("Spasfon");
+        m_env->services->medications().create(m);
+        m.name = QStringLiteral("Augmentin 1 g");
+        m_env->services->medications().create(m);
+        m.name = QStringLiteral("Amoxicilline 500 mg");
+        m_env->services->medications().create(m);
+        m.name = QStringLiteral("Smecta");
+        m_env->services->medications().create(m);
+        m.name = QStringLiteral("Ventoline");
+        m_env->services->medications().create(m);
+
+        start();
+        QObject* shell = findPage("AppShell");
+        QVERIFY(QMetaObject::invokeMethod(shell, "navigate",
+                                          Q_ARG(QVariant, QStringLiteral("medications"))));
+        QTest::qWait(300);
+        QVERIFY(findPage("MedicationsPage"));
+        screenshot(QStringLiteral("fr-13-medications"));
+
+        // Down enters the list, Up at the top goes back to the search.
+        QTest::keyClick(window(), Qt::Key_Down);
+        QTest::keyClick(window(), Qt::Key_Down);
+        QTest::qWait(100);
+        screenshot(QStringLiteral("fr-13-medications-keyboard"));
+        QTest::keyClick(window(), Qt::Key_Up);
+        QTest::keyClick(window(), Qt::Key_Up);
+
+        // A name that is not in the list: Enter offers to add it, Enter again saves it.
+        type("doliprane");
+        QTest::keyClick(window(), Qt::Key_Return);
+        QTest::qWait(300);
+        screenshot(QStringLiteral("fr-14-new-medication"));
+        QTest::keyClick(window(), Qt::Key_Return);
+        QTest::qWait(300);
+        auto names = [this] {
+            QStringList list;
+            for (const auto& medication : m_env->services->medications().list()) {
+                list << medication.name;
+            }
+            return list;
+        };
+        QCOMPARE(names(), (QStringList{"Amoxicilline 500 mg", "Augmentin 1 g", "doliprane",
+                                       "Smecta", "Spasfon", "Ventoline"}));
+
+        // Found now: Enter opens it; renaming it takes Ctrl+A, the new name and Enter.
+        QTest::keyClick(window(), Qt::Key_Return);
+        QTest::qWait(300);
+        QTest::keyClick(window(), Qt::Key_A, Qt::ControlModifier);
+        type("Doliprane 1000");
+        QTest::keyClick(window(), Qt::Key_Return);
+        QTest::qWait(300);
+        QCOMPARE(names(), (QStringList{"Amoxicilline 500 mg", "Augmentin 1 g", "Doliprane 1000",
+                                       "Smecta", "Spasfon", "Ventoline"}));
+
+        // Esc closes the dialog without saving, then clears the search.
+        QTest::keyClick(window(), Qt::Key_Return);
+        QTest::qWait(300);
+        type("xyz");
+        QTest::keyClick(window(), Qt::Key_Escape);
+        QTest::qWait(300);
+        QCOMPARE(names(), (QStringList{"Amoxicilline 500 mg", "Augmentin 1 g", "Doliprane 1000",
+                                       "Smecta", "Spasfon", "Ventoline"}));
+        QTest::keyClick(window(), Qt::Key_Escape);
+        QTest::qWait(100);
+        QObject* page = findPage("MedicationsPage");
+        QCOMPARE(page->property("searchText").toString(), QString());
+    }
+
     void licensing_data() { languages(); }
 
     void licensing()

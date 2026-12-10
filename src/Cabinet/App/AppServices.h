@@ -1,6 +1,7 @@
 #pragma once
 
 #include "LicenseManager.h"
+#include "data/repositories/MedicationRepository.h"
 #include "data/repositories/PatientRepository.h"
 
 #include <QObject>
@@ -54,18 +55,24 @@ public:
     // Call after any change to patients, so lists refresh.
     void notifyPatientsChanged() { emit patientsChanged(); }
 
+    [[nodiscard]] data::MedicationRepository& medications() { return m_medications; }
+    // Call after any change to medications, so lists refresh.
+    void notifyMedicationsChanged() { emit medicationsChanged(); }
+
     [[nodiscard]] bool onboarded() const;
     Q_INVOKABLE void completeOnboarding();
 
 signals:
     void onboardedChanged();
     void patientsChanged();
+    void medicationsChanged();
 
 private:
     data::Database& m_db;
     QString m_filesDirectory;
     LicenseManager m_license;
     data::PatientRepository m_patients;
+    data::MedicationRepository m_medications;
 };
 
 } // namespace cabinet::app

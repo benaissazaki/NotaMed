@@ -1,0 +1,129 @@
+#include "data/repositories/MedicationRepository.h"
+
+#include "core/text/SearchNormalizer.h"
+#include "data/repositories/RepositorySupport.h"
+
+#include <SQLiteCpp/Database.h>
+#include <SQLiteCpp/Statement.h>
+
+namespace cabinet::data {
+
+using core::Medication;
+
+namespace {
+
+constexpr auto kColumns = "id, name, created_at, updated_at";
+
+Medication read(const SQLite::Statement& row)
+{
+    Medication m;
+    m.id = sql::toUuid(row.getColumn(0));
+    m.name = sql::toQString(row.getColumn(1));
+    m.createdAt = sql::toDateTime(row.getColumn(2));
+    m.updatedAt = sql::toDateTime(row.getColumn(3));
+    return m;
+}
+
+} // namespace
+
+MedicationRepository::MedicationRepository(SQLite::Database& db)
+    : m_db(db)
+{
+}
+
+std::vector<Medication> MedicationRepository::list(const QString& search) const
+{
+    return detail::guarded([&] {
+        const QStringList words = core::normalizeForSearch(search).split(u' ', Qt::SkipEmptyParts);
+        SQLite::Statement statement(m_db, std::string("SELECT ") + kColumns + " FROM medication" +
+                                              detail::searchCondition(words) +
+                                              " ORDER BY search_text");
+        detail::bindWords(statement, words);
+        std::vector<Medication> medications;
+        while (statement.executeStep()) {
+            medications.push_back(read(statement));
+        }
+        return medications;
+    });
+}
+
+std::optional<Medication> MedicationRepository::findById(const QUuid& id) const
+{
+    return detail::guarded([&]() -> std::optional<Medication> {
+        SQLite::Statement statement(m_db, std::string("SELECT ") + kColumns +
+                                              " FROM medication WHERE id = ?");
+        statement.bind(1, sql::toSql(id));
+        if (!statement.executeStep()) {
+            return std::nullopt;
+        }
+        return read(statement);
+    });
+}
+
+Medication MedicationRepository::create(const Medication& input)
+{
+    Medication m = checked(input);
+    return detail::guarded([&] {
+        m.id = QUuid::createUuidV7();
+        m.createdAt = QDateTime::currentDateTimeUtc();
+        SQLite::Statement statement(m_db,
+                                    "INSERT INTO medication (id, name, search_text, created_at, "
+                                    "updated_at) VALUES (?, ?, ?, ?, ?)");
+        statement.bind(1, sql::toSql(m.id));
+        statement.bind(2, sql::toSql(m.name));
+        statement.bind(3, sql::toSql(core::searchText(m)));
+        statement.bind(4, sql::toSql(m.createdAt));
+        statement.bind(5, sql::toSql(m.createdAt));
+        statement.exec();
+        return *findById(m.id);
+    });
+}
+
+Medication MedicationRepository::update(const Medication& input)
+{
+    const Medication m = checked(input);
+    return detail::guarded([&] {
+        SQLite::Statement statement(
+            m_db, "UPDATE medication SET name = ?, search_text = ?, updated_at = ? WHERE id = ?");
+        statement.bind(1, sql::toSql(m.name));
+        statement.bind(2, sql::toSql(core::searchText(m)));
+        statement.bind(3, sql::toSql(QDateTime::currentDateTimeUtc()));
+        statement.bind(4, sql::toSql(m.id));
+        if (statement.exec() == 0) {
+            throw NotFoundError("No such medication");
+        }
+        return *findById(m.id);
+    });
+}
+
+void MedicationRepository::remove(const QUuid& id)
+{
+    detail::guarded([&] {
+        SQLite::Statement statement(m_db, "DELETE FROM medication WHERE id = ?");
+        statement.bind(1, sql::toSql(id));
+        if (statement.exec() == 0) {
+            throw NotFoundError("No such medication");
+        }
+    });
+}
+
+Medication MedicationRepository::checked(const Medication& input) const
+{
+    Medication m = core::normalized(input);
+    if (auto problems = core::validate(m); !problems.empty()) {
+        throw InvalidMedicationError(std::move(problems));
+    }
+    const bool taken = detail::guarded([&] {
+        SQLite::Statement statement(m_db,
+                                    "SELECT 1 FROM medication WHERE search_text = ? AND id <> ?");
+        statement.bind(1, sql::toSql(core::searchText(m)));
+        statement.bind(2, sql::toSql(m.id));
+        return statement.executeStep();
+    });
+    if (taken) {
+        throw InvalidMedicationError({core::MedicationProblem::DuplicateName});
+    }
+    return m;
+}
+
+} // namespace cabinet::data

@@ -17,6 +17,7 @@ Page {
 
     readonly property var sections: [
         { key: "patients", icon: "clients", title: qsTr("Patients") },
+        { key: "medications", icon: "medication", title: qsTr("Medications") },
         { key: "dashboard", icon: "dashboard", title: qsTr("Dashboard") },
         { key: "settings", icon: "settings", title: qsTr("Settings") }
     ]
@@ -97,6 +98,7 @@ Page {
                 Layout.fillWidth: true
                 Layout.fillHeight: true
                 sourceComponent: shell.section === "patients" ? patientsPage
+                               : shell.section === "medications" ? medicationsPage
                                : shell.section === "settings" ? settingsPage
                                : dashboardPage
             }
@@ -111,6 +113,11 @@ Page {
     Component {
         id: patientsPage
         PatientsPage {}
+    }
+
+    Component {
+        id: medicationsPage
+        MedicationsPage {}
     }
 
     Component {

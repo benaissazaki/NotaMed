@@ -10,21 +10,26 @@
     </message>
     <message>
         <location filename="../src/Cabinet/App/pages/AppShell.qml" line="20"/>
+        <source>Medications</source>
+        <translation>Médicaments</translation>
+    </message>
+    <message>
+        <location filename="../src/Cabinet/App/pages/AppShell.qml" line="21"/>
         <source>Dashboard</source>
         <translation>Tableau de bord</translation>
     </message>
     <message>
-        <location filename="../src/Cabinet/App/pages/AppShell.qml" line="21"/>
+        <location filename="../src/Cabinet/App/pages/AppShell.qml" line="22"/>
         <source>Settings</source>
         <translation>Réglages</translation>
     </message>
     <message>
-        <location filename="../src/Cabinet/App/pages/AppShell.qml" line="82"/>
+        <location filename="../src/Cabinet/App/pages/AppShell.qml" line="83"/>
         <source>Read-only: no valid licence. Your data stays available to open, print and export.</source>
-        <translation>Lecture seule : aucune licence valide. Vos données restent consultables, imprimables et exportables.</translation>
+        <translation>Lecture seule&#xa0;: aucune licence valide. Vos données restent consultables, imprimables et exportables.</translation>
     </message>
     <message>
-        <location filename="../src/Cabinet/App/pages/AppShell.qml" line="89"/>
+        <location filename="../src/Cabinet/App/pages/AppShell.qml" line="90"/>
         <source>Enter a licence</source>
         <translation>Saisir une licence</translation>
     </message>
@@ -162,27 +167,27 @@
     <message>
         <location filename="../src/Cabinet/App/pages/LicenseSection.qml" line="26"/>
         <source>No licence: read-only</source>
-        <translation>Pas de licence : lecture seule</translation>
+        <translation>Pas de licence&#xa0;: lecture seule</translation>
     </message>
     <message>
         <location filename="../src/Cabinet/App/pages/LicenseSection.qml" line="27"/>
         <source>Expired: read-only</source>
-        <translation>Expirée : lecture seule</translation>
+        <translation>Expirée&#xa0;: lecture seule</translation>
     </message>
     <message>
         <location filename="../src/Cabinet/App/pages/LicenseSection.qml" line="28"/>
         <source>For another computer: read-only</source>
-        <translation>Pour un autre ordinateur : lecture seule</translation>
+        <translation>Pour un autre ordinateur&#xa0;: lecture seule</translation>
     </message>
     <message>
         <location filename="../src/Cabinet/App/pages/LicenseSection.qml" line="29"/>
         <source>For another application: read-only</source>
-        <translation>Pour une autre application : lecture seule</translation>
+        <translation>Pour une autre application&#xa0;: lecture seule</translation>
     </message>
     <message>
         <location filename="../src/Cabinet/App/pages/LicenseSection.qml" line="30"/>
         <source>Not valid: read-only</source>
-        <translation>Non valide : lecture seule</translation>
+        <translation>Non valide&#xa0;: lecture seule</translation>
     </message>
     <message>
         <location filename="../src/Cabinet/App/pages/LicenseSection.qml" line="36"/>
@@ -300,7 +305,7 @@
     <message>
         <location filename="../src/Cabinet/Components/MasterDetailPage.qml" line="89"/>
         <source>Discard unsaved changes?</source>
-        <translation>Abandonner les modifications non enregistrées ?</translation>
+        <translation>Abandonner les modifications non enregistrées&#xa0;?</translation>
     </message>
     <message>
         <location filename="../src/Cabinet/Components/MasterDetailPage.qml" line="91"/>
@@ -311,6 +316,129 @@
         <location filename="../src/Cabinet/Components/MasterDetailPage.qml" line="92"/>
         <source>Keep editing</source>
         <translation>Continuer la saisie</translation>
+    </message>
+</context>
+<context>
+    <name>MedicationDialog</name>
+    <message>
+        <location filename="../src/Cabinet/App/pages/MedicationDialog.qml" line="47"/>
+        <source>New medication</source>
+        <translation>Nouveau médicament</translation>
+    </message>
+    <message>
+        <location filename="../src/Cabinet/App/pages/MedicationDialog.qml" line="47"/>
+        <source>Edit the medication</source>
+        <translation>Modifier le médicament</translation>
+    </message>
+    <message>
+        <location filename="../src/Cabinet/App/pages/MedicationDialog.qml" line="55"/>
+        <source>Name</source>
+        <translation>Nom</translation>
+    </message>
+    <message>
+        <location filename="../src/Cabinet/App/pages/MedicationDialog.qml" line="56"/>
+        <source>For example: Doliprane 1000 mg</source>
+        <translation>Par exemple&#xa0;: Doliprane 1000 mg</translation>
+    </message>
+    <message>
+        <location filename="../src/Cabinet/App/pages/MedicationDialog.qml" line="94"/>
+        <source>Delete…</source>
+        <translation>Supprimer…</translation>
+    </message>
+    <message>
+        <location filename="../src/Cabinet/App/pages/MedicationDialog.qml" line="99"/>
+        <source>Cancel</source>
+        <translation>Annuler</translation>
+    </message>
+    <message>
+        <location filename="../src/Cabinet/App/pages/MedicationDialog.qml" line="103"/>
+        <source>Save</source>
+        <translation>Enregistrer</translation>
+    </message>
+    <message>
+        <location filename="../src/Cabinet/App/pages/MedicationDialog.qml" line="119"/>
+        <source>Delete “%1” from the list?</source>
+        <translation>Supprimer «&#xa0;%1&#xa0;» de la liste&#xa0;?</translation>
+    </message>
+    <message>
+        <location filename="../src/Cabinet/App/pages/MedicationDialog.qml" line="130"/>
+        <source>Keep it</source>
+        <translation>Le garder</translation>
+    </message>
+    <message>
+        <location filename="../src/Cabinet/App/pages/MedicationDialog.qml" line="134"/>
+        <source>Delete</source>
+        <translation>Supprimer</translation>
+    </message>
+</context>
+<context>
+    <name>MedicationsPage</name>
+    <message>
+        <location filename="../src/Cabinet/App/pages/MedicationsPage.qml" line="77"/>
+        <source>Medications</source>
+        <translation>Médicaments</translation>
+    </message>
+    <message>
+        <location filename="../src/Cabinet/App/pages/MedicationsPage.qml" line="82"/>
+        <location filename="../src/Cabinet/App/pages/MedicationsPage.qml" line="184"/>
+        <source>New medication</source>
+        <translation>Nouveau médicament</translation>
+    </message>
+    <message>
+        <location filename="../src/Cabinet/App/pages/MedicationsPage.qml" line="88"/>
+        <source>Shortcut: Ctrl+N</source>
+        <translation>Raccourci&#xa0;: Ctrl+N</translation>
+    </message>
+    <message>
+        <location filename="../src/Cabinet/App/pages/MedicationsPage.qml" line="95"/>
+        <source>Search a medication</source>
+        <translation>Rechercher un médicament</translation>
+    </message>
+    <message>
+        <location filename="../src/Cabinet/App/pages/MedicationsPage.qml" line="108"/>
+        <source>Shortcut: Ctrl+F</source>
+        <translation>Raccourci&#xa0;: Ctrl+F</translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../src/Cabinet/App/pages/MedicationsPage.qml" line="115"/>
+        <source>%n medication(s) found</source>
+        <translation>
+            <numerusform>%n médicament trouvé</numerusform>
+            <numerusform>%n médicaments trouvés</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../src/Cabinet/App/pages/MedicationsPage.qml" line="116"/>
+        <source>%n medication(s)</source>
+        <translation>
+            <numerusform>%n médicament</numerusform>
+            <numerusform>%n médicaments</numerusform>
+        </translation>
+    </message>
+    <message>
+        <location filename="../src/Cabinet/App/pages/MedicationsPage.qml" line="178"/>
+        <source>No medication found</source>
+        <translation>Aucun médicament trouvé</translation>
+    </message>
+    <message>
+        <location filename="../src/Cabinet/App/pages/MedicationsPage.qml" line="179"/>
+        <source>No medications yet</source>
+        <translation>Aucun médicament pour l’instant</translation>
+    </message>
+    <message>
+        <location filename="../src/Cabinet/App/pages/MedicationsPage.qml" line="180"/>
+        <source>Check the spelling, or add it to the list.</source>
+        <translation>Vérifiez l’orthographe, ou ajoutez-le à la liste.</translation>
+    </message>
+    <message>
+        <location filename="../src/Cabinet/App/pages/MedicationsPage.qml" line="181"/>
+        <source>Add the medications you prescribe.</source>
+        <translation>Ajoutez les médicaments que vous prescrivez.</translation>
+    </message>
+    <message>
+        <location filename="../src/Cabinet/App/pages/MedicationsPage.qml" line="183"/>
+        <source>Add “%1”</source>
+        <translation>Ajouter «&#xa0;%1&#xa0;»</translation>
     </message>
 </context>
 <context>
@@ -366,7 +494,7 @@
     <message>
         <location filename="../src/Cabinet/App/pages/PatientDetail.qml" line="34"/>
         <source>Delete this patient?</source>
-        <translation>Supprimer ce patient ?</translation>
+        <translation>Supprimer ce patient&#xa0;?</translation>
     </message>
     <message>
         <location filename="../src/Cabinet/App/pages/PatientDetail.qml" line="35"/>
@@ -391,7 +519,7 @@
     <message>
         <location filename="../src/Cabinet/App/pages/PatientDetail.qml" line="67"/>
         <source>Shortcut: Esc</source>
-        <translation>Raccourci : Échap</translation>
+        <translation>Raccourci&#xa0;: Échap</translation>
     </message>
     <message>
         <location filename="../src/Cabinet/App/pages/PatientDetail.qml" line="70"/>
@@ -401,7 +529,7 @@
     <message>
         <location filename="../src/Cabinet/App/pages/PatientDetail.qml" line="76"/>
         <source>Shortcut: Ctrl+S</source>
-        <translation>Raccourci : Ctrl+S</translation>
+        <translation>Raccourci&#xa0;: Ctrl+S</translation>
     </message>
     <message>
         <location filename="../src/Cabinet/App/pages/PatientDetail.qml" line="103"/>
@@ -467,7 +595,7 @@
     <message>
         <location filename="../src/Cabinet/App/pages/PatientsPage.qml" line="24"/>
         <source>Or create a new one with the “New patient” button.</source>
-        <translation>Ou créez-en un avec le bouton « Nouveau patient ».</translation>
+        <translation>Ou créez-en un avec le bouton «&#xa0;Nouveau patient&#xa0;».</translation>
     </message>
     <message>
         <location filename="../src/Cabinet/App/pages/PatientsPage.qml" line="82"/>
@@ -477,7 +605,7 @@
     <message>
         <location filename="../src/Cabinet/App/pages/PatientsPage.qml" line="88"/>
         <source>Shortcut: Ctrl+N</source>
-        <translation>Raccourci : Ctrl+N</translation>
+        <translation>Raccourci&#xa0;: Ctrl+N</translation>
     </message>
     <message>
         <location filename="../src/Cabinet/App/pages/PatientsPage.qml" line="94"/>
@@ -487,10 +615,10 @@
     <message>
         <location filename="../src/Cabinet/App/pages/PatientsPage.qml" line="103"/>
         <source>Shortcut: Ctrl+F</source>
-        <translation>Raccourci : Ctrl+F</translation>
+        <translation>Raccourci&#xa0;: Ctrl+F</translation>
     </message>
     <message numerus="yes">
-        <location filename="../src/Cabinet/App/pages/PatientsPage.qml" line="109"/>
+        <location filename="../src/Cabinet/App/pages/PatientsPage.qml" line="110"/>
         <source>%n patient(s) found</source>
         <translation>
             <numerusform>%n patient trouvé</numerusform>
@@ -498,7 +626,7 @@
         </translation>
     </message>
     <message numerus="yes">
-        <location filename="../src/Cabinet/App/pages/PatientsPage.qml" line="110"/>
+        <location filename="../src/Cabinet/App/pages/PatientsPage.qml" line="111"/>
         <source>%n patient(s)</source>
         <translation>
             <numerusform>%n patient</numerusform>
@@ -506,12 +634,12 @@
         </translation>
     </message>
     <message>
-        <location filename="../src/Cabinet/App/pages/PatientsPage.qml" line="165"/>
+        <location filename="../src/Cabinet/App/pages/PatientsPage.qml" line="166"/>
         <source>Birth date unknown</source>
         <translation>Date de naissance inconnue</translation>
     </message>
     <message numerus="yes">
-        <location filename="../src/Cabinet/App/pages/PatientsPage.qml" line="166"/>
+        <location filename="../src/Cabinet/App/pages/PatientsPage.qml" line="167"/>
         <source>%1 · %n year(s)</source>
         <translation>
             <numerusform>%1 · %n an</numerusform>
@@ -519,24 +647,24 @@
         </translation>
     </message>
     <message>
-        <location filename="../src/Cabinet/App/pages/PatientsPage.qml" line="190"/>
+        <location filename="../src/Cabinet/App/pages/PatientsPage.qml" line="197"/>
         <source>No patient found</source>
         <translation>Aucun patient trouvé</translation>
     </message>
     <message>
-        <location filename="../src/Cabinet/App/pages/PatientsPage.qml" line="191"/>
+        <location filename="../src/Cabinet/App/pages/PatientsPage.qml" line="198"/>
         <source>No patients yet</source>
         <translation>Aucun patient pour l’instant</translation>
     </message>
     <message>
-        <location filename="../src/Cabinet/App/pages/PatientsPage.qml" line="192"/>
+        <location filename="../src/Cabinet/App/pages/PatientsPage.qml" line="199"/>
         <source>Check the spelling, or search by birth date or phone.</source>
         <translation>Vérifiez l’orthographe, ou cherchez par date de naissance ou téléphone.</translation>
     </message>
     <message>
-        <location filename="../src/Cabinet/App/pages/PatientsPage.qml" line="193"/>
+        <location filename="../src/Cabinet/App/pages/PatientsPage.qml" line="200"/>
         <source>Add the first one with “New patient”.</source>
-        <translation>Ajoutez le premier avec « Nouveau patient ».</translation>
+        <translation>Ajoutez le premier avec «&#xa0;Nouveau patient&#xa0;».</translation>
     </message>
 </context>
 <context>
@@ -576,6 +704,29 @@
     </message>
 </context>
 <context>
+    <name>cabinet::app::MedicationFormController</name>
+    <message>
+        <location filename="../src/Cabinet/App/controllers/MedicationFormController.cpp" line="53"/>
+        <source>Enter the name of the medication.</source>
+        <translation>Saisissez le nom du médicament.</translation>
+    </message>
+    <message>
+        <location filename="../src/Cabinet/App/controllers/MedicationFormController.cpp" line="56"/>
+        <source>This medication is already in the list.</source>
+        <translation>Ce médicament est déjà dans la liste.</translation>
+    </message>
+    <message>
+        <location filename="../src/Cabinet/App/controllers/MedicationFormController.cpp" line="62"/>
+        <source>The medication could not be saved.</source>
+        <translation>Le médicament n’a pas pu être enregistré.</translation>
+    </message>
+    <message>
+        <location filename="../src/Cabinet/App/controllers/MedicationFormController.cpp" line="77"/>
+        <source>The medication could not be deleted.</source>
+        <translation>Le médicament n’a pas pu être supprimé.</translation>
+    </message>
+</context>
+<context>
     <name>cabinet::app::PatientFormController</name>
     <message>
         <location filename="../src/Cabinet/App/controllers/PatientFormController.cpp" line="20"/>
@@ -611,7 +762,7 @@
     <message>
         <location filename="../src/Cabinet/App/controllers/PatientFormController.cpp" line="98"/>
         <source>Incomplete date: day, month and year (DD/MM/YYYY).</source>
-        <translation>Date incomplète : jour, mois et année (JJ/MM/AAAA).</translation>
+        <translation>Date incomplète&#xa0;: jour, mois et année (JJ/MM/AAAA).</translation>
     </message>
     <message>
         <location filename="../src/Cabinet/App/controllers/PatientFormController.cpp" line="125"/>

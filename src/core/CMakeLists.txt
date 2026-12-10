@@ -8,6 +8,8 @@ qt_add_library(cabinet_core STATIC
     licensing/License.cpp
     domain/Patient.h
     domain/Patient.cpp
+    domain/Medication.h
+    domain/Medication.cpp
 )
 
 target_include_directories(cabinet_core PUBLIC "${PROJECT_SOURCE_DIR}/src")

@@ -105,6 +105,7 @@ MasterDetailPage {
 
     Text {
         Layout.fillWidth: true
+        visible: patients.count > 0
         text: searchField.text.trim().length > 0
               ? qsTr("%n patient(s) found", "", patients.count)
               : qsTr("%n patient(s)", "", patients.count)
@@ -182,15 +183,22 @@ MasterDetailPage {
         }
     }
 
-    EmptyState {
+    // Fills the space the list would take, so the rows above stay in place.
+    Item {
         Layout.fillWidth: true
         Layout.fillHeight: true
         visible: patients.count === 0
-        icon: searchField.text.trim().length > 0 ? "search" : "clients"
-        title: searchField.text.trim().length > 0 ? qsTr("No patient found")
-                                                  : qsTr("No patients yet")
-        text: searchField.text.trim().length > 0 ? qsTr("Check the spelling, or search by birth date or phone.")
-                                                 : qsTr("Add the first one with “New patient”.")
+
+        EmptyState {
+            anchors.top: parent.top
+            anchors.topMargin: Theme.spacing.xxl
+            width: parent.width
+            icon: searchField.text.trim().length > 0 ? "search" : "clients"
+            title: searchField.text.trim().length > 0 ? qsTr("No patient found")
+                                                      : qsTr("No patients yet")
+            text: searchField.text.trim().length > 0 ? qsTr("Check the spelling, or search by birth date or phone.")
+                                                     : qsTr("Add the first one with “New patient”.")
+        }
     }
 
     detail: PatientDetail {
