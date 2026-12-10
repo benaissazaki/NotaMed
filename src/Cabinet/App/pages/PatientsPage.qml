@@ -113,72 +113,135 @@ MasterDetailPage {
         color: Theme.color.inkMuted
     }
 
-    ListView {
-        id: list
+    // The list: a card of rows, under alphabetical headings by last name.
+    Rectangle {
         Layout.fillWidth: true
         Layout.fillHeight: true
         visible: patients.count > 0
-        clip: true
-        model: patients
-        reuseItems: true
-        spacing: Theme.spacing.xxs
-        currentIndex: -1
-        keyNavigationWraps: false
-        boundsBehavior: Flickable.StopAtBounds
-        ScrollBar.vertical: ScrollBar {}
+        radius: Theme.radius.lg
+        color: Theme.color.surface
+        border.width: Theme.size.border
+        border.color: Theme.color.border
 
-        Keys.onReturnPressed: page.open(patients.patientIdAt(currentIndex))
-        Keys.onEnterPressed: page.open(patients.patientIdAt(currentIndex))
-        Keys.onUpPressed: (event) => {
-            if (currentIndex <= 0)
-                searchField.forceActiveFocus()
-            else
-                event.accepted = false
-        }
+        ListView {
+            id: list
+            anchors.fill: parent
+            anchors.margins: Theme.size.border
+            // Room for the card's rounded corners.
+            topMargin: Theme.spacing.sm
+            bottomMargin: Theme.spacing.sm
+            clip: true
+            model: patients
+            reuseItems: true
+            currentIndex: -1
+            boundsBehavior: Flickable.StopAtBounds
+            ScrollBar.vertical: ScrollBar {}
 
-        delegate: ItemDelegate {
-            id: row
+            section.property: "initial"
+            section.delegate: Text {
+                required property string section
 
-            required property int index
-            required property string patientId
-            required property string lastName
-            required property string firstName
-            required property string birthDate
-            required property int age
-
-            width: ListView.view.width
-            highlighted: page.selectedId === patientId
-            focusPolicy: Qt.NoFocus
-            onClicked: page.open(patientId)
-
-            contentItem: ColumnLayout {
-                spacing: Theme.spacing.xxs
-
-                Text {
-                    Layout.fillWidth: true
-                    text: row.lastName.toLocaleUpperCase() + " " + row.firstName
-                    font: Theme.font.label
-                    color: Theme.color.ink
-                    elide: Text.ElideRight
-                }
-                Text {
-                    Layout.fillWidth: true
-                    text: row.birthDate.length === 0 ? qsTr("Birth date unknown")
-                          : qsTr("%1 · %n year(s)", "", row.age).arg(row.birthDate)
-                    font: Theme.font.caption
-                    color: Theme.color.inkMuted
-                    elide: Text.ElideRight
-                }
+                width: ListView.view.width
+                leftPadding: Theme.spacing.lg
+                topPadding: Theme.spacing.md
+                bottomPadding: Theme.spacing.xs
+                text: section
+                font: Theme.font.overline
+                color: Theme.color.primary
             }
 
-            // Keyboard position in the list.
-            Rectangle {
-                anchors.fill: parent
-                visible: list.activeFocus && list.currentIndex === row.index
-                radius: Theme.radius.sm
-                color: "transparent"
-                border.width: Theme.size.focusBorder
-                border.color: Theme.color.primary
+            Keys.onReturnPressed: page.open(patients.patientIdAt(currentIndex))
+            Keys.onEnterPressed: page.open(patients.patientIdAt(currentIndex))
+            Keys.onUpPressed: (event) => {
+                if (currentIndex <= 0)
+                    searchField.forceActiveFocus()
+                else
+                    event.accepted = false
+            }
+
+            delegate: ItemDelegate {
+                id: row
+
+                required property int index
+                required property string patientId
+                required property string lastName
+                required property string firstName
+                required property string birthDate
+                required property int age
+
+                readonly property bool selected: page.selectedId === patientId
+                readonly property bool current: list.activeFocus && list.currentIndex === index
+
+                width: ListView.view.width
+                implicitHeight: 64
+                leftPadding: Theme.spacing.lg
+                rightPadding: Theme.spacing.md
+                focusPolicy: Qt.NoFocus
+                hoverEnabled: true
+                onClicked: page.open(patientId)
+
+                contentItem: RowLayout {
+                    spacing: Theme.spacing.md
+
+                    Avatar {
+                        initials: row.firstName.charAt(0).toLocaleUpperCase() + row.lastName.charAt(0).toLocaleUpperCase()
+                        highlighted: row.selected
+                    }
+                    ColumnLayout {
+                        Layout.fillWidth: true
+                        spacing: Theme.spacing.xxs
+
+                        Text {
+                            Layout.fillWidth: true
+                            text: row.lastName.toLocaleUpperCase() + " " + row.firstName
+                            font: Theme.font.label
+                            color: Theme.color.ink
+                            elide: Text.ElideRight
+                        }
+                        Text {
+                            Layout.fillWidth: true
+                            text: row.birthDate.length === 0 ? qsTr("Birth date unknown")
+                                  : qsTr("%1 · %n year(s)", "", row.age).arg(row.birthDate)
+                            font: Theme.font.caption
+                            color: Theme.color.inkMuted
+                            elide: Text.ElideRight
+                        }
+                    }
+                    Icon {
+                        name: "chevron"
+                        color: row.selected || row.hovered || row.current ? Theme.color.primary
+                                                                          : Theme.color.inkDisabled
+                    }
+                }
+
+                background: Rectangle {
+                    color: row.selected ? Theme.color.primarySubtle
+                         : row.hovered || row.current ? Theme.color.surfaceHover
+                         : "transparent"
+
+                    // Separator between rows of the same letter.
+                    Rectangle {
+                        visible: row.ListView.nextSection === row.ListView.section
+                        anchors.left: parent.left
+                        anchors.right: parent.right
+                        anchors.leftMargin: Theme.spacing.lg
+                        anchors.bottom: parent.bottom
+                        height: Theme.size.border
+                        color: Theme.color.divider
+                    }
+
+                    // Keyboard position in the list.
+                    Rectangle {
+                        anchors.fill: parent
+                        anchors.leftMargin: Theme.spacing.xs
+                        anchors.rightMargin: Theme.spacing.xs
+                        visible: row.current
+                        radius: Theme.radius.sm
+                        color: "transparent"
+                        border.width: Theme.size.focusBorder
+                        border.color: Theme.color.primary
+                    }
+                }
             }
         }
     }

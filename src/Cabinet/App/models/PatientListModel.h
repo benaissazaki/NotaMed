@@ -28,6 +28,7 @@ public:
         BirthDateRole, // "12/03/1950", "" when unknown
         AgeRole,       // full years, -1 when unknown
         PhoneRole,
+        InitialRole, // the heading the last name sorts under: "E" for "Élias"
     };
 
     explicit PatientListModel(QObject* parent = nullptr);

@@ -14,4 +14,8 @@ namespace cabinet::core {
 //  - whitespace simplified
 [[nodiscard]] QString normalizeForSearch(QStringView text);
 
+// The heading a text sorts under in an alphabetical list, from its search form: "E" for
+// "eric", "#" when it does not start with a letter.
+[[nodiscard]] QString initialOf(QStringView searchText);
+
 } // namespace cabinet::core

@@ -2,6 +2,7 @@
 
 #include <QTest>
 
+using cabinet::core::initialOf;
 using cabinet::core::normalizeForSearch;
 
 class TestSearchNormalizer : public QObject
@@ -9,6 +10,13 @@ class TestSearchNormalizer : public QObject
     Q_OBJECT
 
 private slots:
+    void givesInitials()
+    {
+        QCOMPARE(initialOf(normalizeForSearch(u"Éric")), QStringLiteral("E"));
+        QCOMPARE(initialOf(u"5-fu"), QStringLiteral("#"));
+        QCOMPARE(initialOf(u""), QStringLiteral("#"));
+    }
+
     void foldsLatinText()
     {
         QCOMPARE(normalizeForSearch(u"  Éric   DUPONT "), QStringLiteral("eric dupont"));

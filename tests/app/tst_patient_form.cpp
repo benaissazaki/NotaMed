@@ -131,6 +131,9 @@ private slots:
                  QStringLiteral("12/03/1950"));
         QVERIFY(first.data(PatientListModel::AgeRole).toInt() >= 76);
         QCOMPARE(model.index(1).data(PatientListModel::AgeRole).toInt(), -1);
+        QCOMPARE(first.data(PatientListModel::InitialRole).toString(), QStringLiteral("B"));
+        QCOMPARE(model.index(1).data(PatientListModel::InitialRole).toString(),
+                 QStringLiteral("Z"));
 
         model.setSearch(QStringLiteral("zerr"));
         QCOMPARE(model.count(), 1);

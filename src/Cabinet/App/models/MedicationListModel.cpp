@@ -1,6 +1,7 @@
 #include "MedicationListModel.h"
 
 #include "AppServices.h"
+#include "core/text/SearchNormalizer.h"
 
 namespace cabinet::app {
 
@@ -28,11 +29,8 @@ QVariant MedicationListModel::data(const QModelIndex& index, int role) const
         return m.id.toString(QUuid::WithoutBraces);
     case NameRole:
         return m.name;
-    case InitialRole: {
-        const QString text = core::searchText(m);
-        const QChar first = text.isEmpty() ? QChar() : text.front();
-        return first.isLetter() ? QString(first.toUpper()) : QStringLiteral("#");
-    }
+    case InitialRole:
+        return core::initialOf(core::searchText(m));
     default:
         return {};
     }

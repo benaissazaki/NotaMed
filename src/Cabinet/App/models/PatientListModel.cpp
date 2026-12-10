@@ -2,6 +2,7 @@
 
 #include "AppServices.h"
 #include "FormDates.h"
+#include "core/text/SearchNormalizer.h"
 
 #include <QDate>
 
@@ -39,6 +40,8 @@ QVariant PatientListModel::data(const QModelIndex& index, int role) const
         return core::ageOn(p.birthDate, QDate::currentDate());
     case PhoneRole:
         return p.phone;
+    case InitialRole:
+        return core::initialOf(core::searchText(p));
     default:
         return {};
     }
@@ -49,6 +52,7 @@ QHash<int, QByteArray> PatientListModel::roleNames() const
     return {
         {PatientIdRole, "patientId"}, {LastNameRole, "lastName"}, {FirstNameRole, "firstName"},
         {BirthDateRole, "birthDate"}, {AgeRole, "age"},           {PhoneRole, "phone"},
+        {InitialRole, "initial"},
     };
 }
 

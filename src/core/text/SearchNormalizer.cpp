@@ -82,4 +82,12 @@ QString normalizeForSearch(QStringView text)
     return result.toCaseFolded().simplified();
 }
 
+QString initialOf(QStringView searchText)
+{
+    if (searchText.isEmpty() || !searchText.front().isLetter()) {
+        return QStringLiteral("#");
+    }
+    return QString(searchText.front().toUpper());
+}
+
 } // namespace cabinet::core
