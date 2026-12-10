@@ -1,0 +1,44 @@
+qt_add_library(cabinet_appmodule STATIC)
+
+qt_add_qml_module(cabinet_appmodule
+    URI Cabinet.App
+    VERSION 1.0
+    QML_FILES
+        Main.qml
+        pages/AppShell.qml
+        pages/DashboardPage.qml
+        pages/LicenseSection.qml
+        pages/OnboardingPage.qml
+        pages/SettingsPage.qml
+        pages/Sidebar.qml
+        pages/WelcomePage.qml
+    SOURCES
+        AppServices.h
+        AppServices.cpp
+        controllers/FormDates.h
+        controllers/LanguageManager.h
+        controllers/LanguageManager.cpp
+        controllers/LicenseManager.h
+        controllers/LicenseManager.cpp
+        controllers/PreviewFiles.h
+)
+
+# Headers are included by file name from generated QML type registration code.
+target_include_directories(cabinet_appmodule PUBLIC
+    "${CMAKE_CURRENT_SOURCE_DIR}"
+    "${CMAKE_CURRENT_SOURCE_DIR}/controllers"
+)
+
+target_link_libraries(cabinet_appmodule
+    PUBLIC
+        Qt6::Quick
+        Qt6::QuickControls2
+        cabinet_core
+        cabinet_data
+        cabinet_print
+    PRIVATE
+        cabinet_theme
+        cabinet_style
+        cabinet_components
+)
+cabinet_enable_warnings(cabinet_appmodule)

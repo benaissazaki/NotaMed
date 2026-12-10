@@ -1,0 +1,20 @@
+# Build output
+/build/
+/cmake-build-*/
+CMakeUserPresets.json
+compile_commands.json
+
+# IDEs and tooling
+.idea/
+.vscode/
+.cache/
+*.user
+*.user.*
+
+# Qt generated
+*.qm
+
+# Local databases
+*.sqlite
+*.sqlite-shm
+*.sqlite-wal

@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Cabinet
+Comment=A calm place for your work
+Exec=cabinet
+Icon=cabinet
+Terminal=false
+Categories=Office;
+StartupWMClass=cabinet

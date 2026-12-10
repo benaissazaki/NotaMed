@@ -1,0 +1,13 @@
+# Domain model and business rules: QtCore only, no UI, no SQL.
+qt_add_library(cabinet_core STATIC
+    text/SearchNormalizer.h
+    text/SearchNormalizer.cpp
+    money/DecimalInput.h
+    money/DecimalInput.cpp
+    licensing/License.h
+    licensing/License.cpp
+)
+
+target_include_directories(cabinet_core PUBLIC "${PROJECT_SOURCE_DIR}/src")
+target_link_libraries(cabinet_core PUBLIC Qt6::Core PRIVATE monocypher)
+cabinet_enable_warnings(cabinet_core)

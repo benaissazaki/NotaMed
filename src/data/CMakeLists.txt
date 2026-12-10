@@ -1,0 +1,24 @@
+# Persistence: the only layer that knows SQL.
+qt_add_library(cabinet_data STATIC
+    Database.h
+    Database.cpp
+    Migrator.h
+    Migrator.cpp
+    SqlConversions.h
+    DataError.h
+    FileStore.h
+    FileStore.cpp
+    repositories/RepositorySupport.h
+)
+
+# Migrations are embedded under :/cabinet/migrations.
+# Migration files are append-only: never edit one after it has been committed.
+qt_add_resources(cabinet_data "migrations"
+    PREFIX "/cabinet"
+    FILES
+        migrations/0001_initial.sql
+)
+
+target_include_directories(cabinet_data PUBLIC "${PROJECT_SOURCE_DIR}/src")
+target_link_libraries(cabinet_data PUBLIC cabinet_core Qt6::Core SQLiteCpp)
+cabinet_enable_warnings(cabinet_data)

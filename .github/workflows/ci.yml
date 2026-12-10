@@ -1,0 +1,53 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  linux:
+    runs-on: ubuntu-24.04
+    strategy:
+      matrix:
+        preset: [debug, debug-asan]
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Qt
+        uses: jurplel/install-qt-action@v4
+        with:
+          version: "6.8.*"
+          modules: qtpdf
+          cache: true
+
+      - name: Install tools
+        run: sudo apt-get update && sudo apt-get install -y ninja-build clang-format
+
+      - name: Check formatting
+        if: matrix.preset == 'debug'
+        run: |
+          git ls-files '*.cpp' '*.h' | xargs clang-format --dry-run --Werror
+
+      - name: Configure
+        run: cmake --preset ${{ matrix.preset }}
+
+      - name: Build
+        run: cmake --build --preset ${{ matrix.preset }}
+
+      - name: QML lint
+        if: matrix.preset == 'debug'
+        run: cmake --build --preset debug --target all_qmllint
+
+      - name: Test
+        run: ctest --preset ${{ matrix.preset }} --output-on-failure
+
+      - name: Screenshots
+        if: matrix.preset == 'debug'
+        run: |
+          CABINET_SCREENSHOT_DIR=screenshots QT_QPA_PLATFORM=offscreen build/debug/tests/app/tst_app
+
+      - uses: actions/upload-artifact@v4
+        if: matrix.preset == 'debug'
+        with:
+          name: screenshots
+          path: screenshots/

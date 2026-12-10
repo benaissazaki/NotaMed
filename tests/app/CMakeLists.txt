@@ -1,0 +1,11 @@
+set(cabinet_qml_plugins cabinet_themeplugin cabinet_styleplugin cabinet_componentsplugin cabinet_appmoduleplugin)
+
+# Loads the real UI offscreen. Set CABINET_SCREENSHOT_DIR to save screenshots of each screen.
+cabinet_add_test(tst_app
+    SOURCES tst_app.cpp TestEnvironment.h
+    LIBS cabinet_appmodule Qt6::QuickControls2 ${cabinet_qml_plugins})
+set_tests_properties(tst_app PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=offscreen")
+
+cabinet_add_test(tst_license_manager
+    SOURCES tst_license_manager.cpp TestEnvironment.h
+    LIBS cabinet_appmodule ${cabinet_qml_plugins})
