@@ -22,6 +22,7 @@ enum class MedicationProblem
 {
     MissingName,
     DuplicateName, // found by the data layer: another medication has the same search text
+    InUse,         // found by the data layer: consultations give it, so it cannot be deleted
 };
 
 // Trims the name and collapses runs of spaces.

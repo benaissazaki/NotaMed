@@ -13,6 +13,8 @@ qt_add_library(cabinet_data STATIC
     repositories/PatientRepository.cpp
     repositories/MedicationRepository.h
     repositories/MedicationRepository.cpp
+    repositories/ConsultationRepository.h
+    repositories/ConsultationRepository.cpp
 )
 
 # Migrations are embedded under :/cabinet/migrations.
@@ -23,6 +25,7 @@ qt_add_resources(cabinet_data "migrations"
         migrations/0001_initial.sql
         migrations/0002_patients.sql
         migrations/0003_medications.sql
+        migrations/0004_consultations.sql
 )
 
 target_include_directories(cabinet_data PUBLIC "${PROJECT_SOURCE_DIR}/src")

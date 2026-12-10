@@ -27,6 +27,7 @@ AppServices::AppServices(data::Database& db, QString filesDirectory, QByteArray 
                 std::move(licensePublicKey), QSysInfo::machineUniqueId())
     , m_patients(db.connection())
     , m_medications(db.connection())
+    , m_consultations(db.connection())
 {
 }
 

@@ -1,4 +1,5 @@
 #include "LanguageManager.h"
+#include "PatientFormController.h"
 #include "TestEnvironment.h"
 #include "core/licensing/License.h"
 
@@ -334,6 +335,124 @@ private slots:
         QTest::qWait(100);
         QObject* page = findPage("MedicationsPage");
         QCOMPARE(page->property("searchText").toString(), QString());
+    }
+
+    // A consultation written entirely by keyboard: Ctrl+Tab to the consultations, then
+    // symptoms, diagnosis, a medication taken from the suggestions, a new one, Ctrl+S.
+    void consultation()
+    {
+        m_env->services->completeOnboarding();
+        cabinet::core::Patient p;
+        p.lastName = QStringLiteral("Benali");
+        p.firstName = QStringLiteral("Fatima");
+        p.birthDate = QDate(1950, 3, 12);
+        p.insertionDate = QDate(2024, 1, 15);
+        const QUuid patientId = m_env->services->patients().create(p).id;
+        for (const char* name : {"Doliprane 1000 mg", "Doliprane 500 mg", "Spasfon"}) {
+            cabinet::core::Medication m;
+            m.name = QString::fromLatin1(name);
+            m_env->services->medications().create(m);
+        }
+
+        start();
+        QObject* shell = findPage("AppShell");
+        QObject* page = findPage("PatientsPage");
+        QVERIFY(QMetaObject::invokeMethod(
+            page, "select", Q_ARG(QVariant, patientId.toString(QUuid::WithoutBraces))));
+        QTest::qWait(300);
+        QObject* file = findPage("PatientFile");
+        QVERIFY(file);
+        QVERIFY(findPage("PatientDetail"));
+        QTest::keyClick(window(), Qt::Key_Tab, Qt::ControlModifier);
+        QTest::qWait(200);
+        QVERIFY(file->property("showingConsultations").toBool());
+        QVERIFY(findPage("PatientConsultations"));
+        QVERIFY(!findPage("PatientDetail"));
+        screenshot(QStringLiteral("fr-14-no-consultations"));
+        QVERIFY(QMetaObject::invokeMethod(file, "openConsultation", Q_ARG(QVariant, QString())));
+        QTest::qWait(300);
+        QVERIFY(findPage("ConsultationEditor"));
+        screenshot(QStringLiteral("fr-15-new-consultation"));
+
+        // The symptoms have the focus; Tab goes on to the diseases, then the medication.
+        type("fievre, toux");
+        QTest::keyClick(window(), Qt::Key_Tab);
+        type("grippe");
+        QTest::keyClick(window(), Qt::Key_Tab);
+        type("doli");
+        QTest::qWait(200);
+        screenshot(QStringLiteral("fr-16-suggestions"));
+        // Down twice: the second suggestion. Enter takes it and goes to the quantity.
+        QTest::keyClick(window(), Qt::Key_Down);
+        QTest::keyClick(window(), Qt::Key_Down);
+        QTest::keyClick(window(), Qt::Key_Return);
+        type("1 comprime le soir");
+        // Enter: a new line; this medication is not in the list yet.
+        QTest::keyClick(window(), Qt::Key_Return);
+        QTest::qWait(100);
+        type("Smecta");
+        QTest::keyClick(window(), Qt::Key_Return);
+        type("3 sachets");
+        QTest::qWait(200);
+        screenshot(QStringLiteral("fr-17-consultation-filled"));
+        QVERIFY(shell->property("hasUnsavedChanges").toBool());
+
+        QTest::keyClick(window(), Qt::Key_S, Qt::ControlModifier);
+        QTest::qWait(300);
+        // Back to the list of consultations.
+        QVERIFY(!file->property("consultationOpen").toBool());
+        QVERIFY(file->property("showingConsultations").toBool());
+        QVERIFY(!shell->property("hasUnsavedChanges").toBool());
+        screenshot(QStringLiteral("fr-18-patient-consultations"));
+
+        const auto consultations = m_env->services->consultations().listForPatient(patientId);
+        QCOMPARE(consultations.size(), std::size_t(1));
+        const auto& c = consultations.front();
+        QCOMPARE(c.date, QDate::currentDate());
+        QCOMPARE(c.symptoms, QStringLiteral("fievre, toux"));
+        QCOMPARE(c.diseases, QStringLiteral("grippe"));
+        QCOMPARE(c.lines.size(), std::size_t(2));
+        QCOMPARE(c.lines[0].medicationName, QStringLiteral("Doliprane 500 mg"));
+        QCOMPARE(c.lines[0].quantity, QStringLiteral("1 comprime le soir"));
+        QCOMPARE(c.lines[1].medicationName, QStringLiteral("Smecta"));
+        QCOMPARE(c.lines[1].quantity, QStringLiteral("3 sachets"));
+        QCOMPARE(m_env->services->medications().list().size(), std::size_t(4)); // Smecta added
+
+        // Reopened and left unchanged, Esc goes back to the list without asking, then
+        // closes the file.
+        QVERIFY(QMetaObject::invokeMethod(file, "openConsultation",
+                                          Q_ARG(QVariant, c.id.toString(QUuid::WithoutBraces))));
+        QTest::qWait(300);
+        QTest::keyClick(window(), Qt::Key_Escape);
+        QTest::qWait(100);
+        QVERIFY(!file->property("consultationOpen").toBool());
+        QVERIFY(page->property("showingDetail").toBool());
+
+        // Ctrl+Tab back to the patient's file.
+        QTest::keyClick(window(), Qt::Key_Tab, Qt::ControlModifier);
+        QTest::qWait(100);
+        QVERIFY(!file->property("showingConsultations").toBool());
+        QVERIFY(findPage("PatientDetail"));
+        QTest::keyClick(window(), Qt::Key_Escape);
+        QTest::qWait(100);
+        QVERIFY(!page->property("showingDetail").toBool());
+
+        // A patient deleted while one of their consultations is being written: nothing
+        // is left to save.
+        QVERIFY(QMetaObject::invokeMethod(
+            page, "select", Q_ARG(QVariant, patientId.toString(QUuid::WithoutBraces))));
+        QTest::qWait(300);
+        QVERIFY(QMetaObject::invokeMethod(file, "openConsultation", Q_ARG(QVariant, QString())));
+        QTest::qWait(300);
+        type("toux");
+        QVERIFY(shell->property("hasUnsavedChanges").toBool());
+        QTest::keyClick(window(), Qt::Key_Tab, Qt::ControlModifier);
+        auto* patientForm = page->findChild<cabinet::app::PatientFormController*>();
+        QVERIFY(patientForm);
+        QVERIFY(patientForm->remove());
+        QTest::qWait(100);
+        QVERIFY(!page->property("showingDetail").toBool());
+        QVERIFY(!shell->property("hasUnsavedChanges").toBool());
     }
 
     void licensing_data() { languages(); }

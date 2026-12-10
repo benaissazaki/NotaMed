@@ -17,3 +17,7 @@ cabinet_add_test(tst_patient_form
 cabinet_add_test(tst_medication_form
     SOURCES tst_medication_form.cpp TestEnvironment.h
     LIBS cabinet_appmodule ${cabinet_qml_plugins})
+
+cabinet_add_test(tst_consultation_form
+    SOURCES tst_consultation_form.cpp TestEnvironment.h
+    LIBS cabinet_appmodule ${cabinet_qml_plugins})

@@ -57,6 +57,8 @@ bool MedicationFormController::save()
                 errors.insert(QStringLiteral("name"),
                               tr("This medication is already in the list."));
                 break;
+            case MedicationProblem::InUse: // only when deleting
+                break;
             }
         }
     } catch (const data::DataError& e) {
@@ -74,6 +76,11 @@ bool MedicationFormController::remove()
     }
     try {
         AppServices::instance()->medications().remove(m_original.id);
+    } catch (const data::InvalidMedicationError&) {
+        setErrors({{QStringLiteral("form"),
+                    tr("This medication was given at consultations, so it cannot be deleted. "
+                       "You can still rename it.")}});
+        return false;
     } catch (const data::DataError& e) {
         qWarning("Cannot delete medication: %s", e.what());
         setErrors({{QStringLiteral("form"), tr("The medication could not be deleted.")}});

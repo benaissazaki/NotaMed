@@ -4,3 +4,4 @@ cabinet_add_test(tst_sqlconversions SOURCES tst_sqlconversions.cpp LIBS cabinet_
 cabinet_add_test(tst_file_store     SOURCES tst_file_store.cpp     LIBS cabinet_data)
 cabinet_add_test(tst_patient_repository SOURCES tst_patient_repository.cpp LIBS cabinet_data)
 cabinet_add_test(tst_medication_repository SOURCES tst_medication_repository.cpp LIBS cabinet_data)
+cabinet_add_test(tst_consultation_repository SOURCES tst_consultation_repository.cpp LIBS cabinet_data)

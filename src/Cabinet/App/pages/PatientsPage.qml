@@ -7,24 +7,39 @@ import Cabinet.Theme
 import Cabinet.Components
 import Cabinet.App
 
-// Patients: the list (with search) beside the selected patient's file.
-// Shortcuts: Ctrl+F search, Ctrl+N new patient, Ctrl+S save, Esc close the file (or clear
-// the search). In the search, Enter opens the first patient found and Down enters the list.
+// Patients: the list (with search) beside the selected patient's file and consultations.
+// Shortcuts: Ctrl+F search, Ctrl+N new patient, Ctrl+S save, Ctrl+Tab file/consultations,
+// Esc close the consultation, then the file, then clear the search. In the search, Enter
+// opens the first patient found and Down enters the list.
 MasterDetailPage {
     id: page
 
     readonly property bool readOnly: AppServices.license.readOnly
+    readonly property bool consultationChanged: patientFile.consultationOpen && consultationForm.modified
 
     // The list stays beside the file from the default window size.
     wideWidth: 900
-    hasUnsavedChanges: patientForm.modified
-    discardText: qsTr("The changes made to this patient have not been saved.")
+    hasUnsavedChanges: patientForm.modified || consultationChanged
+    discardText: !consultationChanged ? qsTr("The changes made to this patient have not been saved.")
+                 : !patientForm.modified ? qsTr("The changes made to this consultation have not been saved.")
+                 : qsTr("The changes made to this patient and to this consultation have not been saved.")
     emptyIcon: "clients"
     emptyTitle: qsTr("Select a patient")
     emptyText: qsTr("Or create a new one with the “New patient” button.")
-    onLoadRequested: (id) => patientForm.load(id)
-    onNewRequested: patientForm.startNew()
-    onDiscardRequested: patientForm.discard()
+    // Another patient opens on the same tab, the list of consultations rather than one.
+    onLoadRequested: (id) => {
+        patientFile.consultationOpen = false
+        patientForm.load(id)
+    }
+    onNewRequested: {
+        patientFile.consultationOpen = false
+        patientFile.consultationsTab = false
+        patientForm.startNew()
+    }
+    onDiscardRequested: {
+        patientForm.discard()
+        consultationForm.discard()
+    }
 
     // Opens a patient's file, unless it is already open (which would reload it).
     function open(id) {
@@ -32,9 +47,11 @@ MasterDetailPage {
             page.select(id)
     }
 
-    // Esc closes the file, or else clears the search.
+    // Esc closes the consultation, then the file, then clears the search.
     Keys.onEscapePressed: {
-        if (page.showingDetail)
+        if (page.showingDetail && patientFile.showingConsultation)
+            patientFile.closeConsultation()
+        else if (page.showingDetail)
             page.closeDetail()
         else
             searchField.clear()
@@ -55,7 +72,15 @@ MasterDetailPage {
     PatientFormController {
         id: patientForm
         onSaved: (id) => page.showItem(id)
-        onRemoved: page.showNothing()
+        // Their consultations went with them, the open one too.
+        onRemoved: {
+            patientFile.consultationOpen = false
+            page.showNothing()
+        }
+    }
+
+    ConsultationFormController {
+        id: consultationForm
     }
 
     Shortcut {
@@ -72,8 +97,8 @@ MasterDetailPage {
     }
     Shortcut {
         sequences: [StandardKey.Save]
-        enabled: page.showingDetail && patientForm.modified && !page.readOnly
-        onActivated: patientForm.save()
+        enabled: page.showingDetail && patientFile.canSave
+        onActivated: patientFile.save()
     }
 
     // List panel
@@ -264,9 +289,11 @@ MasterDetailPage {
         }
     }
 
-    detail: PatientDetail {
+    detail: PatientFile {
+        id: patientFile
         anchors.fill: parent
-        form: patientForm
+        patient: patientForm
+        consultation: consultationForm
         readOnly: page.readOnly
         onCloseRequested: page.closeDetail()
     }

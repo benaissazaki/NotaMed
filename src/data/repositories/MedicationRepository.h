@@ -28,10 +28,15 @@ public:
     // sorted by name. An empty search lists them all.
     [[nodiscard]] std::vector<core::Medication> list(const QString& search = {}) const;
     [[nodiscard]] std::optional<core::Medication> findById(const QUuid& id) const;
+    // The medication with this name, ignoring case, accents and extra spaces.
+    [[nodiscard]] std::optional<core::Medication> findByName(const QString& name) const;
+    // The medication with this name, added to the list if it is not there yet.
+    core::Medication findOrCreate(const QString& name);
 
     // Each returns the medication as stored.
     core::Medication create(const core::Medication& input);
     core::Medication update(const core::Medication& input);
+    // Refused (InUse) once a consultation gives the medication.
     void remove(const QUuid& id);
 
 private:

@@ -141,6 +141,7 @@ bool PatientFormController::remove()
         return false;
     }
     AppServices::instance()->notifyPatientsChanged();
+    AppServices::instance()->notifyConsultationsChanged(); // theirs went with them
     emit removed();
     startNew();
     return true;

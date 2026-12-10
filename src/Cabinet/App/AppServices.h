@@ -1,6 +1,7 @@
 #pragma once
 
 #include "LicenseManager.h"
+#include "data/repositories/ConsultationRepository.h"
 #include "data/repositories/MedicationRepository.h"
 #include "data/repositories/PatientRepository.h"
 
@@ -59,6 +60,10 @@ public:
     // Call after any change to medications, so lists refresh.
     void notifyMedicationsChanged() { emit medicationsChanged(); }
 
+    [[nodiscard]] data::ConsultationRepository& consultations() { return m_consultations; }
+    // Call after any change to consultations, so lists refresh.
+    void notifyConsultationsChanged() { emit consultationsChanged(); }
+
     [[nodiscard]] bool onboarded() const;
     Q_INVOKABLE void completeOnboarding();
 
@@ -66,6 +71,7 @@ signals:
     void onboardedChanged();
     void patientsChanged();
     void medicationsChanged();
+    void consultationsChanged();
 
 private:
     data::Database& m_db;
@@ -73,6 +79,7 @@ private:
     LicenseManager m_license;
     data::PatientRepository m_patients;
     data::MedicationRepository m_medications;
+    data::ConsultationRepository m_consultations;
 };
 
 } // namespace cabinet::app

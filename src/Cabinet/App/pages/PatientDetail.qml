@@ -7,14 +7,13 @@ import Cabinet.Theme
 import Cabinet.Components
 import Cabinet.App
 
-// A patient's file: identity, contact and the date they joined the practice.
+// The « Dossier » tab of a patient's file: identity, contact and the date they joined the
+// practice. Saved from PatientFile's header.
 ScrollView {
     id: root
 
     required property PatientFormController form
     property bool readOnly: false
-
-    signal closeRequested()
 
     contentWidth: availableWidth
     clip: true
@@ -32,7 +31,7 @@ ScrollView {
     ConfirmDialog {
         id: deleteDialog
         title: qsTr("Delete this patient?")
-        text: qsTr("The file of %1 will be deleted for good. This cannot be undone.")
+        text: qsTr("The file of %1 and their consultations will be deleted for good. This cannot be undone.")
               .arg(root.form.lastName.toLocaleUpperCase() + " " + root.form.firstName)
         confirmText: qsTr("Delete")
         onConfirmed: root.form.remove()
@@ -43,39 +42,7 @@ ScrollView {
         x: (root.availableWidth - width) / 2
         spacing: Theme.spacing.xl
 
-        Item { Layout.preferredHeight: Theme.spacing.md }
-
-        // Title and actions
-        RowLayout {
-            Layout.fillWidth: true
-            spacing: Theme.spacing.md
-
-            Text {
-                Layout.fillWidth: true
-                text: root.form.isNew ? qsTr("New patient")
-                      : root.form.lastName.toLocaleUpperCase() + " " + root.form.firstName
-                font: Theme.font.title
-                color: Theme.color.ink
-                elide: Text.ElideRight
-            }
-            Button {
-                text: qsTr("Close")
-                flat: true
-                onClicked: root.closeRequested()
-                ToolTip.visible: hovered
-                ToolTip.delay: 600
-                ToolTip.text: qsTr("Shortcut: Esc")
-            }
-            Button {
-                text: qsTr("Save")
-                highlighted: true
-                enabled: root.form.modified && !root.readOnly
-                onClicked: root.form.save()
-                ToolTip.visible: hovered
-                ToolTip.delay: 600
-                ToolTip.text: qsTr("Shortcut: Ctrl+S")
-            }
-        }
+        Item { Layout.preferredHeight: Theme.spacing.xs }
 
         Text {
             Layout.fillWidth: true

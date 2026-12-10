@@ -3,7 +3,7 @@ import QtQuick.Controls
 import Cabinet.Style
 
 // Styled multi-line field with an error state. Emits `edited` when the user changes
-// the text (not when a binding updates it).
+// the text (not when a binding updates it). Enter starts a new line; Tab leaves the field.
 TextArea {
     id: root
 
@@ -13,6 +13,9 @@ TextArea {
     signal edited(string text)
 
     text: value
+    // Tab moves to the next field, as in every other field, rather than typing a tab.
+    Keys.onTabPressed: nextItemInFocusChain(true)?.forceActiveFocus(Qt.TabFocusReason)
+    Keys.onBacktabPressed: nextItemInFocusChain(false)?.forceActiveFocus(Qt.BacktabFocusReason)
     onTextChanged: {
         if (text !== value)
             edited(text)

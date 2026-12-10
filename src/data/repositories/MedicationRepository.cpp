@@ -60,6 +60,31 @@ std::optional<Medication> MedicationRepository::findById(const QUuid& id) const
     });
 }
 
+std::optional<Medication> MedicationRepository::findByName(const QString& name) const
+{
+    Medication wanted;
+    wanted.name = name;
+    return detail::guarded([&]() -> std::optional<Medication> {
+        SQLite::Statement statement(m_db, std::string("SELECT ") + kColumns +
+                                              " FROM medication WHERE search_text = ?");
+        statement.bind(1, sql::toSql(core::searchText(core::normalized(wanted))));
+        if (!statement.executeStep()) {
+            return std::nullopt;
+        }
+        return read(statement);
+    });
+}
+
+Medication MedicationRepository::findOrCreate(const QString& name)
+{
+    if (auto existing = findByName(name)) {
+        return *existing;
+    }
+    Medication input;
+    input.name = name;
+    return create(input);
+}
+
 Medication MedicationRepository::create(const Medication& input)
 {
     Medication m = checked(input);
@@ -99,6 +124,12 @@ Medication MedicationRepository::update(const Medication& input)
 void MedicationRepository::remove(const QUuid& id)
 {
     detail::guarded([&] {
+        SQLite::Statement used(m_db,
+                               "SELECT 1 FROM consultation_medication WHERE medication_id = ?");
+        used.bind(1, sql::toSql(id));
+        if (used.executeStep()) {
+            throw InvalidMedicationError({core::MedicationProblem::InUse});
+        }
         SQLite::Statement statement(m_db, "DELETE FROM medication WHERE id = ?");
         statement.bind(1, sql::toSql(id));
         if (statement.exec() == 0) {
