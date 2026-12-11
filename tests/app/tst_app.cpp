@@ -68,6 +68,15 @@ private:
         return nullptr;
     }
 
+    // Clicks the link of the top banner.
+    void clickBannerLink()
+    {
+        QObject* banner = findPage("Banner");
+        QVERIFY(banner);
+        QVERIFY(QMetaObject::invokeMethod(banner, "actionClicked"));
+        QTest::qWait(300);
+    }
+
     void start()
     {
         m_engine = std::make_unique<QQmlApplicationEngine>();
@@ -248,6 +257,17 @@ private slots:
         QVERIFY(!backups->backUpNow());
         QTest::qWait(100);
         screenshot(QStringLiteral("fr-20-backups-error"));
+
+        // A week later, still not reached: a banner on every screen, « Voir » opens the tab.
+        backups->setClock([] { return QDateTime(QDate(2026, 12, 18), QTime(9, 0)); });
+        QVERIFY(!backups->backUpNow());
+        QVERIFY(backups->overdue());
+        QVERIFY(QMetaObject::invokeMethod(findPage("AppShell"), "navigate",
+                                          Q_ARG(QVariant, QStringLiteral("patients"))));
+        QTest::qWait(300);
+        screenshot(QStringLiteral("fr-21-backups-overdue"));
+        clickBannerLink();
+        QCOMPARE(findPage("SettingsPage")->property("tab").toString(), QStringLiteral("backups"));
     }
 
     void patients()
@@ -612,14 +632,11 @@ private slots:
         QTest::qWait(300);
         screenshot(language + QStringLiteral("-7-read-only"));
 
-        QObject* shell = findPage("AppShell");
-        QVERIFY(QMetaObject::invokeMethod(shell, "navigate",
-                                          Q_ARG(QVariant, QStringLiteral("settings"))));
-        QTest::qWait(300);
+        // « Saisir une licence » opens the licence tab.
+        clickBannerLink();
         QObject* settings = findPage("SettingsPage");
         QVERIFY(settings);
-        settings->setProperty("tab", QStringLiteral("licence"));
-        QTest::qWait(200);
+        QCOMPARE(settings->property("tab").toString(), QStringLiteral("licence"));
         screenshot(language + QStringLiteral("-8-licence-missing"));
 
         cabinet::core::License l;

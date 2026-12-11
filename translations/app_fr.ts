@@ -24,14 +24,19 @@
         <translation>Réglages</translation>
     </message>
     <message>
-        <location filename="../src/Cabinet/App/pages/AppShell.qml" line="83"/>
+        <location filename="../src/Cabinet/App/pages/AppShell.qml" line="80"/>
         <source>Read-only: no valid licence. Your data stays available to open, print and export.</source>
         <translation>Lecture seule&#xa0;: aucune licence valide. Vos données restent consultables, imprimables et exportables.</translation>
     </message>
     <message>
-        <location filename="../src/Cabinet/App/pages/AppShell.qml" line="90"/>
+        <location filename="../src/Cabinet/App/pages/AppShell.qml" line="81"/>
         <source>Enter a licence</source>
         <translation>Saisir une licence</translation>
+    </message>
+    <message>
+        <location filename="../src/Cabinet/App/pages/AppShell.qml" line="90"/>
+        <source>View</source>
+        <translation>Voir</translation>
     </message>
 </context>
 <context>
@@ -1124,27 +1129,32 @@
 <context>
     <name>cabinet::app::BackupManager</name>
     <message>
-        <location filename="../src/Cabinet/App/controllers/BackupManager.cpp" line="34"/>
+        <location filename="../src/Cabinet/App/controllers/BackupManager.cpp" line="35"/>
         <source>No backup yet.</source>
         <translation>Aucune sauvegarde pour l’instant.</translation>
     </message>
     <message>
-        <location filename="../src/Cabinet/App/controllers/BackupManager.cpp" line="38"/>
+        <location filename="../src/Cabinet/App/controllers/BackupManager.cpp" line="39"/>
         <source>Last backup: today at %1.</source>
         <translation>Dernière sauvegarde&#xa0;: aujourd’hui à %1.</translation>
     </message>
     <message>
-        <location filename="../src/Cabinet/App/controllers/BackupManager.cpp" line="40"/>
+        <location filename="../src/Cabinet/App/controllers/BackupManager.cpp" line="41"/>
         <source>Last backup: %1 at %2.</source>
         <translation>Dernière sauvegarde&#xa0;: le %1 à %2.</translation>
     </message>
     <message>
-        <location filename="../src/Cabinet/App/controllers/BackupManager.cpp" line="64"/>
+        <location filename="../src/Cabinet/App/controllers/BackupManager.cpp" line="58"/>
+        <source>No backup in the folder %1 since %2.</source>
+        <translation>Aucune sauvegarde dans le dossier %1 depuis le %2.</translation>
+    </message>
+    <message>
+        <location filename="../src/Cabinet/App/controllers/BackupManager.cpp" line="83"/>
         <source>The folder %1 cannot be reached: today&apos;s backup was kept on this computer, in %2.</source>
         <translation>Le dossier %1 est introuvable&#xa0;: la sauvegarde du jour a été gardée sur cet ordinateur, dans %2.</translation>
     </message>
     <message>
-        <location filename="../src/Cabinet/App/controllers/BackupManager.cpp" line="68"/>
+        <location filename="../src/Cabinet/App/controllers/BackupManager.cpp" line="87"/>
         <source>The backup could not be written.</source>
         <translation>La sauvegarde n’a pas pu être enregistrée.</translation>
     </message>

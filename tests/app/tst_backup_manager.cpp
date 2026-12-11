@@ -171,6 +171,43 @@ private slots:
         QCOMPARE(backups().lastBackupText(), QStringLiteral("Last backup: 11/12/2026 at 09:12."));
     }
 
+    void warnsAfterAWeekWithoutBackup()
+    {
+        QVERIFY(backups().backUpNow());
+        BackupSettings().chooseFolder(QUrl::fromLocalFile(unreachable("stick")));
+        for (int day = 1; day < BackupManager::kOverdueDays; ++day) {
+            m_now = m_now.addDays(1);
+            backups().backUpIfDue();
+            QVERIFY(!backups().overdue());
+        }
+        m_now = m_now.addDays(1);
+        backups().backUpIfDue();
+        QVERIFY(backups().overdue());
+        QCOMPARE(backups().overdueText(),
+                 QStringLiteral("No backup in the folder %1 since 11/12/2026.")
+                     .arg(BackupSettings().folder()));
+
+        // The stick is back: the warning goes.
+        QVERIFY(QFile::remove(m_env->filesDir.filePath(QStringLiteral("stick"))));
+        QVERIFY(backups().backUpNow());
+        QVERIFY(!backups().overdue());
+    }
+
+    void waitsAWeekBeforeWarningANewInstall()
+    {
+        BackupSettings().chooseFolder(QUrl::fromLocalFile(unreachable("stick")));
+        QVERIFY(!backups().overdue()); // not started yet
+        backups().backUpIfDue();       // the first start
+        m_now = m_now.addDays(BackupManager::kOverdueDays - 1);
+        backups().backUpIfDue();
+        QVERIFY(!backups().overdue());
+        m_now = m_now.addDays(1);
+        QVERIFY(backups().overdue());
+        QCOMPARE(backups().overdueText(),
+                 QStringLiteral("No backup in the folder %1 since 11/12/2026.")
+                     .arg(BackupSettings().folder()));
+    }
+
     void backsUpWithoutALicence()
     {
         start(cabinet::core::licenseKeyPair(QByteArray(32, '\x03')).publicKey);

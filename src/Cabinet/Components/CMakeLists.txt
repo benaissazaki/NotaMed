@@ -7,6 +7,7 @@ qt_add_qml_module(cabinet_components
         AmountField.qml
         AmountText.qml
         Avatar.qml
+        Banner.qml
         BrandMark.qml
         Card.qml
         Chip.qml

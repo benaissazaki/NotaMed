@@ -10,6 +10,7 @@ namespace cabinet::app {
 namespace {
 
 constexpr QLatin1StringView kLastKey("backup/last");
+constexpr QLatin1StringView kFirstStartKey("backup/firstStart");
 
 } // namespace
 
@@ -38,6 +39,24 @@ QString BackupManager::lastBackupText() const
         return tr("Last backup: today at %1.").arg(time);
     }
     return tr("Last backup: %1 at %2.").arg(last.toString(QStringLiteral("dd/MM/yyyy")), time);
+}
+
+QDateTime BackupManager::awaitedSince() const
+{
+    const QDateTime last = lastBackup();
+    return last.isValid() ? last : QSettings().value(kFirstStartKey).toDateTime();
+}
+
+bool BackupManager::overdue() const
+{
+    const QDateTime since = awaitedSince();
+    return since.isValid() && since.date().daysTo(m_clock().date()) >= kOverdueDays;
+}
+
+QString BackupManager::overdueText() const
+{
+    return tr("No backup in the folder %1 since %2.")
+        .arg(m_settings.folder(), awaitedSince().toString(QStringLiteral("dd/MM/yyyy")));
 }
 
 bool BackupManager::backUpTo(const QString& folder, const QDateTime& now)
@@ -73,6 +92,10 @@ bool BackupManager::backUpNow()
 
 void BackupManager::backUpIfDue()
 {
+    QSettings settings;
+    if (!settings.contains(kFirstStartKey)) {
+        settings.setValue(kFirstStartKey, m_clock());
+    }
     if (!QFile::exists(data::dailyBackupPath(m_settings.folder(), m_clock().date()))) {
         backUpNow();
     }

@@ -29,22 +29,30 @@ class BackupManager : public QObject
     Q_PROPERTY(QDateTime lastBackup READ lastBackup NOTIFY statusChanged FINAL)
     // "Last backup: today at 09:12.", or that there is none yet.
     Q_PROPERTY(QString lastBackupText READ lastBackupText NOTIFY statusChanged FINAL)
+    // No backup has reached the chosen folder for kOverdueDays (counted from the first
+    // start when there was never one), and the sentence saying so.
+    Q_PROPERTY(bool overdue READ overdue NOTIFY statusChanged FINAL)
+    Q_PROPERTY(QString overdueText READ overdueText NOTIFY statusChanged FINAL)
     // Why the last backup did not reach the chosen folder; empty when it did.
     Q_PROPERTY(QString error READ error NOTIFY statusChanged FINAL)
 
 public:
+    static constexpr int kOverdueDays = 7;
+
     BackupManager(data::Database& db, QString imagesDirectory, QString fallbackFolder,
                   QObject* parent = nullptr);
 
     [[nodiscard]] QDateTime lastBackup() const;
     [[nodiscard]] QString lastBackupText() const;
+    [[nodiscard]] bool overdue() const;
+    [[nodiscard]] QString overdueText() const;
     [[nodiscard]] QString error() const { return m_error; }
     [[nodiscard]] QString fallbackFolder() const { return m_fallbackFolder; }
 
     // Today's backup, made now: it replaces an earlier one of today. True when it reached
     // the chosen folder.
     Q_INVOKABLE bool backUpNow();
-    // Today's backup, unless the chosen folder has it already.
+    // At startup: today's backup, unless the chosen folder has it already.
     void backUpIfDue();
 
     // For tests: what "now" is.
@@ -54,6 +62,8 @@ signals:
     void statusChanged();
 
 private:
+    // Since when backups are awaited: the last one in the chosen folder, else the first start.
+    [[nodiscard]] QDateTime awaitedSince() const;
     // Writes today's backup into `folder` and prunes it. False when it could not.
     bool backUpTo(const QString& folder, const QDateTime& now);
 
