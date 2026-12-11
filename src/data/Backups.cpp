@@ -1,6 +1,7 @@
 #include "data/Backups.h"
 
 #include "data/Database.h"
+#include "data/Migrator.h"
 
 #include <QDir>
 #include <QFile>
@@ -9,6 +10,7 @@
 #include <SQLiteCpp/Database.h>
 #include <SQLiteCpp/Statement.h>
 #include <SQLiteCpp/Transaction.h>
+#include <stdexcept>
 #include <string>
 
 namespace cabinet::data {
@@ -44,7 +46,8 @@ void writeCopy(Database& db, const QString& imagesDir, const QString& path, cons
     for (const QFileInfo& file : QDir(imagesDir).entryInfoList(QDir::Files)) {
         QFile source(file.filePath());
         if (!source.open(QIODevice::ReadOnly)) {
-            throw BackupError("Cannot read " + file.filePath().toStdString());
+            throw BackupError(BackupError::Reason::CannotWrite,
+                              "Cannot read " + file.filePath().toStdString());
         }
         const QByteArray data = source.readAll();
         image.bind(1, file.fileName().toStdString());
@@ -56,7 +59,7 @@ void writeCopy(Database& db, const QString& imagesDir, const QString& path, cons
 
     // An unchecked backup is not a backup: read it back through.
     if (copy.execAndGet("PRAGMA quick_check").getString() != "ok") {
-        throw BackupError("The copy is damaged");
+        throw BackupError(BackupError::Reason::CannotWrite, "The copy is damaged");
     }
 }
 
@@ -68,15 +71,113 @@ void replaceWith(const QString& part, const QString& filePath)
     if (QFile::exists(filePath)) {
         QFile::remove(previous); // stale: filePath is the good copy
         if (!QFile::rename(filePath, previous)) {
-            throw BackupError("Cannot replace " + filePath.toStdString());
+            throw BackupError(BackupError::Reason::CannotWrite,
+                              "Cannot replace " + filePath.toStdString());
         }
     }
     // Only `previous` is left if a write stopped half way: it stays until this one is in place.
     if (!QFile::rename(part, filePath)) {
         QFile::rename(previous, filePath);
-        throw BackupError("Cannot write " + filePath.toStdString());
+        throw BackupError(BackupError::Reason::CannotWrite,
+                          "Cannot write " + filePath.toStdString());
     }
     QFile::remove(previous);
+}
+
+// Whether `db` was written by writeBackup().
+bool isCabinetBackup(SQLite::Database& db)
+{
+    try {
+        return db.tableExists("backup_info") &&
+               db.execAndGet("SELECT value FROM backup_info WHERE key = 'application'")
+                       .getString() == kApplication;
+    } catch (const SQLite::Exception&) {
+        return false; // not a database at all
+    }
+}
+
+// Checks that `copy` is a Cabinet backup that can be restored, and brings it up to date.
+void prepare(SQLite::Database& copy)
+{
+    if (!isCabinetBackup(copy)) {
+        throw BackupError(BackupError::Reason::NotABackup, "Not a Cabinet backup");
+    }
+
+    const std::vector<Migration> migrations = Migrator::loadFromDirectory();
+    try {
+        if (copy.execAndGet("PRAGMA quick_check").getString() != "ok") {
+            throw BackupError(BackupError::Reason::Damaged, "The backup is damaged");
+        }
+        Migrator migrator(copy);
+        if (migrator.currentVersion() > migrations.back().version) {
+            throw BackupError(BackupError::Reason::TooNew, "Made by a newer version");
+        }
+        copy.exec("PRAGMA foreign_keys = ON"); // as the application migrates
+        migrator.migrate(migrations);
+    } catch (const BackupError&) {
+        throw;
+    } catch (const std::exception& e) {
+        // A backup SQLite cannot read through, or that cannot be brought up to date.
+        throw BackupError(BackupError::Reason::Damaged, e.what());
+    }
+}
+
+// Writes the images stored in `copy` that are missing from `imagesDir`, then removes what
+// marks it as a backup: a plain database is left.
+void unpack(SQLite::Database& copy, const QString& imagesDir)
+{
+    if (!QDir().mkpath(imagesDir)) {
+        throw BackupError(BackupError::Reason::CannotWrite,
+                          "Cannot create " + imagesDir.toStdString());
+    }
+    SQLite::Statement images(copy, "SELECT name, data FROM backup_image");
+    while (images.executeStep()) {
+        // Only the name: a path in a crafted backup must not lead outside the folder.
+        const QString name =
+            QFileInfo(QString::fromStdString(images.getColumn(0).getString())).fileName();
+        QFile file(QDir(imagesDir).filePath(name));
+        if (file.exists()) {
+            continue; // names are unique: the same image
+        }
+        const SQLite::Column data = images.getColumn(1);
+        if (!file.open(QIODevice::WriteOnly) ||
+            file.write(static_cast<const char*>(data.getBlob()), data.getBytes()) !=
+                data.getBytes() ||
+            !file.flush()) {
+            file.remove();
+            throw BackupError(BackupError::Reason::CannotWrite,
+                              "Cannot write " + file.fileName().toStdString());
+        }
+        file.setPermissions(QFile::ReadOwner | QFile::WriteOwner);
+    }
+    images.reset();
+    copy.exec("DROP TABLE backup_image");
+    copy.exec("DROP TABLE backup_info");
+}
+
+// restoreBackup(), through the working copy `work`.
+void restoreThrough(Database& db, const QString& backupFile, const QString& imagesDir,
+                    const QString& work)
+{
+    if (!QDir().mkpath(QFileInfo(work).absolutePath()) || !QFile::copy(backupFile, work)) {
+        throw BackupError(BackupError::Reason::CannotWrite,
+                          "Cannot copy " + backupFile.toStdString());
+    }
+    QFile::setPermissions(work, QFile::ReadOwner | QFile::WriteOwner);
+
+    try {
+        SQLite::Database copy(work.toStdString(), SQLite::OPEN_READWRITE);
+        prepare(copy);
+        unpack(copy, imagesDir);
+    } catch (const SQLite::Exception& e) { // its images cannot be read
+        throw BackupError(BackupError::Reason::Damaged, e.what());
+    } // closed before it is loaded
+
+    try {
+        db.restoreFrom(work);
+    } catch (const std::exception& e) {
+        throw BackupError(BackupError::Reason::CannotWrite, e.what());
+    }
 }
 
 } // namespace
@@ -85,7 +186,8 @@ void writeBackup(Database& db, const QString& imagesDir, const QString& filePath
                  const QDateTime& now)
 {
     if (!QDir().mkpath(QFileInfo(filePath).absolutePath())) {
-        throw BackupError("Cannot create the folder of " + filePath.toStdString());
+        throw BackupError(BackupError::Reason::CannotWrite,
+                          "Cannot create the folder of " + filePath.toStdString());
     }
     const QString part = filePath + QStringLiteral(".part");
     QFile::remove(part);
@@ -94,8 +196,30 @@ void writeBackup(Database& db, const QString& imagesDir, const QString& filePath
         replaceWith(part, filePath);
     } catch (const std::exception& e) {
         QFile::remove(part);
-        throw BackupError(e.what());
+        throw BackupError(BackupError::Reason::CannotWrite, e.what());
     }
+}
+
+void restoreBackup(Database& db, const QString& backupFile, const QString& imagesDir,
+                   const QString& workDir)
+{
+    if (!QFileInfo(backupFile).isFile()) {
+        throw BackupError(BackupError::Reason::NotABackup, "No file " + backupFile.toStdString());
+    }
+    // The backup itself is never changed: the work is done on a copy, removed in any case.
+    const QString work = QDir(workDir).filePath(QStringLiteral("restore.part"));
+    const auto removeWork = [&work] {
+        QFile::remove(work);
+        QFile::remove(work + QStringLiteral("-journal"));
+    };
+    removeWork();
+    try {
+        restoreThrough(db, backupFile, imagesDir, work);
+    } catch (...) {
+        removeWork();
+        throw;
+    }
+    removeWork();
 }
 
 } // namespace cabinet::data

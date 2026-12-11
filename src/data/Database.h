@@ -26,6 +26,9 @@ public:
 
     // Writes a consistent copy of the whole database to filePath, while it stays in use.
     void backupTo(const QString& filePath);
+    // Replaces the whole database with the one in filePath, in one step: on any failure it
+    // stays as it was. Nothing else may be using the database meanwhile.
+    void restoreFrom(const QString& filePath);
 
     // Location of the database file in the user's application data directory.
     // Requires QCoreApplication's organization/application names to be set.

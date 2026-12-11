@@ -25,6 +25,11 @@ void Database::backupTo(const QString& filePath)
     m_db.backup(filePath.toStdString().c_str(), SQLite::Database::Save);
 }
 
+void Database::restoreFrom(const QString& filePath)
+{
+    m_db.backup(filePath.toStdString().c_str(), SQLite::Database::Load);
+}
+
 QString Database::defaultFilePath()
 {
     const QString dir = QStandardPaths::writableLocation(QStandardPaths::AppDataLocation);
