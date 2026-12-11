@@ -41,6 +41,13 @@ class TestBackupManager : public QObject
         return data::inspectBackup(backup).patients;
     }
 
+    [[nodiscard]] int patients() const
+    {
+        return m_env->db->connection().execAndGet("SELECT COUNT(*) FROM patient").getInt();
+    }
+
+    [[nodiscard]] static QUrl url(const QString& path) { return QUrl::fromLocalFile(path); }
+
     void addPatient()
     {
         cabinet::core::Patient p;
@@ -206,6 +213,102 @@ private slots:
         QCOMPARE(backups().overdueText(),
                  QStringLiteral("No backup in the folder %1 since 11/12/2026.")
                      .arg(BackupSettings().folder()));
+    }
+
+    void previewsABackup()
+    {
+        addPatient();
+        QVERIFY(backups().backUpNow());
+        const QVariantMap preview = backups().preview(url(today(folder())));
+        QVERIFY(preview.value("ok").toBool());
+        QCOMPARE(preview.value("text").toString(),
+                 QStringLiteral("Backup of 11/12/2026 at 09:12: 1 patient(s), 0 consultation(s)."
+                                "\n\nThe current data will be replaced. A copy of it is kept "
+                                "first, in the backup folder."));
+    }
+
+    void restoresAfterCopyingTheCurrentData()
+    {
+        addPatient();
+        QVERIFY(backups().backUpNow());
+        const QString backup = today(folder());
+        m_now = m_now.addSecs(3600);
+        addPatient();
+        QSignalSpy listsReload(m_env->services.get(), &cabinet::app::AppServices::patientsChanged);
+
+        const QVariantMap result = backups().restore(url(backup));
+        QVERIFY(result.value("ok").toBool());
+        QCOMPARE(
+            result.value("text").toString(),
+            QStringLiteral("The backup of 11/12/2026 at 09:12 was restored. The data from "
+                           "before is in « Sauvegarde avant restauration 2026-12-11 10-12 »."));
+        QCOMPARE(patients(), 1);
+        QCOMPARE(listsReload.count(), 1);
+
+        // The copy holds the data from before: restoring it undoes the restore.
+        const QString copy = QDir(folder()).filePath(
+            QStringLiteral("Sauvegarde avant restauration 2026-12-11 10-12.cabinet"));
+        QCOMPARE(patientsIn(copy), 2);
+        // In the same minute: that copy stays, the new one is named apart.
+        QCOMPARE(backups().restore(url(copy)).value("text").toString(),
+                 QStringLiteral("The backup of 11/12/2026 at 10:12 was restored. The data from "
+                                "before is in « Sauvegarde avant restauration 2026-12-11 10-12 "
+                                "(2) »."));
+        QCOMPARE(patients(), 2);
+        QCOMPARE(patientsIn(copy), 2);
+    }
+
+    void refusesAFileThatIsNotABackup()
+    {
+        addPatient();
+        const QString notes = m_env->filesDir.filePath(QStringLiteral("notes.cabinet"));
+        QFile file(notes);
+        QVERIFY(file.open(QIODevice::WriteOnly));
+        file.write("Not a backup");
+        file.close();
+
+        const QString refused = QStringLiteral("This file is not a Cabinet backup.");
+        QCOMPARE(backups().preview(url(notes)).value("text").toString(), refused);
+        const QVariantMap result = backups().restore(url(notes));
+        QVERIFY(!result.value("ok").toBool());
+        QCOMPARE(result.value("text").toString(), refused);
+        QCOMPARE(patients(), 1);
+        QVERIFY(QDir(folder()).entryList(QDir::Files).isEmpty()); // no copy made for nothing
+    }
+
+    void restoresNothingWithoutACopyFirst()
+    {
+        QVERIFY(backups().backUpNow());
+        const QString backup = m_env->filesDir.filePath(QStringLiteral("chosen.cabinet"));
+        QVERIFY(QFile::copy(today(folder()), backup));
+        addPatient();
+        // Neither the chosen folder nor the fallback can take the copy.
+        BackupSettings().chooseFolder(url(unreachable("stick")));
+        QFile fallback(backups().fallbackFolder());
+        QVERIFY(fallback.open(QIODevice::WriteOnly));
+        fallback.close();
+
+        const QVariantMap result = backups().restore(url(backup));
+        QVERIFY(!result.value("ok").toBool());
+        QCOMPARE(result.value("text").toString(),
+                 QStringLiteral("The current data could not be copied first, so nothing was "
+                                "restored."));
+        QCOMPARE(patients(), 1);
+    }
+
+    void pruningKeepsTheCopiesBeforeRestoring()
+    {
+        QVERIFY(backups().backUpNow());
+        QVERIFY(backups().restore(url(today(folder()))).value("ok").toBool());
+        BackupSettings settings;
+        settings.setDaily(1);
+        settings.setMonths(0);
+        for (int day = 0; day < 3; ++day) {
+            m_now = m_now.addDays(1);
+            backups().backUpIfDue();
+        }
+        QCOMPARE(
+            QDir(folder()).entryList({QStringLiteral("Sauvegarde avant*")}, QDir::Files).size(), 1);
     }
 
     void backsUpWithoutALicence()

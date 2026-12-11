@@ -7,9 +7,12 @@ import Cabinet.Components
 import Cabinet.App
 
 // Settings › Backups: where backups go, how the last one went (with a button to back up
-// now), how many are kept (saved as changed), and where the data itself is kept.
+// now), restoring one, how many are kept (saved as changed), and where the data is kept.
 ColumnLayout {
     id: root
+
+    // What the last restore did: {ok, text}.
+    property var restoreResult: null
 
     spacing: Theme.spacing.xl
 
@@ -25,6 +28,43 @@ ColumnLayout {
             settings.chooseFolder(selectedFolder)
             AppServices.backups.backUpNow() // at once: does the new folder work?
         }
+    }
+
+    // Restoring: choose a file, see what it holds, confirm.
+    FileDialog {
+        id: restoreFileDialog
+        objectName: "restoreFileDialog"
+        title: qsTr("Choose the backup to restore")
+        currentFolder: settings.folderUrl
+        nameFilters: [qsTr("Cabinet backups (*.cabinet)")]
+        onAccepted: {
+            const preview = AppServices.backups.preview(selectedFile)
+            if (preview.ok) {
+                restoreDialog.file = selectedFile
+                restoreDialog.text = preview.text
+                restoreDialog.open()
+            } else {
+                refusedDialog.text = preview.text
+                refusedDialog.open()
+            }
+        }
+    }
+
+    ConfirmDialog {
+        id: restoreDialog
+        objectName: "restoreDialog"
+        property url file
+        title: qsTr("Restore this backup?")
+        confirmText: qsTr("Restore")
+        onConfirmed: root.restoreResult = AppServices.backups.restore(file)
+    }
+
+    ConfirmDialog {
+        id: refusedDialog
+        objectName: "refusedDialog"
+        title: qsTr("This file cannot be restored")
+        confirmText: qsTr("OK")
+        cancelText: ""
     }
 
     Card {
@@ -73,19 +113,39 @@ ColumnLayout {
                 wrapMode: Text.Wrap
             }
 
-            Button {
-                id: backUpNow
-                objectName: "backUpNow"
-                // Says so for a moment once done: the time shown may not change.
-                property bool done: false
-                text: done ? qsTr("Backed up ✓") : qsTr("Back up now")
-                onClicked: done = AppServices.backups.backUpNow()
+            RowLayout {
+                spacing: Theme.spacing.md
 
-                Timer {
-                    running: backUpNow.done
-                    interval: 2500
-                    onTriggered: backUpNow.done = false
+                Button {
+                    id: backUpNow
+                    objectName: "backUpNow"
+                    // Says so for a moment once done: the time shown may not change.
+                    property bool done: false
+                    text: done ? qsTr("Backed up ✓") : qsTr("Back up now")
+                    onClicked: done = AppServices.backups.backUpNow()
+
+                    Timer {
+                        running: backUpNow.done
+                        interval: 2500
+                        onTriggered: backUpNow.done = false
+                    }
                 }
+
+                Button {
+                    objectName: "restoreBackup"
+                    text: qsTr("Restore a backup…")
+                    enabled: !AppServices.license.readOnly
+                    onClicked: restoreFileDialog.open()
+                }
+            }
+
+            Text {
+                Layout.fillWidth: true
+                visible: root.restoreResult !== null
+                text: root.restoreResult?.text ?? ""
+                font: Theme.font.body
+                color: root.restoreResult?.ok ? Theme.color.ink : Theme.color.danger
+                wrapMode: Text.Wrap
             }
 
             GridLayout {

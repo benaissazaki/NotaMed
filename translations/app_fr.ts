@@ -50,12 +50,12 @@
 <context>
     <name>ConfirmDialog</name>
     <message>
-        <location filename="../src/Cabinet/Components/ConfirmDialog.qml" line="12"/>
+        <location filename="../src/Cabinet/Components/ConfirmDialog.qml" line="13"/>
         <source>Confirm</source>
         <translation>Confirmer</translation>
     </message>
     <message>
-        <location filename="../src/Cabinet/Components/ConfirmDialog.qml" line="13"/>
+        <location filename="../src/Cabinet/Components/ConfirmDialog.qml" line="14"/>
         <source>Cancel</source>
         <translation>Annuler</translation>
     </message>
@@ -917,72 +917,107 @@
 <context>
     <name>SettingsBackupsTab</name>
     <message>
-        <location filename="../src/Cabinet/App/pages/SettingsBackupsTab.qml" line="22"/>
+        <location filename="../src/Cabinet/App/pages/SettingsBackupsTab.qml" line="25"/>
         <source>Choose the backup folder</source>
         <translation>Choisir le dossier des sauvegardes</translation>
     </message>
     <message>
+        <location filename="../src/Cabinet/App/pages/SettingsBackupsTab.qml" line="37"/>
+        <source>Choose the backup to restore</source>
+        <translation>Choisir la sauvegarde à restaurer</translation>
+    </message>
+    <message>
         <location filename="../src/Cabinet/App/pages/SettingsBackupsTab.qml" line="39"/>
+        <source>Cabinet backups (*.cabinet)</source>
+        <translation>Sauvegardes Cabinet (*.cabinet)</translation>
+    </message>
+    <message>
+        <location filename="../src/Cabinet/App/pages/SettingsBackupsTab.qml" line="57"/>
+        <source>Restore this backup?</source>
+        <translation>Restaurer cette sauvegarde&#xa0;?</translation>
+    </message>
+    <message>
+        <location filename="../src/Cabinet/App/pages/SettingsBackupsTab.qml" line="58"/>
+        <source>Restore</source>
+        <translation>Restaurer</translation>
+    </message>
+    <message>
+        <location filename="../src/Cabinet/App/pages/SettingsBackupsTab.qml" line="65"/>
+        <source>This file cannot be restored</source>
+        <translation>Ce fichier ne peut pas être restauré</translation>
+    </message>
+    <message>
+        <location filename="../src/Cabinet/App/pages/SettingsBackupsTab.qml" line="66"/>
+        <source>OK</source>
+        <translation>OK</translation>
+    </message>
+    <message>
+        <location filename="../src/Cabinet/App/pages/SettingsBackupsTab.qml" line="79"/>
         <source>Every day, a copy of all your data is saved in this folder.</source>
         <translation>Chaque jour, une copie de toutes vos données est enregistrée dans ce dossier.</translation>
     </message>
     <message>
-        <location filename="../src/Cabinet/App/pages/SettingsBackupsTab.qml" line="47"/>
+        <location filename="../src/Cabinet/App/pages/SettingsBackupsTab.qml" line="87"/>
         <source>Backup folder</source>
         <translation>Dossier des sauvegardes</translation>
     </message>
     <message>
-        <location filename="../src/Cabinet/App/pages/SettingsBackupsTab.qml" line="48"/>
+        <location filename="../src/Cabinet/App/pages/SettingsBackupsTab.qml" line="88"/>
         <source>A USB stick or another disk is safer: a copy on this computer is lost with it.</source>
         <translation>Une clé USB ou un autre disque est plus sûr&#xa0;: une copie sur cet ordinateur disparaît avec lui.</translation>
     </message>
     <message>
-        <location filename="../src/Cabinet/App/pages/SettingsBackupsTab.qml" line="61"/>
+        <location filename="../src/Cabinet/App/pages/SettingsBackupsTab.qml" line="101"/>
         <source>Change…</source>
         <translation>Changer…</translation>
     </message>
     <message>
-        <location filename="../src/Cabinet/App/pages/SettingsBackupsTab.qml" line="81"/>
+        <location filename="../src/Cabinet/App/pages/SettingsBackupsTab.qml" line="124"/>
         <source>Backed up ✓</source>
         <translation>Sauvegardé ✓</translation>
     </message>
     <message>
-        <location filename="../src/Cabinet/App/pages/SettingsBackupsTab.qml" line="81"/>
+        <location filename="../src/Cabinet/App/pages/SettingsBackupsTab.qml" line="124"/>
         <source>Back up now</source>
         <translation>Sauvegarder maintenant</translation>
     </message>
     <message>
-        <location filename="../src/Cabinet/App/pages/SettingsBackupsTab.qml" line="100"/>
+        <location filename="../src/Cabinet/App/pages/SettingsBackupsTab.qml" line="136"/>
+        <source>Restore a backup…</source>
+        <translation>Restaurer une sauvegarde…</translation>
+    </message>
+    <message>
+        <location filename="../src/Cabinet/App/pages/SettingsBackupsTab.qml" line="160"/>
         <source>Latest backups kept</source>
         <translation>Dernières sauvegardes gardées</translation>
     </message>
     <message>
-        <location filename="../src/Cabinet/App/pages/SettingsBackupsTab.qml" line="102"/>
+        <location filename="../src/Cabinet/App/pages/SettingsBackupsTab.qml" line="162"/>
         <source>Between 1 and %1.</source>
         <translation>Entre 1 et %1.</translation>
     </message>
     <message>
-        <location filename="../src/Cabinet/App/pages/SettingsBackupsTab.qml" line="116"/>
+        <location filename="../src/Cabinet/App/pages/SettingsBackupsTab.qml" line="176"/>
         <source>Then one a month, for (months)</source>
         <translation>Puis une par mois, pendant (mois)</translation>
     </message>
     <message>
-        <location filename="../src/Cabinet/App/pages/SettingsBackupsTab.qml" line="118"/>
+        <location filename="../src/Cabinet/App/pages/SettingsBackupsTab.qml" line="178"/>
         <source>Between 0 and %1 months.</source>
         <translation>Entre 0 et %1 mois.</translation>
     </message>
     <message>
-        <location filename="../src/Cabinet/App/pages/SettingsBackupsTab.qml" line="132"/>
+        <location filename="../src/Cabinet/App/pages/SettingsBackupsTab.qml" line="192"/>
         <source>Older backups are deleted automatically. Saved automatically.</source>
         <translation>Les sauvegardes plus anciennes sont effacées automatiquement. Enregistré automatiquement.</translation>
     </message>
     <message>
-        <location filename="../src/Cabinet/App/pages/SettingsBackupsTab.qml" line="145"/>
+        <location filename="../src/Cabinet/App/pages/SettingsBackupsTab.qml" line="205"/>
         <source>Your data</source>
         <translation>Vos données</translation>
     </message>
     <message>
-        <location filename="../src/Cabinet/App/pages/SettingsBackupsTab.qml" line="146"/>
+        <location filename="../src/Cabinet/App/pages/SettingsBackupsTab.qml" line="206"/>
         <source>Everything stays on this computer, in this folder.</source>
         <translation>Tout reste sur cet ordinateur, dans ce dossier.</translation>
     </message>
@@ -1129,34 +1164,90 @@
 <context>
     <name>cabinet::app::BackupManager</name>
     <message>
-        <location filename="../src/Cabinet/App/controllers/BackupManager.cpp" line="35"/>
+        <location filename="../src/Cabinet/App/controllers/BackupManager.cpp" line="22"/>
+        <source>This file is not a Cabinet backup.</source>
+        <translation>Ce fichier n’est pas une sauvegarde Cabinet.</translation>
+    </message>
+    <message>
+        <location filename="../src/Cabinet/App/controllers/BackupManager.cpp" line="24"/>
+        <source>This backup is damaged: it cannot be restored.</source>
+        <translation>Cette sauvegarde est endommagée&#xa0;: elle ne peut pas être restaurée.</translation>
+    </message>
+    <message>
+        <location filename="../src/Cabinet/App/controllers/BackupManager.cpp" line="26"/>
+        <source>This backup comes from a newer version of Cabinet. Update Cabinet to restore it.</source>
+        <translation>Cette sauvegarde vient d’une version plus récente de Cabinet. Mettez Cabinet à jour pour la restaurer.</translation>
+    </message>
+    <message>
+        <location filename="../src/Cabinet/App/controllers/BackupManager.cpp" line="31"/>
+        <source>The backup could not be restored. Your data was not changed.</source>
+        <translation>La sauvegarde n’a pas pu être restaurée. Vos données n’ont pas changé.</translation>
+    </message>
+    <message>
+        <location filename="../src/Cabinet/App/controllers/BackupManager.cpp" line="59"/>
         <source>No backup yet.</source>
         <translation>Aucune sauvegarde pour l’instant.</translation>
     </message>
     <message>
-        <location filename="../src/Cabinet/App/controllers/BackupManager.cpp" line="39"/>
+        <location filename="../src/Cabinet/App/controllers/BackupManager.cpp" line="63"/>
         <source>Last backup: today at %1.</source>
         <translation>Dernière sauvegarde&#xa0;: aujourd’hui à %1.</translation>
     </message>
     <message>
-        <location filename="../src/Cabinet/App/controllers/BackupManager.cpp" line="41"/>
+        <location filename="../src/Cabinet/App/controllers/BackupManager.cpp" line="65"/>
         <source>Last backup: %1 at %2.</source>
         <translation>Dernière sauvegarde&#xa0;: le %1 à %2.</translation>
     </message>
     <message>
-        <location filename="../src/Cabinet/App/controllers/BackupManager.cpp" line="58"/>
+        <location filename="../src/Cabinet/App/controllers/BackupManager.cpp" line="82"/>
         <source>No backup in the folder %1 since %2.</source>
         <translation>Aucune sauvegarde dans le dossier %1 depuis le %2.</translation>
     </message>
     <message>
-        <location filename="../src/Cabinet/App/controllers/BackupManager.cpp" line="83"/>
+        <location filename="../src/Cabinet/App/controllers/BackupManager.cpp" line="107"/>
         <source>The folder %1 cannot be reached: today&apos;s backup was kept on this computer, in %2.</source>
         <translation>Le dossier %1 est introuvable&#xa0;: la sauvegarde du jour a été gardée sur cet ordinateur, dans %2.</translation>
     </message>
     <message>
-        <location filename="../src/Cabinet/App/controllers/BackupManager.cpp" line="87"/>
+        <location filename="../src/Cabinet/App/controllers/BackupManager.cpp" line="111"/>
         <source>The backup could not be written.</source>
         <translation>La sauvegarde n’a pas pu être enregistrée.</translation>
+    </message>
+    <message>
+        <location filename="../src/Cabinet/App/controllers/BackupManager.cpp" line="133"/>
+        <source>Backup of %1 at %2: %3, %4.</source>
+        <translation>Sauvegarde du %1 à %2&#xa0;: %3, %4.</translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../src/Cabinet/App/controllers/BackupManager.cpp" line="136"/>
+        <source>%Ln patient(s)</source>
+        <translation>
+            <numerusform>%Ln patient</numerusform>
+            <numerusform>%Ln patients</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../src/Cabinet/App/controllers/BackupManager.cpp" line="137"/>
+        <source>%Ln consultation(s)</source>
+        <translation>
+            <numerusform>%Ln consultation</numerusform>
+            <numerusform>%Ln consultations</numerusform>
+        </translation>
+    </message>
+    <message>
+        <location filename="../src/Cabinet/App/controllers/BackupManager.cpp" line="139"/>
+        <source>The current data will be replaced. A copy of it is kept first, in the backup folder.</source>
+        <translation>Les données actuelles seront remplacées. Une copie en est gardée d’abord, dans le dossier des sauvegardes.</translation>
+    </message>
+    <message>
+        <location filename="../src/Cabinet/App/controllers/BackupManager.cpp" line="174"/>
+        <source>The current data could not be copied first, so nothing was restored.</source>
+        <translation>Les données actuelles n’ont pas pu être copiées d’abord, donc rien n’a été restauré.</translation>
+    </message>
+    <message>
+        <location filename="../src/Cabinet/App/controllers/BackupManager.cpp" line="180"/>
+        <source>The backup of %1 at %2 was restored. The data from before is in « %3 ».</source>
+        <translation>La sauvegarde du %1 à %2 a été restaurée. Les données d’avant sont dans «&#xa0;%3&#xa0;».</translation>
     </message>
 </context>
 <context>

@@ -3,7 +3,8 @@ import QtQuick.Controls
 import QtQuick.Layouts
 import Cabinet.Theme
 
-// Small modal question with a confirm and a cancel action, centered in the window.
+// Small modal question with a confirm and a cancel action, centered in the window. With an
+// empty `cancelText`, a message with one button.
 ModalPopup {
     id: dialog
 
@@ -44,6 +45,7 @@ ModalPopup {
 
             Item { Layout.fillWidth: true }
             Button {
+                visible: dialog.cancelText.length > 0
                 text: dialog.cancelText
                 onClicked: dialog.close()
             }

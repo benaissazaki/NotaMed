@@ -35,6 +35,11 @@ AppServices::AppServices(data::Database& db, QString filesDirectory, QByteArray 
                kMaxImageSize)
     , m_backups(db, m_images.directory(), m_filesDirectory + QStringLiteral("/backups"))
 {
+    connect(&m_backups, &BackupManager::restored, this, [this] {
+        emit patientsChanged();
+        emit medicationsChanged();
+        emit consultationsChanged();
+    });
 }
 
 AppServices::~AppServices()

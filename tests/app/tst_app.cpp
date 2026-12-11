@@ -1,11 +1,14 @@
 #include "ConsultationFormController.h"
 #include "LanguageManager.h"
 #include "PatientFormController.h"
+#include "PatientListModel.h"
 #include "PrescriptionPrinter.h"
 #include "TestEnvironment.h"
 #include "core/licensing/License.h"
+#include "data/Backups.h"
 
 #include <QDir>
+#include <QFile>
 #include <QPainter>
 #include <QQmlApplicationEngine>
 #include <QQuickItem>
@@ -66,6 +69,35 @@ private:
             pending << item->childItems();
         }
         return nullptr;
+    }
+
+    // Clicks the visible button reading `text`.
+    void clickButton(const QString& text)
+    {
+        QList<QQuickItem*> pending{window()->contentItem()};
+        while (!pending.isEmpty()) {
+            QQuickItem* item = pending.takeFirst();
+            if (item->isVisible() && item->inherits("QQuickAbstractButton") &&
+                item->property("text").toString() == text) {
+                QTest::mouseClick(window(), Qt::LeftButton, {},
+                                  item->mapToScene(item->boundingRect().center()).toPoint());
+                QTest::qWait(300);
+                return;
+            }
+            pending << item->childItems();
+        }
+        QFAIL(qPrintable(QStringLiteral("No button ") + text));
+    }
+
+    // In the backups tab, as if `file` was chosen with « Restaurer une sauvegarde… ».
+    void chooseBackupToRestore(const QString& file)
+    {
+        QObject* dialog = findPage("SettingsBackupsTab")
+                              ->findChild<QObject*>(QStringLiteral("restoreFileDialog"));
+        QVERIFY(dialog);
+        QVERIFY(dialog->setProperty("selectedFile", QUrl::fromLocalFile(file)));
+        QVERIFY(QMetaObject::invokeMethod(dialog, "accepted"));
+        QTest::qWait(300);
     }
 
     // Clicks the link of the top banner.
@@ -218,6 +250,63 @@ private slots:
         shell->setProperty("section", QStringLiteral("dashboard"));
         QTest::qWait(300);
         screenshot(language + QStringLiteral("-6-dashboard-narrow"));
+    }
+
+    void restoringABackup()
+    {
+        m_env->services->completeOnboarding();
+        cabinet::core::Patient p;
+        p.lastName = QStringLiteral("Benali");
+        p.firstName = QStringLiteral("Fatima");
+        p.insertionDate = QDate(2024, 1, 15);
+        m_env->services->patients().create(p);
+        auto* backups = m_env->services->backups();
+        backups->setClock([] { return QDateTime(QDate(2026, 12, 10), QTime(18, 40)); });
+        QVERIFY(backups->backUpNow());
+        const QString backup =
+            cabinet::data::dailyBackupPath(m_env->backupDir.path(), QDate(2026, 12, 10));
+        p.lastName = QStringLiteral("Zerrouki");
+        p.firstName = QStringLiteral("Amine");
+        m_env->services->patients().create(p);
+        backups->setClock([] { return QDateTime(QDate(2026, 12, 11), QTime(9, 30)); });
+
+        start();
+        setLanguage(QStringLiteral("fr"));
+        const auto* patients =
+            findPage("PatientsPage")->findChild<cabinet::app::PatientListModel*>();
+        QVERIFY(patients);
+        QCOMPARE(patients->count(), 2);
+        QVERIFY(QMetaObject::invokeMethod(findPage("AppShell"), "openSettings",
+                                          Q_ARG(QVariant, QStringLiteral("backups"))));
+        QTest::qWait(300);
+
+        // A file that is not a backup: said so, nothing else.
+        const QString notes = m_env->filesDir.filePath(QStringLiteral("notes.cabinet"));
+        QFile file(notes);
+        QVERIFY(file.open(QIODevice::WriteOnly));
+        file.write("Not a backup");
+        file.close();
+        chooseBackupToRestore(notes);
+        screenshot(QStringLiteral("fr-22-restore-refused"));
+        clickButton(QStringLiteral("OK"));
+
+        // The backup: what it holds, then Enter (a reflex) does not restore it.
+        chooseBackupToRestore(backup);
+        screenshot(QStringLiteral("fr-22-restore-confirm"));
+        QTest::keyClick(window(), Qt::Key_Return);
+        QTest::qWait(200);
+        QVERIFY(findPage("SettingsBackupsTab")
+                    ->findChild<QObject*>(QStringLiteral("restoreDialog"))
+                    ->property("opened")
+                    .toBool());
+        clickButton(QStringLiteral("Restaurer"));
+        screenshot(QStringLiteral("fr-22-restored"));
+
+        QVERIFY(QMetaObject::invokeMethod(findPage("AppShell"), "navigate",
+                                          Q_ARG(QVariant, QStringLiteral("patients"))));
+        QTest::qWait(300);
+        patients = findPage("PatientsPage")->findChild<cabinet::app::PatientListModel*>();
+        QCOMPARE(patients->count(), 1);
     }
 
     void backupsTab()
@@ -637,6 +726,12 @@ private slots:
         QObject* settings = findPage("SettingsPage");
         QVERIFY(settings);
         QCOMPARE(settings->property("tab").toString(), QStringLiteral("licence"));
+        // Without a licence, a backup cannot be restored (it would change the data).
+        settings->setProperty("tab", QStringLiteral("backups"));
+        QTest::qWait(200);
+        QVERIFY(!findItem(QStringLiteral("restoreBackup"))->isEnabled());
+        settings->setProperty("tab", QStringLiteral("licence"));
+        QTest::qWait(200);
         screenshot(language + QStringLiteral("-8-licence-missing"));
 
         cabinet::core::License l;

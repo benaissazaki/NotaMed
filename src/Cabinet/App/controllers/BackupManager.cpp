@@ -2,7 +2,9 @@
 
 #include "data/Backups.h"
 
+#include <QDir>
 #include <QFile>
+#include <QFileInfo>
 #include <QSettings>
 
 namespace cabinet::app {
@@ -11,6 +13,28 @@ namespace {
 
 constexpr QLatin1StringView kLastKey("backup/last");
 constexpr QLatin1StringView kFirstStartKey("backup/firstStart");
+
+// Why `e` stops a restore, for the doctor.
+QString refusal(const data::BackupError& e)
+{
+    switch (e.reason()) {
+    case data::BackupError::Reason::NotABackup:
+        return BackupManager::tr("This file is not a Cabinet backup.");
+    case data::BackupError::Reason::Damaged:
+        return BackupManager::tr("This backup is damaged: it cannot be restored.");
+    case data::BackupError::Reason::TooNew:
+        return BackupManager::tr("This backup comes from a newer version of Cabinet. Update "
+                                 "Cabinet to restore it.");
+    case data::BackupError::Reason::CannotWrite:
+        break;
+    }
+    return BackupManager::tr("The backup could not be restored. Your data was not changed.");
+}
+
+QVariantMap result(bool ok, const QString& text)
+{
+    return {{QStringLiteral("ok"), ok}, {QStringLiteral("text"), text}};
+}
 
 } // namespace
 
@@ -98,6 +122,69 @@ void BackupManager::backUpIfDue()
     }
     if (!QFile::exists(data::dailyBackupPath(m_settings.folder(), m_clock().date()))) {
         backUpNow();
+    }
+}
+
+QVariantMap BackupManager::preview(const QUrl& file) const
+{
+    try {
+        const data::BackupInfo info = data::inspectBackup(file.toLocalFile());
+        return result(
+            true, tr("Backup of %1 at %2: %3, %4.")
+                          .arg(info.createdAt.toString(QStringLiteral("dd/MM/yyyy")),
+                               info.createdAt.toString(QStringLiteral("HH:mm")),
+                               tr("%Ln patient(s)", nullptr, info.patients),
+                               tr("%Ln consultation(s)", nullptr, info.consultations)) +
+                      QStringLiteral("\n\n") +
+                      tr("The current data will be replaced. A copy of it is kept first, in the "
+                         "backup folder."));
+    } catch (const data::BackupError& e) {
+        qWarning("Cannot restore %s: %s", qPrintable(file.toLocalFile()), e.what());
+        return result(false, refusal(e));
+    }
+}
+
+QString BackupManager::backUpBeforeRestore(const QDateTime& now)
+{
+    const QString name = QStringLiteral("Sauvegarde avant restauration %1")
+                             .arg(now.toString(QStringLiteral("yyyy-MM-dd HH-mm")));
+    for (const QString& folder : {m_settings.folder(), m_fallbackFolder}) {
+        // Never over an earlier copy: it may be the very file being restored.
+        QString path = QDir(folder).filePath(name + QStringLiteral(".cabinet"));
+        for (int n = 2; QFile::exists(path); ++n) {
+            path = QDir(folder).filePath(QStringLiteral("%1 (%2).cabinet").arg(name).arg(n));
+        }
+        try {
+            data::writeBackup(m_db, m_imagesDirectory, path, now);
+            return path;
+        } catch (const data::BackupError& e) {
+            qWarning("Cannot copy the data to %s: %s", qPrintable(path), e.what());
+        }
+    }
+    return {};
+}
+
+QVariantMap BackupManager::restore(const QUrl& file)
+{
+    const QString path = file.toLocalFile();
+    try {
+        const data::BackupInfo info = data::inspectBackup(path); // refused before any copy
+        const QString copy = backUpBeforeRestore(m_clock());
+        if (copy.isEmpty()) {
+            return result(false, tr("The current data could not be copied first, so nothing "
+                                    "was restored."));
+        }
+        QDir().mkpath(m_fallbackFolder); // where the backup is prepared
+        data::restoreBackup(m_db, path, m_imagesDirectory, m_fallbackFolder);
+        emit restored();
+        return result(true, tr("The backup of %1 at %2 was restored. The data from before is "
+                               "in « %3 ».")
+                                .arg(info.createdAt.toString(QStringLiteral("dd/MM/yyyy")),
+                                     info.createdAt.toString(QStringLiteral("HH:mm")),
+                                     QFileInfo(copy).completeBaseName()));
+    } catch (const data::BackupError& e) {
+        qWarning("Cannot restore %s: %s", qPrintable(path), e.what());
+        return result(false, refusal(e));
     }
 }
 
