@@ -1,6 +1,7 @@
 #include "data/Backups.h"
 #include "data/Database.h"
 #include "data/Migrator.h"
+#include "data/repositories/ConsultationRepository.h"
 #include "data/repositories/PatientRepository.h"
 
 #include <QDir>
@@ -62,13 +63,13 @@ class TestBackups : public QObject
     QString m_imagesDir;
     std::unique_ptr<data::Database> m_db;
 
-    void addPatient(const QString& lastName)
+    core::Patient addPatient(const QString& lastName)
     {
         core::Patient p;
         p.lastName = lastName;
         p.firstName = QStringLiteral("Fatima");
         p.insertionDate = kNow.date();
-        data::PatientRepository(m_db->connection()).create(p, kNow.date());
+        return data::PatientRepository(m_db->connection()).create(p, kNow.date());
     }
 
     [[nodiscard]] QString path(const char* name) const { return m_dir.filePath(name); }
@@ -87,9 +88,15 @@ class TestBackups : public QObject
         return m_dir.filePath(QStringLiteral("work-%1").arg(QTest::currentTestFunction()));
     }
 
-    // Restoring `backup` fails for `reason`, and changes nothing.
+    // Reading and restoring `backup` both fail for `reason`, and change nothing.
     void refused(const QString& backup, data::BackupError::Reason reason)
     {
+        try {
+            (void)data::inspectBackup(backup);
+            QFAIL("read");
+        } catch (const data::BackupError& e) {
+            QCOMPARE(e.reason(), reason);
+        }
         const QStringList before = patientNames();
         try {
             data::restoreBackup(*m_db, backup, m_imagesDir, workDir());
@@ -180,7 +187,57 @@ private slots:
             data::writeBackup(*m_db, m_imagesDir, path("blocker/Cabinet/x.cabinet"), kNow));
     }
 
-    // --- Restoring
+    // --- Reading, then restoring
+
+    void readsWhatABackupHolds()
+    {
+        const core::Patient benali = addPatient(QStringLiteral("Benali"));
+        addPatient(QStringLiteral("Zerrouki"));
+        core::Consultation c;
+        c.patientId = benali.id;
+        c.date = kNow.date();
+        data::ConsultationRepository(m_db->connection()).create(c, kNow.date());
+        const QString backup = path("reads.cabinet");
+        data::writeBackup(*m_db, m_imagesDir, backup, kNow);
+        const QByteArray bytes = [&] {
+            QFile f(backup);
+            return f.open(QIODevice::ReadOnly) ? f.readAll() : QByteArray();
+        }();
+
+        const data::BackupInfo info = data::inspectBackup(backup);
+        QCOMPARE(info.createdAt, kNow);
+        QCOMPARE(info.patients, 2);
+        QCOMPARE(info.consultations, 1);
+        // Read only: the file is as it was, with nothing beside it.
+        QFile after(backup);
+        QVERIFY(after.open(QIODevice::ReadOnly));
+        QCOMPARE(after.readAll(), bytes);
+        QCOMPARE(QDir(m_dir.path()).entryList({QStringLiteral("reads.cabinet*")}).size(), 1);
+    }
+
+    void readsAnOlderBackup()
+    {
+        // Made by a version without consultations: none are counted.
+        data::Database old(m_dir.filePath(QStringLiteral("older.sqlite")));
+        auto migrations = data::Migrator::loadFromDirectory();
+        migrations.resize(2);
+        data::Migrator(old.connection()).migrate(migrations);
+        const QString backup = path("older.cabinet");
+        data::writeBackup(old, m_imagesDir, backup, kNow);
+
+        const data::BackupInfo info = data::inspectBackup(backup);
+        QCOMPARE(info.patients, 0);
+        QCOMPARE(info.consultations, 0);
+    }
+
+    void refusesABackupWithoutADate()
+    {
+        const QString backup = path("nodate.cabinet");
+        data::writeBackup(*m_db, m_imagesDir, backup, kNow);
+        SQLite::Database(backup.toStdString(), SQLite::OPEN_READWRITE)
+            .exec("UPDATE backup_info SET value = 'yesterday' WHERE key = 'created_at'");
+        refused(backup, data::BackupError::Reason::Damaged);
+    }
 
     void restoresTheDataAndTheImages()
     {
@@ -286,7 +343,16 @@ private slots:
             other.exec("VACUUM");
         }
         addPatient(QStringLiteral("Benali"));
-        refused(backup, data::BackupError::Reason::CannotWrite);
+        QCOMPARE(data::inspectBackup(backup).patients, 0); // a sound backup to read
+
+        try {
+            data::restoreBackup(*m_db, backup, m_imagesDir, workDir());
+            QFAIL("restored");
+        } catch (const data::BackupError& e) {
+            QCOMPARE(e.reason(), data::BackupError::Reason::CannotWrite);
+        }
+        QCOMPARE(patientNames(), QStringList{QStringLiteral("Benali")});
+        QVERIFY(QDir(workDir()).isEmpty());
     }
 
     void failsWhenAnImageCannotBeRead()

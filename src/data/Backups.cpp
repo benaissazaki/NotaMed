@@ -96,28 +96,52 @@ bool isCabinetBackup(SQLite::Database& db)
     }
 }
 
+// Reads `db` as a backup that this version can restore, and returns what it holds.
+// Throws BackupError: not a backup, damaged, or made by a newer version.
+BackupInfo check(SQLite::Database& db, int newestVersion)
+{
+    if (!isCabinetBackup(db)) {
+        throw BackupError(BackupError::Reason::NotABackup, "Not a Cabinet backup");
+    }
+    try {
+        if (db.execAndGet("PRAGMA quick_check").getString() != "ok") {
+            throw BackupError(BackupError::Reason::Damaged, "The backup is damaged");
+        }
+        if (Migrator(db).currentVersion() > newestVersion) {
+            throw BackupError(BackupError::Reason::TooNew, "Made by a newer version");
+        }
+        BackupInfo info;
+        info.createdAt = QDateTime::fromString(
+            QString::fromStdString(
+                db.execAndGet("SELECT value FROM backup_info WHERE key = 'created_at'")
+                    .getString()),
+            Qt::ISODate);
+        if (!info.createdAt.isValid()) {
+            throw BackupError(BackupError::Reason::Damaged, "The backup has no valid date");
+        }
+        // An older backup may not have every table.
+        const auto rows = [&db](const char* table) {
+            return db.tableExists(table)
+                       ? db.execAndGet(std::string("SELECT count(*) FROM ") + table).getInt()
+                       : 0;
+        };
+        info.patients = rows("patient");
+        info.consultations = rows("consultation");
+        return info;
+    } catch (const SQLite::Exception& e) { // cannot be read through
+        throw BackupError(BackupError::Reason::Damaged, e.what());
+    }
+}
+
 // Checks that `copy` is a Cabinet backup that can be restored, and brings it up to date.
 void prepare(SQLite::Database& copy)
 {
-    if (!isCabinetBackup(copy)) {
-        throw BackupError(BackupError::Reason::NotABackup, "Not a Cabinet backup");
-    }
-
     const std::vector<Migration> migrations = Migrator::loadFromDirectory();
+    (void)check(copy, migrations.back().version);
     try {
-        if (copy.execAndGet("PRAGMA quick_check").getString() != "ok") {
-            throw BackupError(BackupError::Reason::Damaged, "The backup is damaged");
-        }
-        Migrator migrator(copy);
-        if (migrator.currentVersion() > migrations.back().version) {
-            throw BackupError(BackupError::Reason::TooNew, "Made by a newer version");
-        }
         copy.exec("PRAGMA foreign_keys = ON"); // as the application migrates
-        migrator.migrate(migrations);
-    } catch (const BackupError&) {
-        throw;
-    } catch (const std::exception& e) {
-        // A backup SQLite cannot read through, or that cannot be brought up to date.
+        Migrator(copy).migrate(migrations);
+    } catch (const std::exception& e) { // cannot be brought up to date
         throw BackupError(BackupError::Reason::Damaged, e.what());
     }
 }
@@ -197,6 +221,19 @@ void writeBackup(Database& db, const QString& imagesDir, const QString& filePath
     } catch (const std::exception& e) {
         QFile::remove(part);
         throw BackupError(BackupError::Reason::CannotWrite, e.what());
+    }
+}
+
+BackupInfo inspectBackup(const QString& filePath)
+{
+    if (!QFileInfo(filePath).isFile()) {
+        throw BackupError(BackupError::Reason::NotABackup, "No file " + filePath.toStdString());
+    }
+    try {
+        SQLite::Database db(filePath.toStdString(), SQLite::OPEN_READONLY);
+        return check(db, Migrator::loadFromDirectory().back().version);
+    } catch (const SQLite::Exception& e) { // cannot even be opened
+        throw BackupError(BackupError::Reason::NotABackup, e.what());
     }
 }
 

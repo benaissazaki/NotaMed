@@ -42,6 +42,19 @@ private:
 void writeBackup(Database& db, const QString& imagesDir, const QString& filePath,
                  const QDateTime& now);
 
+// What a backup holds, to show before restoring it.
+struct BackupInfo
+{
+    QDateTime createdAt;
+    int patients = 0;
+    int consultations = 0;
+};
+
+// Reads the backup in `filePath` without changing it. Throws BackupError, for the same
+// reasons restoreBackup() would refuse it: not a backup, damaged, or made by a newer
+// version.
+[[nodiscard]] BackupInfo inspectBackup(const QString& filePath);
+
 // Replaces everything in `db` with the backup in `backupFile`, and puts its images that are
 // missing back into `imagesDir`. The backup is checked, brought up to date (if an older
 // version of the application made it) and cleaned in a working copy in `workDir`, then
