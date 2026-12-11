@@ -8,6 +8,8 @@ qt_add_library(cabinet_data STATIC
     DataError.h
     FileStore.h
     FileStore.cpp
+    Backups.h
+    Backups.cpp
     repositories/RepositorySupport.h
     repositories/PatientRepository.h
     repositories/PatientRepository.cpp
