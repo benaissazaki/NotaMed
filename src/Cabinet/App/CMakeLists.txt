@@ -18,6 +18,7 @@ qt_add_qml_module(cabinet_appmodule
         pages/PatientDetail.qml
         pages/PatientFile.qml
         pages/PatientsPage.qml
+        pages/PrescriptionDialog.qml
         pages/SettingsPage.qml
         pages/Sidebar.qml
         pages/WelcomePage.qml
@@ -40,6 +41,10 @@ qt_add_qml_module(cabinet_appmodule
         models/MedicationListModel.cpp
         controllers/ConsultationFormController.h
         controllers/ConsultationFormController.cpp
+        controllers/PracticeController.h
+        controllers/PracticeController.cpp
+        controllers/PrescriptionPrinter.h
+        controllers/PrescriptionPrinter.cpp
         models/ConsultationLinesModel.h
         models/ConsultationLinesModel.cpp
         models/ConsultationListModel.h
@@ -60,6 +65,7 @@ target_link_libraries(cabinet_appmodule
         cabinet_core
         cabinet_data
         cabinet_print
+        Qt6::PrintSupport
     PRIVATE
         cabinet_theme
         cabinet_style

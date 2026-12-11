@@ -15,6 +15,7 @@ namespace {
 
 AppServices* s_instance = nullptr;
 const auto kOnboardedKey = QStringLiteral("app/onboarded");
+constexpr qint64 kMaxImageSize = qint64{10} * 1024 * 1024; // 10 MB: a logo, not a photo album
 
 } // namespace
 
@@ -28,6 +29,10 @@ AppServices::AppServices(data::Database& db, QString filesDirectory, QByteArray 
     , m_patients(db.connection())
     , m_medications(db.connection())
     , m_consultations(db.connection())
+    , m_practice(db.connection())
+    , m_images(m_filesDirectory + QStringLiteral("/images"),
+               {QStringLiteral("png"), QStringLiteral("jpg"), QStringLiteral("jpeg")},
+               kMaxImageSize)
 {
 }
 

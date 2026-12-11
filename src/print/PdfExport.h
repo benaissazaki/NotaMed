@@ -4,10 +4,13 @@
 
 #include <QImage>
 #include <QList>
+#include <QPageSize>
 #include <QString>
 
 #include <functional>
 #include <memory>
+
+class QPagedPaintDevice;
 
 namespace cabinet::print {
 
@@ -15,12 +18,18 @@ namespace cabinet::print {
 // Documents are laid out in the device's units, so each output builds its own.
 using DocumentFactory = std::function<std::unique_ptr<PageLayout>(const QPaintDevice& device)>;
 
-// Writes the document as an A4 PDF at `filePath`, fonts embedded. Returns false when
-// the file cannot be written.
+// Lays the document out on `device` (a PDF writer or a printer, already set to the
+// document's page size) and paints every page. Returns false when the device fails.
+[[nodiscard]] bool paintDocument(QPagedPaintDevice& device, const DocumentFactory& document);
+
+// Writes the document as a PDF at `filePath`, fonts embedded. Returns false when the
+// file cannot be written.
 [[nodiscard]] bool writePdf(const QString& filePath, const QString& title,
-                            const DocumentFactory& document);
+                            const DocumentFactory& document,
+                            QPageSize::PageSizeId pageSize = QPageSize::A4);
 
 // The document's pages as images at `dpi` (white background), for previews and tests.
-[[nodiscard]] QList<QImage> renderPages(const DocumentFactory& document, int dpi = 150);
+[[nodiscard]] QList<QImage> renderPages(const DocumentFactory& document, int dpi = 150,
+                                        QPageSize::PageSizeId pageSize = QPageSize::A4);
 
 } // namespace cabinet::print

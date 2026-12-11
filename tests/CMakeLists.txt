@@ -1,3 +1,6 @@
+# QtPdf reads printed documents back.
+find_package(Qt6 REQUIRED COMPONENTS Pdf)
+
 # cabinet_add_test(<name> SOURCES <files...> LIBS <targets...>)
 function(cabinet_add_test name)
     cmake_parse_arguments(ARG "" "" "SOURCES;LIBS" ${ARGN})

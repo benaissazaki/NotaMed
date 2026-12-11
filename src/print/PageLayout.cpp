@@ -11,8 +11,6 @@ namespace cabinet::print {
 namespace {
 
 constexpr qreal kMillimetresPerInch = 25.4;
-constexpr qreal kA4Width = 210;
-constexpr qreal kA4Height = 297;
 
 } // namespace
 
@@ -42,12 +40,13 @@ QString joined(const QStringList& parts)
     return kept.join(QStringLiteral(" · "));
 }
 
-PageLayout::PageLayout(const QPaintDevice& device, bool rightToLeft)
+PageLayout::PageLayout(const QPaintDevice& device, bool rightToLeft, QPageSize::PageSizeId pageSize)
     : m_device(&device)
     , m_rightToLeft(rightToLeft)
     , m_dpi(device.logicalDpiY())
 {
-    m_pageSize = QSizeF(mm(kA4Width), mm(kA4Height));
+    const QSizeF size = QPageSize(pageSize).size(QPageSize::Millimeter);
+    m_pageSize = QSizeF(mm(size.width()), mm(size.height()));
     m_left = mm(18);
     m_width = m_pageSize.width() - (2 * m_left);
     m_top = mm(16);
@@ -60,10 +59,15 @@ void PageLayout::paintPage(QPainter& painter, int page) const
         return;
     }
     painter.save();
+    // Laid out in square units of the vertical resolution: a device whose dots are not
+    // square (some printers) gets them stretched to its own horizontal resolution.
+    if (const QPaintDevice* device = painter.device(); device != nullptr) {
+        painter.scale(static_cast<qreal>(device->logicalDpiX()) / device->logicalDpiY(), 1.0);
+    }
     painter.setRenderHints(QPainter::Antialiasing | QPainter::TextAntialiasing);
     painter.setLayoutDirection(m_rightToLeft ? Qt::RightToLeft : Qt::LeftToRight);
     for (const Operation& op : m_pages[static_cast<std::size_t>(page)]) {
-        const QColor color = op.color.isValid() ? op.color : palette::kInk;
+        const QColor color = op.color.isValid() ? op.color : m_ink;
         switch (op.kind) {
         case Operation::Kind::Text:
             painter.setFont(font(op.style));
@@ -148,6 +152,15 @@ QFont PageLayout::font(Style style) const
         break;
     case Style::Stamp:
         font.setPointSizeF(50);
+        font.setWeight(QFont::Bold);
+        break;
+    case Style::SansHeading:
+        font.setPointSizeF(16);
+        font.setWeight(QFont::Bold);
+        font.setLetterSpacing(QFont::PercentageSpacing, 106);
+        break;
+    case Style::SansName:
+        font.setPointSizeF(12.5);
         font.setWeight(QFont::Bold);
         break;
     }

@@ -1,9 +1,11 @@
 #pragma once
 
 #include "LicenseManager.h"
+#include "data/FileStore.h"
 #include "data/repositories/ConsultationRepository.h"
 #include "data/repositories/MedicationRepository.h"
 #include "data/repositories/PatientRepository.h"
+#include "data/repositories/PracticeRepository.h"
 
 #include <QObject>
 #include <QString>
@@ -61,6 +63,9 @@ public:
     void notifyMedicationsChanged() { emit medicationsChanged(); }
 
     [[nodiscard]] data::ConsultationRepository& consultations() { return m_consultations; }
+    [[nodiscard]] data::PracticeRepository& practice() { return m_practice; }
+    // Images the user chose (the practice's logo): PNG or JPEG.
+    [[nodiscard]] const data::FileStore& images() const { return m_images; }
     // Call after any change to consultations, so lists refresh.
     void notifyConsultationsChanged() { emit consultationsChanged(); }
 
@@ -80,6 +85,8 @@ private:
     data::PatientRepository m_patients;
     data::MedicationRepository m_medications;
     data::ConsultationRepository m_consultations;
+    data::PracticeRepository m_practice;
+    data::FileStore m_images;
 };
 
 } // namespace cabinet::app

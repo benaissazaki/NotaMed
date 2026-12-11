@@ -4,6 +4,7 @@
 #include <QDate>
 #include <QFont>
 #include <QImage>
+#include <QPageSize>
 #include <QRectF>
 #include <QSizeF>
 #include <QString>
@@ -34,10 +35,10 @@ inline const QColor kHeaderFill(0xF4, 0xF1, 0xEA);
 // Non-empty parts joined with " · ".
 [[nodiscard]] QString joined(const QStringList& parts);
 
-// A document laid out once on A4 pages, then painted page by page: text, rules, fills and
-// frames recorded per page in the device units of `device`, so it paints identically on
-// a PDF writer or an image of that size. Positions are logical (start side = left) and
-// mirrored for right-to-left documents when recorded.
+// A document laid out once on pages of one size (A4 unless told), then painted page by page: text,
+// rules, fills and frames recorded per page in the device units of `device`, so it paints
+// identically on a PDF writer or an image of that size. Positions are logical (start side = left)
+// and mirrored for right-to-left documents when recorded.
 class PageLayout
 {
 public:
@@ -61,10 +62,13 @@ protected:
         Name,    // the seller's name
         TableHeader,
         Total,
-        Stamp, // across the page
+        Stamp,       // across the page
+        SansHeading, // a title in the body's font
+        SansName,    // a name in the body's font
     };
 
-    PageLayout(const QPaintDevice& device, bool rightToLeft);
+    PageLayout(const QPaintDevice& device, bool rightToLeft,
+               QPageSize::PageSizeId pageSize = QPageSize::A4);
 
     [[nodiscard]] bool rightToLeft() const { return m_rightToLeft; }
     [[nodiscard]] QSizeF pageSize() const { return m_pageSize; }
@@ -83,6 +87,9 @@ protected:
     void newPage();
     // Operations are added to this page (from 0) from now on.
     void setCurrentPage(int page);
+
+    // The colour of text and lines given none.
+    QColor m_ink = palette::kInk;
 
     // Content area, logical.
     qreal m_left = 0;

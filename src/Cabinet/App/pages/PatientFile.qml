@@ -10,7 +10,8 @@ import Cabinet.App
 // A patient's file, in two tabs: « Dossier » (identity and contact) and « Consultations »,
 // where a consultation opens in place of the list. The name and the tabs stay at the top,
 // with the actions of the tab shown at their right. Ctrl+Tab switches tabs; the work in
-// a tab stays as it is while the other is shown.
+// a tab stays as it is while the other is shown. Ctrl+P prints the open consultation's
+// prescription.
 ColumnLayout {
     id: root
 
@@ -49,6 +50,22 @@ ColumnLayout {
             root.consultationOpen = false
     }
 
+    // Saves the open consultation if needed, then shows its prescription. The consultation
+    // stays open behind it.
+    function printPrescription() {
+        if (root.consultation.modified) {
+            root.savingToPrint = true
+            const saved = root.consultation.save()
+            root.savingToPrint = false
+            if (!saved)
+                return // its errors show in the form
+        }
+        prescriptionDialog.openFor(root.consultation.consultationId)
+    }
+
+    // A save made to print: the consultation stays open.
+    property bool savingToPrint: false
+
     function save() {
         if (root.showingConsultation)
             root.consultation.save()
@@ -64,10 +81,23 @@ ColumnLayout {
         onActivated: root.consultationsTab = !root.consultationsTab
     }
 
+    Shortcut {
+        sequences: [StandardKey.Print]
+        enabled: root.visible && root.showingConsultation && consultationEditor.canPrint
+        onActivated: root.printPrescription()
+    }
+
+    PrescriptionDialog {
+        id: prescriptionDialog
+    }
+
     Connections {
         target: root.consultation
         // Back to the list, where the consultation now shows (or no longer does).
-        function onSaved() { root.consultationOpen = false }
+        function onSaved() {
+            if (!root.savingToPrint)
+                root.consultationOpen = false
+        }
         function onRemoved() { root.consultationOpen = false }
     }
 
@@ -220,10 +250,12 @@ ColumnLayout {
     }
 
     ConsultationEditor {
+        id: consultationEditor
         Layout.fillWidth: true
         Layout.fillHeight: true
         visible: root.showingConsultation
         form: root.consultation
         readOnly: root.readOnly
+        onPrintRequested: root.printPrescription()
     }
 }

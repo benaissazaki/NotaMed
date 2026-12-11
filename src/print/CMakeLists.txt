@@ -7,6 +7,8 @@ qt_add_library(cabinet_print STATIC
     PageLayout.cpp
     PdfExport.h
     PdfExport.cpp
+    Prescription.h
+    Prescription.cpp
 )
 
 target_include_directories(cabinet_print PUBLIC "${PROJECT_SOURCE_DIR}/src")

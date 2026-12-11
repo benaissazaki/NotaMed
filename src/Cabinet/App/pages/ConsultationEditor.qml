@@ -17,6 +17,10 @@ ScrollView {
     required property ConsultationFormController form
     property bool readOnly: false
 
+    // « Imprimer l'ordonnance » (Ctrl+P): there is something to print, saved or to save.
+    readonly property bool canPrint: !form.isNew || (form.modified && !readOnly)
+    signal printRequested()
+
     contentWidth: availableWidth
     clip: true
 
@@ -128,7 +132,6 @@ ScrollView {
             ColumnLayout {
                 width: parent.width
                 spacing: Theme.spacing.md
-                enabled: !root.readOnly
 
                 Text {
                     text: qsTr("Medications")
@@ -163,6 +166,7 @@ ScrollView {
 
                     delegate: ConsultationLine {
                         Layout.fillWidth: true
+                        enabled: !root.readOnly
                         form: root.form
                         // Enter in the quantity: on to the next line, a new one after the last.
                         onNextRequested: {
@@ -182,12 +186,28 @@ ScrollView {
                     wrapMode: Text.Wrap
                 }
 
-                Button {
-                    text: qsTr("Add a medication")
-                    flat: true
-                    onClicked: {
-                        root.form.addLine()
-                        root.focusLine(lines.count - 1)
+                RowLayout {
+                    Layout.fillWidth: true
+                    spacing: Theme.spacing.md
+
+                    Button {
+                        text: qsTr("Add a medication")
+                        flat: true
+                        enabled: !root.readOnly
+                        onClicked: {
+                            root.form.addLine()
+                            root.focusLine(lines.count - 1)
+                        }
+                    }
+                    Item { Layout.fillWidth: true }
+                    // Printing reads only: allowed without a licence too, once saved.
+                    Button {
+                        text: qsTr("Print the prescription")
+                        enabled: root.canPrint
+                        onClicked: root.printRequested()
+                        ToolTip.visible: hovered
+                        ToolTip.delay: 600
+                        ToolTip.text: qsTr("Saves the consultation, then shows the prescription. Shortcut: Ctrl+P")
                     }
                 }
             }

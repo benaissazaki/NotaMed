@@ -122,11 +122,18 @@ Dependencies only point left.
 
 ## Printing
 
-- `PageLayout` lays a document out once on A4 pages in the device's units, so it paints
-  the same on a PDF writer or an image; positions are logical and mirror for right to left.
+- `PageLayout` lays a document out once on pages of one size (A4 unless told; prescriptions
+  are A5) in the device's units, so it paints the same on a printer, a PDF writer or an
+  image; positions are logical and mirror for right to left.
 - Text must stay copyable: Inter first in every language (Arabic falls back to Plex
   Sans Arabic), no alternate glyphs, no Amiri, no Arabic diacritics.
-- `writePdf()` and `renderPages()` take a factory that builds the document for a device.
+- `paintDocument()`, `writePdf()` and `renderPages()` take a factory that builds the
+  document for a device. The app prints with `QPrinter` (Qt PrintSupport) through
+  `paintDocument()`: a preview in the app, then straight to the printer chosen last, with
+  no system dialog.
+- The practice's letterhead lives in the database (`practice`, one row); its logo is a copy
+  in the `images` file store next to it, named in that row (a backup must take both). The
+  printer chosen is per computer, in `QSettings`.
 
 ## Tests
 

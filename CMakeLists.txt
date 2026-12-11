@@ -20,6 +20,7 @@ find_package(Qt6 6.8 REQUIRED COMPONENTS
     Qml
     Quick
     QuickControls2
+    PrintSupport
     LinguistTools
 )
 
@@ -60,6 +61,7 @@ qt_add_translations(
         cabinet_style
         cabinet_components
         cabinet_appmodule
+        cabinet_print
     TS_FILE_DIR "${PROJECT_SOURCE_DIR}/translations"
     TS_FILE_BASE app
     RESOURCE_PREFIX "/i18n"

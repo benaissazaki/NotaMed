@@ -21,3 +21,8 @@ cabinet_add_test(tst_medication_form
 cabinet_add_test(tst_consultation_form
     SOURCES tst_consultation_form.cpp TestEnvironment.h
     LIBS cabinet_appmodule ${cabinet_qml_plugins})
+
+cabinet_add_test(tst_prescription_printer
+    SOURCES tst_prescription_printer.cpp TestEnvironment.h
+    LIBS cabinet_appmodule ${cabinet_qml_plugins} Qt6::Pdf)
+set_tests_properties(tst_prescription_printer PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=offscreen")

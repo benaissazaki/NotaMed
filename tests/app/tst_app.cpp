@@ -1,9 +1,12 @@
+#include "ConsultationFormController.h"
 #include "LanguageManager.h"
 #include "PatientFormController.h"
+#include "PrescriptionPrinter.h"
 #include "TestEnvironment.h"
 #include "core/licensing/License.h"
 
 #include <QDir>
+#include <QPainter>
 #include <QQmlApplicationEngine>
 #include <QQuickItem>
 #include <QQuickStyle>
@@ -418,11 +421,81 @@ private slots:
         QCOMPARE(c.lines[1].quantity, QStringLiteral("3 sachets"));
         QCOMPARE(m_env->services->medications().list().size(), std::size_t(4)); // Smecta added
 
-        // Reopened and left unchanged, Esc goes back to the list without asking, then
-        // closes the file.
+        // Reopened, Ctrl+P shows its prescription, ready to print; Esc closes it.
+        cabinet::core::Practice practice;
+        practice.doctorName = QStringLiteral("Dr Karim Haddad");
+        practice.specialty = QStringLiteral("Médecine générale");
+        practice.address = QStringLiteral("12 rue Didouche Mourad\n16000 Alger");
+        practice.phone = QStringLiteral("023 45 67 89");
+        {
+            // A round logo with a cross.
+            QImage logo(300, 300, QImage::Format_ARGB32);
+            logo.fill(Qt::transparent);
+            QPainter painter(&logo);
+            painter.setRenderHint(QPainter::Antialiasing);
+            painter.setBrush(QColor(0x1D, 0x4E, 0x89));
+            painter.setPen(Qt::NoPen);
+            painter.drawEllipse(0, 0, 300, 300);
+            painter.setBrush(Qt::white);
+            painter.drawRect(125, 60, 50, 180);
+            painter.drawRect(60, 125, 180, 50);
+            painter.end();
+            const QString path =
+                QDir(m_env->services->filesDirectory()).filePath("logo-source.png");
+            QVERIFY(logo.save(path));
+            practice.logoFile = m_env->services->images().add(path);
+        }
+        m_env->services->practice().save(practice);
         QVERIFY(QMetaObject::invokeMethod(file, "openConsultation",
                                           Q_ARG(QVariant, c.id.toString(QUuid::WithoutBraces))));
         QTest::qWait(300);
+        QObject* dialog = nullptr;
+        for (QObject* child : file->findChildren<QObject*>()) {
+            if (QString::fromLatin1(child->metaObject()->className())
+                    .startsWith("PrescriptionDialog")) {
+                dialog = child;
+            }
+        }
+        QVERIFY(dialog);
+        QTest::keyClick(window(), Qt::Key_P, Qt::ControlModifier);
+        QTRY_VERIFY(dialog->property("opened").toBool());
+        QTest::qWait(300);
+        screenshot(QStringLiteral("fr-19-prescription"));
+        auto* printer = dialog->findChild<cabinet::app::PrescriptionPrinter*>();
+        QVERIFY(printer);
+        QCOMPARE(printer->pages().size(), 1);
+        QTest::keyClick(window(), Qt::Key_Escape);
+        QTRY_VERIFY(!dialog->property("visible").toBool());
+        QVERIFY(printer->pages().isEmpty());                  // the preview's files are gone
+        QVERIFY(file->property("consultationOpen").toBool()); // Esc closed the dialog only
+
+        // Changed, then Ctrl+P: saved, and the consultation stays open behind the dialog.
+        auto* consultationForm = page->findChild<cabinet::app::ConsultationFormController*>();
+        QVERIFY(consultationForm);
+        consultationForm->setProperty("symptoms", QStringLiteral("fievre, toux persistante"));
+        QVERIFY(shell->property("hasUnsavedChanges").toBool());
+        QTest::keyClick(window(), Qt::Key_P, Qt::ControlModifier);
+        QTRY_VERIFY(dialog->property("opened").toBool());
+        QVERIFY(!shell->property("hasUnsavedChanges").toBool());
+        QVERIFY(file->property("consultationOpen").toBool());
+        QVERIFY(m_env->services->consultations().findById(c.id)->symptoms.endsWith(u"persistante"));
+
+        // Enter on Cancel cancels: it never prints.
+        QQuickItem* cancel = nullptr;
+        for (QQuickItem* item : dialog->findChildren<QQuickItem*>()) {
+            if (item->inherits("QQuickAbstractButton") &&
+                item->property("text").toString() == QStringLiteral("Annuler")) {
+                cancel = item;
+            }
+        }
+        QVERIFY(cancel);
+        cancel->forceActiveFocus();
+        QTest::keyClick(window(), Qt::Key_Return);
+        QTRY_VERIFY(!dialog->property("visible").toBool());
+        QVERIFY(printer->error().isEmpty()); // no attempt to print
+        QVERIFY(file->property("consultationOpen").toBool());
+
+        // Left unchanged, Esc goes back to the list without asking, then closes the file.
         QTest::keyClick(window(), Qt::Key_Escape);
         QTest::qWait(100);
         QVERIFY(!file->property("consultationOpen").toBool());

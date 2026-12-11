@@ -16,21 +16,15 @@ constexpr qreal kInchesPerMetre = 39.3700787;
 
 } // namespace
 
-bool writePdf(const QString& filePath, const QString& title, const DocumentFactory& document)
+bool paintDocument(QPagedPaintDevice& device, const DocumentFactory& document)
 {
-    QPdfWriter writer(filePath);
-    writer.setResolution(kPdfResolution);
-    writer.setPageLayout(QPageLayout(QPageSize(QPageSize::A4), QPageLayout::Portrait, {}));
-    writer.setTitle(title);
-    writer.setCreator(QStringLiteral("Cabinet"));
-
-    const std::unique_ptr<PageLayout> layout = document(writer);
+    const std::unique_ptr<PageLayout> layout = document(device);
     QPainter painter;
-    if (!layout || !painter.begin(&writer)) {
+    if (!layout || !painter.begin(&device)) {
         return false;
     }
     for (int page = 0; page < layout->pageCount(); ++page) {
-        if (page > 0 && !writer.newPage()) {
+        if (page > 0 && !device.newPage()) {
             return false;
         }
         layout->paintPage(painter, page);
@@ -38,9 +32,20 @@ bool writePdf(const QString& filePath, const QString& title, const DocumentFacto
     return painter.end();
 }
 
-QList<QImage> renderPages(const DocumentFactory& document, int dpi)
+bool writePdf(const QString& filePath, const QString& title, const DocumentFactory& document,
+              QPageSize::PageSizeId pageSize)
 {
-    QImage page(QPageSize(QPageSize::A4).sizePixels(dpi), QImage::Format_ARGB32_Premultiplied);
+    QPdfWriter writer(filePath);
+    writer.setResolution(kPdfResolution);
+    writer.setPageLayout(QPageLayout(QPageSize(pageSize), QPageLayout::Portrait, {}));
+    writer.setTitle(title);
+    writer.setCreator(QStringLiteral("Cabinet"));
+    return paintDocument(writer, document);
+}
+
+QList<QImage> renderPages(const DocumentFactory& document, int dpi, QPageSize::PageSizeId pageSize)
+{
+    QImage page(QPageSize(pageSize).sizePixels(dpi), QImage::Format_ARGB32_Premultiplied);
     const int dotsPerMetre = static_cast<int>(std::lround(dpi * kInchesPerMetre));
     page.setDotsPerMeterX(dotsPerMetre);
     page.setDotsPerMeterY(dotsPerMetre);
