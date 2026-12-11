@@ -22,6 +22,7 @@ qt_add_qml_module(cabinet_components
         MasterDetailPage.qml
         ModalPopup.qml
         NavButton.qml
+        NumberField.qml
         SearchField.qml
         SegmentedControl.qml
         StatCard.qml

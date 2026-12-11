@@ -20,11 +20,15 @@ qt_add_qml_module(cabinet_appmodule
         pages/PatientsPage.qml
         pages/PrescriptionDialog.qml
         pages/SettingsPage.qml
+        pages/SettingsBackupsTab.qml
+        pages/SettingsPrescriptionsTab.qml
         pages/Sidebar.qml
         pages/WelcomePage.qml
     SOURCES
         AppServices.h
         AppServices.cpp
+        controllers/BackupSettings.h
+        controllers/BackupSettings.cpp
         controllers/FormDates.h
         controllers/LanguageManager.h
         controllers/LanguageManager.cpp

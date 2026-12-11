@@ -26,3 +26,7 @@ cabinet_add_test(tst_prescription_printer
     SOURCES tst_prescription_printer.cpp TestEnvironment.h
     LIBS cabinet_appmodule ${cabinet_qml_plugins} Qt6::Pdf)
 set_tests_properties(tst_prescription_printer PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=offscreen")
+
+cabinet_add_test(tst_backup_settings
+    SOURCES tst_backup_settings.cpp TestEnvironment.h
+    LIBS cabinet_appmodule ${cabinet_qml_plugins})

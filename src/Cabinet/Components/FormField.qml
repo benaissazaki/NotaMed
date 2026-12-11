@@ -10,6 +10,8 @@ ColumnLayout {
     property string helper
     property string error
     property bool optional: false
+    // Content as wide as the field; false keeps the content's own width (a short number).
+    property bool stretchContent: true
 
     default property alias content: holder.data
 
@@ -29,8 +31,9 @@ ColumnLayout {
         id: holder
         Layout.fillWidth: true
         implicitHeight: childrenRect.height
-        // Children fill the width.
         onChildrenChanged: {
+            if (!root.stretchContent)
+                return
             for (let i = 0; i < children.length; ++i)
                 children[i].width = Qt.binding(() => holder.width)
         }

@@ -167,12 +167,26 @@ private slots:
         QVERIFY(QMetaObject::invokeMethod(shell, "navigate",
                                           Q_ARG(QVariant, QStringLiteral("settings"))));
         QTest::qWait(300);
-        QVERIFY(findPage("SettingsPage"));
+        QObject* settings = findPage("SettingsPage");
+        QVERIFY(settings);
+        QCOMPARE(settings->property("tab").toString(), QStringLiteral("prescriptions"));
         screenshot(language + QStringLiteral("-4-settings"));
 
+        // Ctrl+Tab goes from tab to tab, round; Ctrl+Shift+Tab goes back.
+        QTest::keyClick(window(), Qt::Key_Tab, Qt::ControlModifier);
+        QTest::qWait(200);
+        QCOMPARE(settings->property("tab").toString(), QStringLiteral("backups"));
+        QVERIFY(findPage("SettingsBackupsTab"));
+        screenshot(language + QStringLiteral("-4-settings-backups"));
         setDark(true);
         screenshot(language + QStringLiteral("-5-settings-dark"));
         setDark(false);
+        QTest::keyClick(window(), Qt::Key_Tab, Qt::ControlModifier);
+        QTest::qWait(200);
+        QCOMPARE(settings->property("tab").toString(), QStringLiteral("prescriptions"));
+        QTest::keyClick(window(), Qt::Key_Backtab, Qt::ControlModifier | Qt::ShiftModifier);
+        QTest::qWait(200);
+        QCOMPARE(settings->property("tab").toString(), QStringLiteral("backups"));
 
         // Narrow windows keep working.
         window()->resize(900, 640);
@@ -548,10 +562,9 @@ private slots:
         QVERIFY(QMetaObject::invokeMethod(shell, "navigate",
                                           Q_ARG(QVariant, QStringLiteral("settings"))));
         QTest::qWait(300);
-        auto* flickable = qobject_cast<QQuickItem*>(findPage("QQuickFlickable"));
-        if (flickable) {
-            flickable->setProperty("contentY", 400);
-        }
+        QObject* settings = findPage("SettingsPage");
+        QVERIFY(settings);
+        settings->setProperty("tab", QStringLiteral("licence"));
         QTest::qWait(200);
         screenshot(language + QStringLiteral("-8-licence-missing"));
 

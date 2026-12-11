@@ -254,7 +254,7 @@
 <context>
     <name>FormField</name>
     <message>
-        <location filename="../src/Cabinet/Components/FormField.qml" line="20"/>
+        <location filename="../src/Cabinet/Components/FormField.qml" line="22"/>
         <source>%1 · optional</source>
         <translation>%1 · facultatif</translation>
     </message>
@@ -910,126 +910,192 @@
     </message>
 </context>
 <context>
-    <name>SettingsPage</name>
+    <name>SettingsBackupsTab</name>
     <message>
-        <location filename="../src/Cabinet/App/pages/SettingsPage.qml" line="33"/>
-        <source>Settings</source>
-        <translation>Réglages</translation>
+        <location filename="../src/Cabinet/App/pages/SettingsBackupsTab.qml" line="22"/>
+        <source>Choose the backup folder</source>
+        <translation>Choisir le dossier des sauvegardes</translation>
     </message>
     <message>
-        <location filename="../src/Cabinet/App/pages/SettingsPage.qml" line="39"/>
-        <source>Prescriptions</source>
-        <translation>Ordonnances</translation>
+        <location filename="../src/Cabinet/App/pages/SettingsBackupsTab.qml" line="36"/>
+        <source>Every day, a copy of all your data is saved in this folder.</source>
+        <translation>Chaque jour, une copie de toutes vos données est enregistrée dans ce dossier.</translation>
     </message>
     <message>
-        <location filename="../src/Cabinet/App/pages/SettingsPage.qml" line="50"/>
-        <source>Choose the logo</source>
-        <translation>Choisir le logo</translation>
+        <location filename="../src/Cabinet/App/pages/SettingsBackupsTab.qml" line="44"/>
+        <source>Backup folder</source>
+        <translation>Dossier des sauvegardes</translation>
     </message>
     <message>
-        <location filename="../src/Cabinet/App/pages/SettingsPage.qml" line="52"/>
-        <source>Images (*.png *.jpg *.jpeg)</source>
-        <translation>Images (*.png *.jpg *.jpeg)</translation>
+        <location filename="../src/Cabinet/App/pages/SettingsBackupsTab.qml" line="45"/>
+        <source>A USB stick or another disk is safer: a copy on this computer is lost with it.</source>
+        <translation>Une clé USB ou un autre disque est plus sûr&#xa0;: une copie sur cet ordinateur disparaît avec lui.</translation>
     </message>
     <message>
-        <location filename="../src/Cabinet/App/pages/SettingsPage.qml" line="67"/>
-        <source>Printed at the top of each prescription.</source>
-        <translation>Imprimé en haut de chaque ordonnance.</translation>
-    </message>
-    <message>
-        <location filename="../src/Cabinet/App/pages/SettingsPage.qml" line="83"/>
-        <source>Doctor’s name</source>
-        <translation>Nom du médecin</translation>
-    </message>
-    <message>
-        <location filename="../src/Cabinet/App/pages/SettingsPage.qml" line="86"/>
-        <source>e.g. Dr Karim Haddad</source>
-        <translation>ex.&#xa0;: Dr Karim Haddad</translation>
-    </message>
-    <message>
-        <location filename="../src/Cabinet/App/pages/SettingsPage.qml" line="96"/>
-        <source>Specialty</source>
-        <translation>Spécialité</translation>
-    </message>
-    <message>
-        <location filename="../src/Cabinet/App/pages/SettingsPage.qml" line="100"/>
-        <source>e.g. General medicine</source>
-        <translation>ex.&#xa0;: Médecine générale</translation>
-    </message>
-    <message>
-        <location filename="../src/Cabinet/App/pages/SettingsPage.qml" line="109"/>
-        <source>Address</source>
-        <translation>Adresse</translation>
-    </message>
-    <message>
-        <location filename="../src/Cabinet/App/pages/SettingsPage.qml" line="122"/>
-        <source>Phone</source>
-        <translation>Téléphone</translation>
-    </message>
-    <message>
-        <location filename="../src/Cabinet/App/pages/SettingsPage.qml" line="136"/>
-        <source>Logo</source>
-        <translation>Logo</translation>
-    </message>
-    <message>
-        <location filename="../src/Cabinet/App/pages/SettingsPage.qml" line="139"/>
-        <source>Printed at the top right.</source>
-        <translation>Imprimé en haut à droite.</translation>
-    </message>
-    <message>
-        <location filename="../src/Cabinet/App/pages/SettingsPage.qml" line="165"/>
+        <location filename="../src/Cabinet/App/pages/SettingsBackupsTab.qml" line="58"/>
         <source>Change…</source>
         <translation>Changer…</translation>
     </message>
     <message>
-        <location filename="../src/Cabinet/App/pages/SettingsPage.qml" line="165"/>
-        <source>Choose an image…</source>
-        <translation>Choisir une image…</translation>
+        <location filename="../src/Cabinet/App/pages/SettingsBackupsTab.qml" line="73"/>
+        <source>Latest backups kept</source>
+        <translation>Dernières sauvegardes gardées</translation>
     </message>
     <message>
-        <location filename="../src/Cabinet/App/pages/SettingsPage.qml" line="170"/>
-        <source>Remove</source>
-        <translation>Retirer</translation>
+        <location filename="../src/Cabinet/App/pages/SettingsBackupsTab.qml" line="75"/>
+        <source>Between 1 and %1.</source>
+        <translation>Entre 1 et %1.</translation>
     </message>
     <message>
-        <location filename="../src/Cabinet/App/pages/SettingsPage.qml" line="178"/>
-        <source>My paper already has the letterhead printed on it</source>
-        <translation>Mon papier a déjà l’en-tête imprimé</translation>
+        <location filename="../src/Cabinet/App/pages/SettingsBackupsTab.qml" line="89"/>
+        <source>Then one a month, for (months)</source>
+        <translation>Puis une par mois, pendant (mois)</translation>
     </message>
     <message>
-        <location filename="../src/Cabinet/App/pages/SettingsPage.qml" line="186"/>
-        <source>Space to leave at the top</source>
-        <translation>Espace à laisser en haut</translation>
+        <location filename="../src/Cabinet/App/pages/SettingsBackupsTab.qml" line="91"/>
+        <source>Between 0 and %1 months.</source>
+        <translation>Entre 0 et %1 mois.</translation>
     </message>
     <message>
-        <location filename="../src/Cabinet/App/pages/SettingsPage.qml" line="188"/>
-        <source>In millimetres, measured on the paper: the prescription starts below.</source>
-        <translation>En millimètres, mesuré sur le papier&#xa0;: l’ordonnance commence en dessous.</translation>
+        <location filename="../src/Cabinet/App/pages/SettingsBackupsTab.qml" line="105"/>
+        <source>Older backups are deleted automatically. Saved automatically.</source>
+        <translation>Les sauvegardes plus anciennes sont effacées automatiquement. Enregistré automatiquement.</translation>
     </message>
     <message>
-        <location filename="../src/Cabinet/App/pages/SettingsPage.qml" line="191"/>
-        <source>Between 0 and %1 mm.</source>
-        <translation>Entre 0 et %1&#xa0;mm.</translation>
-    </message>
-    <message>
-        <location filename="../src/Cabinet/App/pages/SettingsPage.qml" line="215"/>
-        <source>Saved automatically.</source>
-        <translation>Enregistré automatiquement.</translation>
-    </message>
-    <message>
-        <location filename="../src/Cabinet/App/pages/SettingsPage.qml" line="232"/>
+        <location filename="../src/Cabinet/App/pages/SettingsBackupsTab.qml" line="118"/>
         <source>Your data</source>
         <translation>Vos données</translation>
     </message>
     <message>
-        <location filename="../src/Cabinet/App/pages/SettingsPage.qml" line="233"/>
+        <location filename="../src/Cabinet/App/pages/SettingsBackupsTab.qml" line="119"/>
         <source>Everything stays on this computer, in this folder.</source>
         <translation>Tout reste sur cet ordinateur, dans ce dossier.</translation>
     </message>
+</context>
+<context>
+    <name>SettingsPage</name>
     <message>
-        <location filename="../src/Cabinet/App/pages/SettingsPage.qml" line="247"/>
+        <location filename="../src/Cabinet/App/pages/SettingsPage.qml" line="18"/>
+        <source>Backups</source>
+        <translation>Sauvegardes</translation>
+    </message>
+    <message>
+        <location filename="../src/Cabinet/App/pages/SettingsPage.qml" line="58"/>
+        <source>Settings</source>
+        <translation>Réglages</translation>
+    </message>
+    <message>
+        <location filename="../src/Cabinet/App/pages/SettingsPage.qml" line="69"/>
+        <source>Shortcut: Ctrl+Tab</source>
+        <translation>Raccourci&#xa0;: Ctrl+Tab</translation>
+    </message>
+    <message>
+        <location filename="../src/Cabinet/App/pages/SettingsPage.qml" line="17"/>
+        <source>Prescriptions</source>
+        <translation>Ordonnances</translation>
+    </message>
+    <message>
+        <location filename="../src/Cabinet/App/pages/SettingsPage.qml" line="20"/>
         <source>Licence</source>
         <translation>Licence</translation>
+    </message>
+</context>
+<context>
+    <name>SettingsPrescriptionsTab</name>
+    <message>
+        <location filename="../src/Cabinet/App/pages/SettingsPrescriptionsTab.qml" line="22"/>
+        <source>Choose the logo</source>
+        <translation>Choisir le logo</translation>
+    </message>
+    <message>
+        <location filename="../src/Cabinet/App/pages/SettingsPrescriptionsTab.qml" line="24"/>
+        <source>Images (*.png *.jpg *.jpeg)</source>
+        <translation>Images (*.png *.jpg *.jpeg)</translation>
+    </message>
+    <message>
+        <location filename="../src/Cabinet/App/pages/SettingsPrescriptionsTab.qml" line="39"/>
+        <source>Printed at the top of each prescription.</source>
+        <translation>Imprimé en haut de chaque ordonnance.</translation>
+    </message>
+    <message>
+        <location filename="../src/Cabinet/App/pages/SettingsPrescriptionsTab.qml" line="55"/>
+        <source>Doctor’s name</source>
+        <translation>Nom du médecin</translation>
+    </message>
+    <message>
+        <location filename="../src/Cabinet/App/pages/SettingsPrescriptionsTab.qml" line="58"/>
+        <source>e.g. Dr Karim Haddad</source>
+        <translation>ex.&#xa0;: Dr Karim Haddad</translation>
+    </message>
+    <message>
+        <location filename="../src/Cabinet/App/pages/SettingsPrescriptionsTab.qml" line="68"/>
+        <source>Specialty</source>
+        <translation>Spécialité</translation>
+    </message>
+    <message>
+        <location filename="../src/Cabinet/App/pages/SettingsPrescriptionsTab.qml" line="72"/>
+        <source>e.g. General medicine</source>
+        <translation>ex.&#xa0;: Médecine générale</translation>
+    </message>
+    <message>
+        <location filename="../src/Cabinet/App/pages/SettingsPrescriptionsTab.qml" line="81"/>
+        <source>Address</source>
+        <translation>Adresse</translation>
+    </message>
+    <message>
+        <location filename="../src/Cabinet/App/pages/SettingsPrescriptionsTab.qml" line="94"/>
+        <source>Phone</source>
+        <translation>Téléphone</translation>
+    </message>
+    <message>
+        <location filename="../src/Cabinet/App/pages/SettingsPrescriptionsTab.qml" line="108"/>
+        <source>Logo</source>
+        <translation>Logo</translation>
+    </message>
+    <message>
+        <location filename="../src/Cabinet/App/pages/SettingsPrescriptionsTab.qml" line="111"/>
+        <source>Printed at the top right.</source>
+        <translation>Imprimé en haut à droite.</translation>
+    </message>
+    <message>
+        <location filename="../src/Cabinet/App/pages/SettingsPrescriptionsTab.qml" line="137"/>
+        <source>Change…</source>
+        <translation>Changer…</translation>
+    </message>
+    <message>
+        <location filename="../src/Cabinet/App/pages/SettingsPrescriptionsTab.qml" line="137"/>
+        <source>Choose an image…</source>
+        <translation>Choisir une image…</translation>
+    </message>
+    <message>
+        <location filename="../src/Cabinet/App/pages/SettingsPrescriptionsTab.qml" line="142"/>
+        <source>Remove</source>
+        <translation>Retirer</translation>
+    </message>
+    <message>
+        <location filename="../src/Cabinet/App/pages/SettingsPrescriptionsTab.qml" line="150"/>
+        <source>My paper already has the letterhead printed on it</source>
+        <translation>Mon papier a déjà l’en-tête imprimé</translation>
+    </message>
+    <message>
+        <location filename="../src/Cabinet/App/pages/SettingsPrescriptionsTab.qml" line="158"/>
+        <source>Space to leave at the top</source>
+        <translation>Espace à laisser en haut</translation>
+    </message>
+    <message>
+        <location filename="../src/Cabinet/App/pages/SettingsPrescriptionsTab.qml" line="160"/>
+        <source>In millimetres, measured on the paper: the prescription starts below.</source>
+        <translation>En millimètres, mesuré sur le papier&#xa0;: l’ordonnance commence en dessous.</translation>
+    </message>
+    <message>
+        <location filename="../src/Cabinet/App/pages/SettingsPrescriptionsTab.qml" line="163"/>
+        <source>Between 0 and %1 mm.</source>
+        <translation>Entre 0 et %1&#xa0;mm.</translation>
+    </message>
+    <message>
+        <location filename="../src/Cabinet/App/pages/SettingsPrescriptionsTab.qml" line="177"/>
+        <source>Saved automatically.</source>
+        <translation>Enregistré automatiquement.</translation>
     </message>
 </context>
 <context>
