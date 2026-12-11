@@ -27,6 +27,8 @@ qt_add_qml_module(cabinet_appmodule
     SOURCES
         AppServices.h
         AppServices.cpp
+        controllers/BackupManager.h
+        controllers/BackupManager.cpp
         controllers/BackupSettings.h
         controllers/BackupSettings.cpp
         controllers/FormDates.h

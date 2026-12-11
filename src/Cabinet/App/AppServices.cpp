@@ -33,6 +33,7 @@ AppServices::AppServices(data::Database& db, QString filesDirectory, QByteArray 
     , m_images(m_filesDirectory + QStringLiteral("/images"),
                {QStringLiteral("png"), QStringLiteral("jpg"), QStringLiteral("jpeg")},
                kMaxImageSize)
+    , m_backups(db, m_images.directory(), m_filesDirectory + QStringLiteral("/backups"))
 {
 }
 

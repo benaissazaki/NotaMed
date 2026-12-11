@@ -1,0 +1,175 @@
+#include "AppServices.h"
+#include "TestEnvironment.h"
+#include "controllers/BackupManager.h"
+#include "controllers/BackupSettings.h"
+#include "core/licensing/License.h"
+#include "data/Backups.h"
+
+#include <QDir>
+#include <QFile>
+#include <QSignalSpy>
+#include <QTest>
+
+#include <memory>
+
+using cabinet::app::BackupManager;
+using cabinet::app::BackupSettings;
+namespace data = cabinet::data;
+
+class TestBackupManager : public QObject
+{
+    Q_OBJECT
+
+    std::unique_ptr<TestEnvironment> m_env;
+    QDateTime m_now;
+
+    void start(const QByteArray& licenseKey = {})
+    {
+        m_env.reset(); // its destructor unregisters the services: before the new ones
+        m_env = std::make_unique<TestEnvironment>(licenseKey);
+        backups().setClock([this] { return m_now; });
+    }
+
+    BackupManager& backups() { return *m_env->services->backups(); }
+    [[nodiscard]] QString folder() const { return m_env->backupDir.path(); }
+    [[nodiscard]] QString today(const QString& in) const
+    {
+        return data::dailyBackupPath(in, m_now.date());
+    }
+    [[nodiscard]] static int patientsIn(const QString& backup)
+    {
+        return data::inspectBackup(backup).patients;
+    }
+
+    void addPatient()
+    {
+        cabinet::core::Patient p;
+        p.lastName = QStringLiteral("Benali");
+        p.firstName = QStringLiteral("Fatima");
+        p.insertionDate = m_now.date();
+        m_env->services->patients().create(p, m_now.date());
+    }
+
+    // A folder that cannot be created: a file is where it would go.
+    [[nodiscard]] QString unreachable(const char* name) const
+    {
+        const QString blocker = m_env->filesDir.filePath(QString::fromLatin1(name));
+        QFile file(blocker);
+        if (file.open(QIODevice::WriteOnly)) {
+            file.write("x");
+        }
+        return blocker + QStringLiteral("/Cabinet");
+    }
+
+private slots:
+    void init()
+    {
+        m_now = QDateTime(QDate(2026, 12, 11), QTime(9, 12));
+        start();
+    }
+
+    void cleanup() { m_env.reset(); }
+
+    void backsUpOncePerDay()
+    {
+        QVERIFY(!backups().lastBackup().isValid());
+        QSignalSpy changed(&backups(), &BackupManager::statusChanged);
+
+        backups().backUpIfDue();
+        QVERIFY(QFile::exists(today(folder())));
+        QCOMPARE(backups().lastBackup(), m_now);
+        QVERIFY(backups().error().isEmpty());
+        QCOMPARE(changed.count(), 1);
+
+        // Started again later the same day: today's backup is there already.
+        addPatient();
+        m_now = m_now.addSecs(3600);
+        backups().backUpIfDue();
+        QCOMPARE(patientsIn(today(folder())), 0);
+        QCOMPARE(changed.count(), 1);
+
+        m_now = m_now.addDays(1);
+        backups().backUpIfDue();
+        QCOMPARE(patientsIn(today(folder())), 1);
+        QCOMPARE(data::dailyBackups(folder()).size(), std::size_t(2));
+    }
+
+    void makesTodaysBackupAgainIfItWasDeleted()
+    {
+        backups().backUpIfDue();
+        QVERIFY(QFile::remove(today(folder())));
+        backups().backUpIfDue();
+        QVERIFY(QFile::exists(today(folder())));
+    }
+
+    void quittingReplacesTodaysBackup()
+    {
+        backups().backUpIfDue(); // at startup
+        addPatient();
+        QVERIFY(backups().backUpNow()); // on quitting
+        QCOMPARE(patientsIn(today(folder())), 1);
+        QCOMPARE(data::dailyBackups(folder()).size(), std::size_t(1));
+    }
+
+    void keepsBackupsHereWhenTheFolderIsMissing()
+    {
+        QVERIFY(backups().backUpNow());
+        const QDateTime reached = m_now;
+
+        // The USB stick is unplugged.
+        BackupSettings().chooseFolder(QUrl::fromLocalFile(unreachable("stick")));
+        m_now = m_now.addDays(1);
+        QVERIFY(!backups().backUpNow());
+        QVERIFY(QFile::exists(today(backups().fallbackFolder())));
+        QCOMPARE(backups().error(),
+                 QStringLiteral("The folder %1 cannot be reached: today's backup was kept on this "
+                                "computer, in %2.")
+                     .arg(BackupSettings().folder(), backups().fallbackFolder()));
+        QCOMPARE(backups().lastBackup(), reached);
+
+        // Plugged back in, the next day: the chosen folder again.
+        QVERIFY(QFile::remove(m_env->filesDir.filePath(QStringLiteral("stick"))));
+        m_now = m_now.addDays(1);
+        backups().backUpIfDue();
+        QVERIFY(QFile::exists(today(BackupSettings().folder())));
+        QVERIFY(backups().error().isEmpty());
+        QCOMPARE(backups().lastBackup(), m_now);
+    }
+
+    void saysWhenNoBackupCouldBeWritten()
+    {
+        BackupSettings().chooseFolder(QUrl::fromLocalFile(unreachable("stick")));
+        QFile fallback(backups().fallbackFolder()); // a file where the fallback goes
+        QVERIFY(fallback.open(QIODevice::WriteOnly));
+        fallback.close();
+
+        QVERIFY(!backups().backUpNow());
+        QCOMPARE(backups().error(), QStringLiteral("The backup could not be written."));
+        QVERIFY(!backups().lastBackup().isValid());
+    }
+
+    void prunesAsTheSettingsSay()
+    {
+        BackupSettings settings;
+        settings.setDaily(7);
+        settings.setMonths(0);
+        for (int day = 0; day < 10; ++day) {
+            backups().backUpIfDue();
+            m_now = m_now.addDays(1);
+        }
+        const auto kept = data::dailyBackups(folder());
+        QCOMPARE(kept.size(), std::size_t(7));
+        QCOMPARE(kept.front().day, QDate(2026, 12, 20));
+    }
+
+    void backsUpWithoutALicence()
+    {
+        start(cabinet::core::licenseKeyPair(QByteArray(32, '\x03')).publicKey);
+        QVERIFY(m_env->services->license()->readOnly());
+        QVERIFY(backups().backUpNow());
+        QVERIFY(QFile::exists(today(folder())));
+    }
+};
+
+QTEST_GUILESS_MAIN(TestBackupManager)
+#include "tst_backup_manager.moc"

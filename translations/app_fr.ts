@@ -1112,6 +1112,19 @@
     </message>
 </context>
 <context>
+    <name>cabinet::app::BackupManager</name>
+    <message>
+        <location filename="../src/Cabinet/App/controllers/BackupManager.cpp" line="51"/>
+        <source>The folder %1 cannot be reached: today&apos;s backup was kept on this computer, in %2.</source>
+        <translation>Le dossier %1 est introuvable&#xa0;: la sauvegarde du jour a été gardée sur cet ordinateur, dans %2.</translation>
+    </message>
+    <message>
+        <location filename="../src/Cabinet/App/controllers/BackupManager.cpp" line="55"/>
+        <source>The backup could not be written.</source>
+        <translation>La sauvegarde n’a pas pu être enregistrée.</translation>
+    </message>
+</context>
+<context>
     <name>cabinet::app::ConsultationFormController</name>
     <message>
         <location filename="../src/Cabinet/App/controllers/ConsultationFormController.cpp" line="90"/>

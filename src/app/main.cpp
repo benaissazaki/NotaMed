@@ -7,6 +7,7 @@
 #include <QIcon>
 #include <QQmlApplicationEngine>
 #include <QQuickStyle>
+#include <QQuickWindow>
 #include <QtQml/qqmlextensionplugin.h>
 
 #include <exception>
@@ -37,7 +38,8 @@ int main(int argc, char* argv[])
 
     std::unique_ptr<cabinet::data::Database> database;
     try {
-        database = std::make_unique<cabinet::data::Database>(cabinet::data::Database::defaultFilePath());
+        database =
+            std::make_unique<cabinet::data::Database>(cabinet::data::Database::defaultFilePath());
         cabinet::data::Migrator(database->connection())
             .migrate(cabinet::data::Migrator::loadFromDirectory());
     } catch (const std::exception& e) {
@@ -48,7 +50,7 @@ int main(int argc, char* argv[])
     // The vendor's licence public key, embedded when CABINET_ENABLE_LICENSING is on.
     const QByteArray licenseKey = QByteArray::fromHex(CABINET_LICENSE_PUBLIC_KEY);
     cabinet::app::AppServices services(*database, cabinet::data::FileStore::defaultDataDirectory(),
-                                    licenseKey);
+                                       licenseKey);
     cabinet::app::AppServices::setInstance(&services);
 
     QQuickStyle::setStyle(QStringLiteral("Cabinet.Style"));
@@ -58,6 +60,17 @@ int main(int argc, char* argv[])
         &engine, &QQmlApplicationEngine::objectCreationFailed, &app,
         [] { QCoreApplication::exit(1); }, Qt::QueuedConnection);
     engine.loadFromModule("Cabinet.App", "Main");
+
+    // Backups: at startup, once a day (PCs are often switched off without quitting), and on
+    // quitting. The first one waits for the window to be on screen.
+    const cabinet::app::BackupManager* backups = services.backups();
+    if (const auto* window = qobject_cast<QQuickWindow*>(engine.rootObjects().value(0))) {
+        QObject::connect(
+            window, &QQuickWindow::frameSwapped, backups, &cabinet::app::BackupManager::backUpIfDue,
+            static_cast<Qt::ConnectionType>(Qt::QueuedConnection | Qt::SingleShotConnection));
+    }
+    QObject::connect(&app, &QCoreApplication::aboutToQuit, backups,
+                     &cabinet::app::BackupManager::backUpNow);
 
     return QGuiApplication::exec();
 }

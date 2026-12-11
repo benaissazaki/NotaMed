@@ -1,5 +1,6 @@
 #pragma once
 
+#include "BackupManager.h"
 #include "LicenseManager.h"
 #include "data/FileStore.h"
 #include "data/repositories/ConsultationRepository.h"
@@ -35,6 +36,7 @@ class AppServices : public QObject
     Q_PROPERTY(bool onboarded READ onboarded NOTIFY onboardedChanged FINAL)
     Q_PROPERTY(QString filesDirectory READ filesDirectory CONSTANT FINAL)
     Q_PROPERTY(cabinet::app::LicenseManager* license READ license CONSTANT FINAL)
+    Q_PROPERTY(cabinet::app::BackupManager* backups READ backups CONSTANT FINAL)
 
 public:
     // Copies of the user's files go in `filesDirectory` (see data::FileStore). The licence is
@@ -53,6 +55,7 @@ public:
     [[nodiscard]] QString filesDirectory() const { return m_filesDirectory; }
 
     [[nodiscard]] LicenseManager* license() { return &m_license; }
+    [[nodiscard]] BackupManager* backups() { return &m_backups; }
 
     [[nodiscard]] data::PatientRepository& patients() { return m_patients; }
     // Call after any change to patients, so lists refresh.
@@ -87,6 +90,7 @@ private:
     data::ConsultationRepository m_consultations;
     data::PracticeRepository m_practice;
     data::FileStore m_images;
+    BackupManager m_backups; // after m_images: backs up its folder
 };
 
 } // namespace cabinet::app

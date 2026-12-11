@@ -30,3 +30,7 @@ set_tests_properties(tst_prescription_printer PROPERTIES ENVIRONMENT "QT_QPA_PLA
 cabinet_add_test(tst_backup_settings
     SOURCES tst_backup_settings.cpp TestEnvironment.h
     LIBS cabinet_appmodule ${cabinet_qml_plugins})
+
+cabinet_add_test(tst_backup_manager
+    SOURCES tst_backup_manager.cpp TestEnvironment.h
+    LIBS cabinet_appmodule ${cabinet_qml_plugins})

@@ -1,0 +1,68 @@
+#include "BackupManager.h"
+
+#include "data/Backups.h"
+
+#include <QFile>
+#include <QSettings>
+
+namespace cabinet::app {
+
+namespace {
+
+constexpr QLatin1StringView kLastKey("backup/last");
+
+} // namespace
+
+BackupManager::BackupManager(data::Database& db, QString imagesDirectory, QString fallbackFolder,
+                             QObject* parent)
+    : QObject(parent)
+    , m_db(db)
+    , m_imagesDirectory(std::move(imagesDirectory))
+    , m_fallbackFolder(std::move(fallbackFolder))
+{
+}
+
+QDateTime BackupManager::lastBackup() const
+{
+    return QSettings().value(kLastKey).toDateTime();
+}
+
+bool BackupManager::backUpTo(const QString& folder, const QDateTime& now)
+{
+    try {
+        data::writeBackup(m_db, m_imagesDirectory, data::dailyBackupPath(folder, now.date()), now);
+        data::pruneBackups(folder, now.date(), m_settings.retention());
+        return true;
+    } catch (const data::BackupError& e) {
+        qWarning("Cannot back up to %s: %s", qPrintable(folder), e.what());
+        return false;
+    }
+}
+
+bool BackupManager::backUpNow()
+{
+    const QDateTime now = m_clock();
+    const QString folder = m_settings.folder();
+    const bool reached = backUpTo(folder, now);
+    if (reached) {
+        QSettings().setValue(kLastKey, now);
+        m_error.clear();
+    } else if (backUpTo(m_fallbackFolder, now)) {
+        m_error = tr("The folder %1 cannot be reached: today's backup was kept on this "
+                     "computer, in %2.")
+                      .arg(folder, m_fallbackFolder);
+    } else {
+        m_error = tr("The backup could not be written.");
+    }
+    emit statusChanged();
+    return reached;
+}
+
+void BackupManager::backUpIfDue()
+{
+    if (!QFile::exists(data::dailyBackupPath(m_settings.folder(), m_clock().date()))) {
+        backUpNow();
+    }
+}
+
+} // namespace cabinet::app
