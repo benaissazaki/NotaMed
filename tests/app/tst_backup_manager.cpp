@@ -162,6 +162,15 @@ private slots:
         QCOMPARE(kept.front().day, QDate(2026, 12, 20));
     }
 
+    void saysWhenTheLastBackupWasMade()
+    {
+        QCOMPARE(backups().lastBackupText(), QStringLiteral("No backup yet."));
+        QVERIFY(backups().backUpNow());
+        QCOMPARE(backups().lastBackupText(), QStringLiteral("Last backup: today at 09:12."));
+        m_now = m_now.addDays(1);
+        QCOMPARE(backups().lastBackupText(), QStringLiteral("Last backup: 11/12/2026 at 09:12."));
+    }
+
     void backsUpWithoutALicence()
     {
         start(cabinet::core::licenseKeyPair(QByteArray(32, '\x03')).publicKey);

@@ -27,6 +27,8 @@ class BackupManager : public QObject
 
     // The last backup that reached the chosen folder; invalid if none yet.
     Q_PROPERTY(QDateTime lastBackup READ lastBackup NOTIFY statusChanged FINAL)
+    // "Last backup: today at 09:12.", or that there is none yet.
+    Q_PROPERTY(QString lastBackupText READ lastBackupText NOTIFY statusChanged FINAL)
     // Why the last backup did not reach the chosen folder; empty when it did.
     Q_PROPERTY(QString error READ error NOTIFY statusChanged FINAL)
 
@@ -35,6 +37,7 @@ public:
                   QObject* parent = nullptr);
 
     [[nodiscard]] QDateTime lastBackup() const;
+    [[nodiscard]] QString lastBackupText() const;
     [[nodiscard]] QString error() const { return m_error; }
     [[nodiscard]] QString fallbackFolder() const { return m_fallbackFolder; }
 

@@ -11,6 +11,7 @@
 #include <QQuickItem>
 #include <QQuickStyle>
 #include <QQuickWindow>
+#include <QSettings>
 #include <QTest>
 #include <QtQml/qqmlextensionplugin.h>
 
@@ -46,6 +47,20 @@ private:
             QQuickItem* item = pending.takeFirst();
             if (item->isVisible() &&
                 QString::fromLatin1(item->metaObject()->className()).startsWith(typeName)) {
+                return item;
+            }
+            pending << item->childItems();
+        }
+        return nullptr;
+    }
+
+    // Visible item named `objectName`, searched like findPage().
+    [[nodiscard]] QQuickItem* findItem(const QString& objectName) const
+    {
+        QList<QQuickItem*> pending{window()->contentItem()};
+        while (!pending.isEmpty()) {
+            QQuickItem* item = pending.takeFirst();
+            if (item->isVisible() && item->objectName() == objectName) {
                 return item;
             }
             pending << item->childItems();
@@ -194,6 +209,45 @@ private slots:
         shell->setProperty("section", QStringLiteral("dashboard"));
         QTest::qWait(300);
         screenshot(language + QStringLiteral("-6-dashboard-narrow"));
+    }
+
+    void backupsTab()
+    {
+        m_env->services->completeOnboarding();
+        auto* backups = m_env->services->backups();
+        backups->setClock([] { return QDateTime(QDate(2026, 12, 11), QTime(9, 12)); });
+        start();
+        setLanguage(QStringLiteral("fr"));
+        QObject* shell = findPage("AppShell");
+        QVERIFY(QMetaObject::invokeMethod(shell, "navigate",
+                                          Q_ARG(QVariant, QStringLiteral("settings"))));
+        QTest::qWait(300);
+        findPage("SettingsPage")->setProperty("tab", QStringLiteral("backups"));
+        QTest::qWait(300);
+        screenshot(QStringLiteral("fr-20-backups-none"));
+
+        // « Sauvegarder maintenant »: done, and it says so for a moment.
+        const QQuickItem* button = findItem(QStringLiteral("backUpNow"));
+        QVERIFY(button);
+        QCOMPARE(button->property("text").toString(), QStringLiteral("Sauvegarder maintenant"));
+        QTest::mouseClick(window(), Qt::LeftButton, {},
+                          button->mapToScene(button->boundingRect().center()).toPoint());
+        QCOMPARE(button->property("text").toString(), QStringLiteral("Sauvegardé ✓"));
+        QVERIFY(backups->lastBackup().isValid());
+        QTest::qWait(100);
+        screenshot(QStringLiteral("fr-20-backups-done"));
+        QTRY_COMPARE_WITH_TIMEOUT(button->property("text").toString(),
+                                  QStringLiteral("Sauvegarder maintenant"), 5000);
+
+        // The folder is gone (the USB stick is unplugged): said in red.
+        QSettings().setValue(QStringLiteral("backup/folder"),
+                             m_env->filesDir.filePath(QStringLiteral("missing/Cabinet")));
+        QFile blocker(m_env->filesDir.filePath(QStringLiteral("missing")));
+        QVERIFY(blocker.open(QIODevice::WriteOnly));
+        blocker.close();
+        QVERIFY(!backups->backUpNow());
+        QTest::qWait(100);
+        screenshot(QStringLiteral("fr-20-backups-error"));
     }
 
     void patients()

@@ -27,6 +27,19 @@ QDateTime BackupManager::lastBackup() const
     return QSettings().value(kLastKey).toDateTime();
 }
 
+QString BackupManager::lastBackupText() const
+{
+    const QDateTime last = lastBackup();
+    if (!last.isValid()) {
+        return tr("No backup yet.");
+    }
+    const QString time = last.toString(QStringLiteral("HH:mm"));
+    if (last.date() == m_clock().date()) {
+        return tr("Last backup: today at %1.").arg(time);
+    }
+    return tr("Last backup: %1 at %2.").arg(last.toString(QStringLiteral("dd/MM/yyyy")), time);
+}
+
 bool BackupManager::backUpTo(const QString& folder, const QDateTime& now)
 {
     try {

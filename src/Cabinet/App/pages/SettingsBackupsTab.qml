@@ -6,8 +6,8 @@ import Cabinet.Theme
 import Cabinet.Components
 import Cabinet.App
 
-// Settings › Backups: where backups go and how many are kept (saved as changed), and
-// where the data itself is kept.
+// Settings › Backups: where backups go, how the last one went (with a button to back up
+// now), how many are kept (saved as changed), and where the data itself is kept.
 ColumnLayout {
     id: root
 
@@ -21,7 +21,10 @@ ColumnLayout {
         id: folderDialog
         title: qsTr("Choose the backup folder")
         currentFolder: settings.folderUrl
-        onAccepted: settings.chooseFolder(selectedFolder)
+        onAccepted: {
+            settings.chooseFolder(selectedFolder)
+            AppServices.backups.backUpNow() // at once: does the new folder work?
+        }
     }
 
     Card {
@@ -58,6 +61,30 @@ ColumnLayout {
                         text: qsTr("Change…")
                         onClicked: folderDialog.open()
                     }
+                }
+            }
+
+            Text {
+                Layout.fillWidth: true
+                readonly property bool failed: AppServices.backups.error.length > 0
+                text: failed ? AppServices.backups.error : AppServices.backups.lastBackupText
+                font: Theme.font.body
+                color: failed ? Theme.color.danger : Theme.color.ink
+                wrapMode: Text.Wrap
+            }
+
+            Button {
+                id: backUpNow
+                objectName: "backUpNow"
+                // Says so for a moment once done: the time shown may not change.
+                property bool done: false
+                text: done ? qsTr("Backed up ✓") : qsTr("Back up now")
+                onClicked: done = AppServices.backups.backUpNow()
+
+                Timer {
+                    running: backUpNow.done
+                    interval: 2500
+                    onTriggered: backUpNow.done = false
                 }
             }
 

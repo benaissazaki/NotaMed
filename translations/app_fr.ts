@@ -917,57 +917,67 @@
         <translation>Choisir le dossier des sauvegardes</translation>
     </message>
     <message>
-        <location filename="../src/Cabinet/App/pages/SettingsBackupsTab.qml" line="36"/>
+        <location filename="../src/Cabinet/App/pages/SettingsBackupsTab.qml" line="39"/>
         <source>Every day, a copy of all your data is saved in this folder.</source>
         <translation>Chaque jour, une copie de toutes vos données est enregistrée dans ce dossier.</translation>
     </message>
     <message>
-        <location filename="../src/Cabinet/App/pages/SettingsBackupsTab.qml" line="44"/>
+        <location filename="../src/Cabinet/App/pages/SettingsBackupsTab.qml" line="47"/>
         <source>Backup folder</source>
         <translation>Dossier des sauvegardes</translation>
     </message>
     <message>
-        <location filename="../src/Cabinet/App/pages/SettingsBackupsTab.qml" line="45"/>
+        <location filename="../src/Cabinet/App/pages/SettingsBackupsTab.qml" line="48"/>
         <source>A USB stick or another disk is safer: a copy on this computer is lost with it.</source>
         <translation>Une clé USB ou un autre disque est plus sûr&#xa0;: une copie sur cet ordinateur disparaît avec lui.</translation>
     </message>
     <message>
-        <location filename="../src/Cabinet/App/pages/SettingsBackupsTab.qml" line="58"/>
+        <location filename="../src/Cabinet/App/pages/SettingsBackupsTab.qml" line="61"/>
         <source>Change…</source>
         <translation>Changer…</translation>
     </message>
     <message>
-        <location filename="../src/Cabinet/App/pages/SettingsBackupsTab.qml" line="73"/>
+        <location filename="../src/Cabinet/App/pages/SettingsBackupsTab.qml" line="81"/>
+        <source>Backed up ✓</source>
+        <translation>Sauvegardé ✓</translation>
+    </message>
+    <message>
+        <location filename="../src/Cabinet/App/pages/SettingsBackupsTab.qml" line="81"/>
+        <source>Back up now</source>
+        <translation>Sauvegarder maintenant</translation>
+    </message>
+    <message>
+        <location filename="../src/Cabinet/App/pages/SettingsBackupsTab.qml" line="100"/>
         <source>Latest backups kept</source>
         <translation>Dernières sauvegardes gardées</translation>
     </message>
     <message>
-        <location filename="../src/Cabinet/App/pages/SettingsBackupsTab.qml" line="75"/>
+        <location filename="../src/Cabinet/App/pages/SettingsBackupsTab.qml" line="102"/>
         <source>Between 1 and %1.</source>
         <translation>Entre 1 et %1.</translation>
     </message>
     <message>
-        <location filename="../src/Cabinet/App/pages/SettingsBackupsTab.qml" line="89"/>
+        <location filename="../src/Cabinet/App/pages/SettingsBackupsTab.qml" line="116"/>
         <source>Then one a month, for (months)</source>
         <translation>Puis une par mois, pendant (mois)</translation>
     </message>
     <message>
-        <location filename="../src/Cabinet/App/pages/SettingsBackupsTab.qml" line="91"/>
+        <location filename="../src/Cabinet/App/pages/SettingsBackupsTab.qml" line="118"/>
         <source>Between 0 and %1 months.</source>
         <translation>Entre 0 et %1 mois.</translation>
     </message>
     <message>
-        <location filename="../src/Cabinet/App/pages/SettingsBackupsTab.qml" line="105"/>
+        <location filename="../src/Cabinet/App/pages/SettingsBackupsTab.qml" line="132"/>
         <source>Older backups are deleted automatically. Saved automatically.</source>
         <translation>Les sauvegardes plus anciennes sont effacées automatiquement. Enregistré automatiquement.</translation>
     </message>
     <message>
-        <location filename="../src/Cabinet/App/pages/SettingsBackupsTab.qml" line="118"/>
+        <location filename="../src/Cabinet/App/pages/SettingsBackupsTab.qml" line="145"/>
         <source>Your data</source>
         <translation>Vos données</translation>
     </message>
     <message>
-        <location filename="../src/Cabinet/App/pages/SettingsBackupsTab.qml" line="119"/>
+        <location filename="../src/Cabinet/App/pages/SettingsBackupsTab.qml" line="146"/>
         <source>Everything stays on this computer, in this folder.</source>
         <translation>Tout reste sur cet ordinateur, dans ce dossier.</translation>
     </message>
@@ -1114,12 +1124,27 @@
 <context>
     <name>cabinet::app::BackupManager</name>
     <message>
-        <location filename="../src/Cabinet/App/controllers/BackupManager.cpp" line="51"/>
+        <location filename="../src/Cabinet/App/controllers/BackupManager.cpp" line="34"/>
+        <source>No backup yet.</source>
+        <translation>Aucune sauvegarde pour l’instant.</translation>
+    </message>
+    <message>
+        <location filename="../src/Cabinet/App/controllers/BackupManager.cpp" line="38"/>
+        <source>Last backup: today at %1.</source>
+        <translation>Dernière sauvegarde&#xa0;: aujourd’hui à %1.</translation>
+    </message>
+    <message>
+        <location filename="../src/Cabinet/App/controllers/BackupManager.cpp" line="40"/>
+        <source>Last backup: %1 at %2.</source>
+        <translation>Dernière sauvegarde&#xa0;: le %1 à %2.</translation>
+    </message>
+    <message>
+        <location filename="../src/Cabinet/App/controllers/BackupManager.cpp" line="64"/>
         <source>The folder %1 cannot be reached: today&apos;s backup was kept on this computer, in %2.</source>
         <translation>Le dossier %1 est introuvable&#xa0;: la sauvegarde du jour a été gardée sur cet ordinateur, dans %2.</translation>
     </message>
     <message>
-        <location filename="../src/Cabinet/App/controllers/BackupManager.cpp" line="55"/>
+        <location filename="../src/Cabinet/App/controllers/BackupManager.cpp" line="68"/>
         <source>The backup could not be written.</source>
         <translation>La sauvegarde n’a pas pu être enregistrée.</translation>
     </message>
