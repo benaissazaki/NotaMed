@@ -187,6 +187,106 @@ private slots:
             data::writeBackup(*m_db, m_imagesDir, path("blocker/Cabinet/x.cabinet"), kNow));
     }
 
+    // --- Daily backups
+
+    void namesBackupsByDay()
+    {
+        QCOMPARE(data::dailyBackupPath(QStringLiteral("/backups"), QDate(2026, 12, 11)),
+                 QStringLiteral("/backups/Sauvegarde 2026-12-11.cabinet"));
+    }
+
+    void listsTheDailyBackupsNewestFirst()
+    {
+        const QString folder = path("list");
+        QVERIFY(QDir().mkpath(folder));
+        for (const QDate day : {QDate(2026, 12, 9), QDate(2026, 12, 11), QDate(2026, 11, 30)}) {
+            touch(data::dailyBackupPath(folder, day), "x");
+        }
+        // Not daily backups: left out.
+        for (const char* name :
+             {"Sauvegarde 2026-12-10.cabinet.old", "Sauvegarde 2026-13-01.cabinet",
+              "Sauvegarde 2026-12-10 avant restauration.cabinet", "notes.txt"}) {
+            touch(QDir(folder).filePath(name), "x");
+        }
+
+        const auto backups = data::dailyBackups(folder);
+        QCOMPARE(backups.size(), std::size_t(3));
+        QCOMPARE(backups.at(0).day, QDate(2026, 12, 11));
+        QCOMPARE(backups.at(0).path, data::dailyBackupPath(folder, QDate(2026, 12, 11)));
+        QCOMPARE(backups.at(1).day, QDate(2026, 12, 9));
+        QCOMPARE(backups.at(2).day, QDate(2026, 11, 30));
+    }
+
+    void keeps30DaysAndOnePerMonthForAYear()
+    {
+        const QString folder = path("prune");
+        QVERIFY(QDir().mkpath(folder));
+        const QDate today(2026, 12, 11);
+        for (QDate day = today.addDays(-500); day <= today; day = day.addDays(1)) {
+            touch(data::dailyBackupPath(folder, day), "x");
+        }
+        touch(QDir(folder).filePath(
+                  QStringLiteral("Sauvegarde 2025-01-02 avant restauration.cabinet")),
+              "x");
+
+        data::pruneBackups(folder, today);
+        const auto kept = data::dailyBackups(folder);
+        // The 30 newest: 12 November to 11 December.
+        QCOMPARE(kept.at(0).day, today);
+        QCOMPARE(kept.at(29).day, QDate(2026, 11, 12));
+        // Then the last day of each earlier month, back to December 2025 (a year).
+        QCOMPARE(kept.at(30).day, QDate(2026, 10, 31));
+        QCOMPARE(kept.at(31).day, QDate(2026, 9, 30));
+        QCOMPARE(kept.back().day, QDate(2025, 12, 31));
+        QCOMPARE(kept.size(), std::size_t(30 + 11));
+        // Other files are left alone.
+        QVERIFY(QFile::exists(QDir(folder).filePath(
+            QStringLiteral("Sauvegarde 2025-01-02 avant restauration.cabinet"))));
+    }
+
+    void keepsWhatTheRetentionSays()
+    {
+        const QString folder = path("retention");
+        QVERIFY(QDir().mkpath(folder));
+        const QDate today(2026, 12, 11);
+        for (QDate day = today.addDays(-200); day <= today; day = day.addDays(1)) {
+            touch(data::dailyBackupPath(folder, day), "x");
+        }
+
+        data::pruneBackups(folder, today, {.daily = 7, .months = 3});
+        const auto kept = data::dailyBackups(folder);
+        // 5 to 11 December, then the end of November, October and September.
+        QCOMPARE(kept.size(), std::size_t(7 + 3));
+        QCOMPARE(kept.at(6).day, QDate(2026, 12, 5));
+        QCOMPARE(kept.at(7).day, QDate(2026, 11, 30));
+        QCOMPARE(kept.back().day, QDate(2026, 9, 30));
+    }
+
+    void alwaysKeepsTheNewestBackup()
+    {
+        const QString folder = path("newest");
+        QVERIFY(QDir().mkpath(folder));
+        const QDate today(2026, 12, 11);
+        touch(data::dailyBackupPath(folder, today), "x");
+        touch(data::dailyBackupPath(folder, today.addDays(-1)), "x");
+
+        data::pruneBackups(folder, today, {.daily = 0, .months = -5});
+        const auto kept = data::dailyBackups(folder);
+        QCOMPARE(kept.size(), std::size_t(1));
+        QCOMPARE(kept.front().day, today);
+    }
+
+    void keepsEverythingWhileThereAreFewBackups()
+    {
+        const QString folder = path("few");
+        QVERIFY(QDir().mkpath(folder));
+        for (int i = 0; i < 10; ++i) {
+            touch(data::dailyBackupPath(folder, QDate(2026, 12, 11).addDays(-i * 3)), "x");
+        }
+        data::pruneBackups(folder, QDate(2026, 12, 11));
+        QCOMPARE(data::dailyBackups(folder).size(), std::size_t(10));
+    }
+
     // --- Reading, then restoring
 
     void readsWhatABackupHolds()

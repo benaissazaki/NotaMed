@@ -10,6 +10,8 @@
 #include <SQLiteCpp/Database.h>
 #include <SQLiteCpp/Statement.h>
 #include <SQLiteCpp/Transaction.h>
+#include <algorithm>
+#include <set>
 #include <stdexcept>
 #include <string>
 
@@ -221,6 +223,48 @@ void writeBackup(Database& db, const QString& imagesDir, const QString& filePath
     } catch (const std::exception& e) {
         QFile::remove(part);
         throw BackupError(BackupError::Reason::CannotWrite, e.what());
+    }
+}
+
+QString dailyBackupPath(const QString& folder, const QDate& day)
+{
+    return QDir(folder).filePath(
+        QStringLiteral("Sauvegarde %1.cabinet").arg(day.toString(Qt::ISODate)));
+}
+
+std::vector<DailyBackup> dailyBackups(const QString& folder)
+{
+    std::vector<DailyBackup> backups;
+    const QDir dir(folder);
+    for (const QString& name :
+         dir.entryList({QStringLiteral("Sauvegarde *.cabinet")}, QDir::Files)) {
+        // Exactly "Sauvegarde YYYY-MM-DD.cabinet".
+        const QDate day = QDate::fromString(name.mid(11, 10), Qt::ISODate);
+        if (day.isValid() && name == QFileInfo(dailyBackupPath(folder, day)).fileName()) {
+            backups.push_back({.day = day, .path = dir.filePath(name)});
+        }
+    }
+    std::ranges::sort(backups,
+                      [](const DailyBackup& a, const DailyBackup& b) { return a.day > b.day; });
+    return backups;
+}
+
+void pruneBackups(const QString& folder, const QDate& today, const Retention& retention)
+{
+    const auto daily = static_cast<std::size_t>(std::max(retention.daily, 1));
+    const QDate oldestMonthly = today.addMonths(-std::max(retention.months, 0));
+    std::set<std::pair<int, int>> monthsKept; // (year, month) with a backup kept
+    const std::vector<DailyBackup> backups = dailyBackups(folder); // newest first
+    for (std::size_t i = 0; i < backups.size(); ++i) {
+        const DailyBackup& backup = backups.at(i);
+        const std::pair month{backup.day.year(), backup.day.month()};
+        const bool recent = i < daily;
+        const bool newestOfItsMonth = backup.day >= oldestMonthly && !monthsKept.contains(month);
+        if (recent || newestOfItsMonth) {
+            monthsKept.insert(month);
+        } else {
+            QFile::remove(backup.path);
+        }
     }
 }
 
