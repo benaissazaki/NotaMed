@@ -40,3 +40,7 @@ cabinet_add_test(tst_recent_consultations
 cabinet_add_test(tst_single_instance
     SOURCES tst_single_instance.cpp
     LIBS cabinet_appmodule ${cabinet_qml_plugins})
+
+cabinet_add_test(tst_log_file
+    SOURCES tst_log_file.cpp
+    LIBS cabinet_appmodule ${cabinet_qml_plugins})

@@ -25,6 +25,13 @@ public:
     using std::runtime_error::runtime_error;
 };
 
+// The database was used by a more recent version of the application.
+class DatabaseTooNewError : public MigrationError
+{
+public:
+    using MigrationError::MigrationError;
+};
+
 // Applies numbered SQL migrations, tracking progress in PRAGMA user_version.
 //
 // Each pending migration runs in its own transaction together with the version
@@ -46,8 +53,8 @@ public:
     [[nodiscard]] int currentVersion() const;
 
     // Applies migrations newer than the current version. Returns how many were applied.
-    // Throws MigrationError if the database is newer than the newest migration
-    // (created by a more recent version of the application) or if a migration fails.
+    // Throws DatabaseTooNewError if the database is newer than the newest migration, and
+    // MigrationError if a migration fails.
     int migrate(std::vector<Migration> migrations);
 
 private:

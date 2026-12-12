@@ -95,7 +95,7 @@ private slots:
         db.connection().exec("PRAGMA user_version = 3");
         Migrator migrator(db.connection());
 
-        QVERIFY_THROWS_EXCEPTION(MigrationError,
+        QVERIFY_THROWS_EXCEPTION(cabinet::data::DatabaseTooNewError,
                                  migrator.migrate({migration(1, "CREATE TABLE a (x TEXT)")}));
         QVERIFY(!db.connection().tableExists("a"));
         QCOMPARE(migrator.currentVersion(), 3);

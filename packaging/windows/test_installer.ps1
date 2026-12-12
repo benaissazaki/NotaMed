@@ -43,6 +43,9 @@ Check ((Run-Setup) -ne 0) "does not update while Cabinet is open"
 Check (-not $cabinet.HasExited) "leaves Cabinet open"
 [void]$cabinet.CloseMainWindow()
 Check ($cabinet.WaitForExit(30000)) "Cabinet closes"
+$log = Get-Content "$env:APPDATA\cabinet\cabinet\cabinet.log"
+$log | Out-Host
+Check ($log -match "started" -and $log -match "closed") "writes its log"
 
 Set-Content "$folder\bin\old.dll" "from an earlier version"
 $before = (Get-FileHash $data).Hash

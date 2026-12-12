@@ -12,7 +12,7 @@ data in SQLite. Nothing leaves the user's computer.
 ├── packaging/                            # linux .desktop, windows .rc (icon, version) and installer
 ├── resources/                            # fonts (OFL), images (star, app mark), window icons
 ├── src/
-│   ├── app/          # executable: main.cpp only (names, icon, one copy, database, style, engine)
+│   ├── app/          # executable: main.cpp only (names, icon, one copy, log, database, style, engine)
 │   ├── core/         # static lib, QtCore only: domain model and business rules
 │   │   ├── licensing/  # licence keys: format, signature check, machine code
 │   │   ├── money/    #   typed amounts ↔ scaled integers

@@ -1194,6 +1194,34 @@
     </message>
 </context>
 <context>
+    <name>StartupError</name>
+    <message>
+        <location filename="../src/Cabinet/App/StartupError.qml" line="38"/>
+        <source>Cabinet cannot open</source>
+        <translation>Cabinet ne peut pas s’ouvrir</translation>
+    </message>
+    <message>
+        <location filename="../src/Cabinet/App/StartupError.qml" line="47"/>
+        <source>Your data was last used with a newer version of Cabinet. Install the latest version, then open Cabinet again.</source>
+        <translation>Vos données ont été utilisées avec une version plus récente de Cabinet. Installez la dernière version, puis rouvrez Cabinet.</translation>
+    </message>
+    <message>
+        <location filename="../src/Cabinet/App/StartupError.qml" line="48"/>
+        <source>Your data could not be read. Restart the computer, then open Cabinet again.</source>
+        <translation>Vos données n’ont pas pu être lues. Redémarrez l’ordinateur, puis rouvrez Cabinet.</translation>
+    </message>
+    <message>
+        <location filename="../src/Cabinet/App/StartupError.qml" line="56"/>
+        <source>Cabinet has deleted nothing. If this message comes back, contact the person who gave you Cabinet, with a photo of this window.</source>
+        <translation>Cabinet n’a rien effacé. Si ce message revient, contactez la personne qui vous a fourni Cabinet, avec une photo de cette fenêtre.</translation>
+    </message>
+    <message>
+        <location filename="../src/Cabinet/App/StartupError.qml" line="72"/>
+        <source>Close</source>
+        <translation>Fermer</translation>
+    </message>
+</context>
+<context>
     <name>WelcomePage</name>
     <message>
         <location filename="../src/Cabinet/App/pages/WelcomePage.qml" line="83"/>

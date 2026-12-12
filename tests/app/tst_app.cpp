@@ -953,6 +953,37 @@ private slots:
         screenshot(language + QStringLiteral("-9-licence-ended"));
     }
 
+    void cannotStart_data()
+    {
+        QTest::addColumn<bool>("tooNew");
+        QTest::addColumn<QString>("details");
+        QTest::newRow("damaged") << false << QStringLiteral("file is not a database");
+        QTest::newRow("too-new") << true
+                                 << QStringLiteral("Database schema version 9 is newer than this "
+                                                   "application supports (7)");
+    }
+
+    // What main.cpp shows when the database cannot be opened.
+    void cannotStart()
+    {
+        QFETCH(bool, tooNew);
+        QFETCH(QString, details);
+        cabinet::app::AppServices::setInstance(nullptr); // it needs the database
+        m_engine = std::make_unique<QQmlApplicationEngine>();
+        connect(m_engine.get(), &QQmlEngine::warnings, this,
+                [this](const QList<QQmlError>& warnings) { m_warnings << warnings; });
+        m_engine->setInitialProperties(
+            {{QStringLiteral("tooNew"), tooNew}, {QStringLiteral("details"), details}});
+        m_engine->loadFromModule("Cabinet.App", "StartupError");
+        QVERIFY(window());
+        QVERIFY(QTest::qWaitForWindowExposed(window()));
+        QTest::qWait(200);
+        screenshot(QStringLiteral("fr-cannot-start-") +
+                   QString::fromLatin1(QTest::currentDataTag()));
+        clickButton(QStringLiteral("Fermer"));
+        QVERIFY(!window()->isVisible());
+    }
+
     void frenchOnly()
     {
         m_env->services->completeOnboarding();

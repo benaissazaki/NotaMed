@@ -5,6 +5,7 @@ qt_add_qml_module(cabinet_appmodule
     VERSION 1.0
     QML_FILES
         Main.qml
+        StartupError.qml
         pages/AppShell.qml
         pages/ConsultationEditor.qml
         pages/ConsultationLine.qml
@@ -27,6 +28,8 @@ qt_add_qml_module(cabinet_appmodule
     SOURCES
         AppServices.h
         AppServices.cpp
+        LogFile.h
+        LogFile.cpp
         SingleInstance.h
         SingleInstance.cpp
         controllers/BackupManager.h

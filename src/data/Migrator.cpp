@@ -81,9 +81,9 @@ int Migrator::migrate(std::vector<Migration> migrations)
     const int current = currentVersion();
     const int latest = migrations.empty() ? 0 : migrations.back().version;
     if (current > latest) {
-        throw MigrationError("Database schema version " + std::to_string(current) +
-                             " is newer than this application supports (" + std::to_string(latest) +
-                             ")");
+        throw DatabaseTooNewError("Database schema version " + std::to_string(current) +
+                                  " is newer than this application supports (" +
+                                  std::to_string(latest) + ")");
     }
 
     int applied = 0;
