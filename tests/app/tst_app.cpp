@@ -795,9 +795,8 @@ private slots:
         QVERIFY(!dialog->property("visible").toBool());
         screenshot(QStringLiteral("fr-17-consultation-no-medication"));
 
-        // Left unchanged, Esc goes back to the list without asking, then closes the file.
-        QTest::keyClick(window(), Qt::Key_Escape);
-        QTest::qWait(100);
+        // Left unchanged, the way out goes back to the list without asking.
+        clickButton(QStringLiteral("Retour aux consultations"));
         QVERIFY(!file->property("consultationOpen").toBool());
         QVERIFY(page->property("showingDetail").toBool());
 
@@ -806,8 +805,8 @@ private slots:
         QTest::qWait(100);
         QVERIFY(!file->property("showingConsultations").toBool());
         QVERIFY(findPage("PatientDetail"));
-        QTest::keyClick(window(), Qt::Key_Escape);
-        QTest::qWait(100);
+        // The same button now closes the file.
+        clickButton(QStringLiteral("Fermer"));
         QVERIFY(!page->property("showingDetail").toBool());
 
         // A patient deleted while one of their consultations is being written: nothing

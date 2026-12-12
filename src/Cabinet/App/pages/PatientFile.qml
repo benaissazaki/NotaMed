@@ -142,10 +142,16 @@ ColumnLayout {
                     color: Theme.color.ink
                     elide: Text.ElideRight
                 }
+                // The one way out, as Esc: from a consultation to the list, else from the file.
                 Button {
-                    text: qsTr("Close")
+                    text: root.showingConsultation ? qsTr("Back to consultations") : qsTr("Close")
                     flat: true
-                    onClicked: root.closeRequested()
+                    onClicked: {
+                        if (root.showingConsultation)
+                            root.closeConsultation()
+                        else
+                            root.closeRequested()
+                    }
                     ToolTip.visible: hovered
                     ToolTip.delay: 600
                     ToolTip.text: qsTr("Shortcut: Esc")
@@ -184,15 +190,6 @@ ColumnLayout {
                 Item {
                     Layout.fillWidth: true
                     implicitHeight: Theme.size.control
-                }
-                Button {
-                    visible: root.showingConsultation
-                    text: qsTr("Back")
-                    flat: true
-                    onClicked: root.closeConsultation()
-                    ToolTip.visible: hovered
-                    ToolTip.delay: 600
-                    ToolTip.text: qsTr("Shortcut: Esc")
                 }
                 Button {
                     visible: root.showingConsultations && !root.consultationOpen

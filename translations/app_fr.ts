@@ -753,43 +753,42 @@
         <translation>Nouveau patient</translation>
     </message>
     <message>
-        <location filename="../src/Cabinet/App/pages/PatientFile.qml" line="146"/>
+        <location filename="../src/Cabinet/App/pages/PatientFile.qml" line="147"/>
         <source>Close</source>
         <translation>Fermer</translation>
     </message>
     <message>
-        <location filename="../src/Cabinet/App/pages/PatientFile.qml" line="151"/>
-        <location filename="../src/Cabinet/App/pages/PatientFile.qml" line="195"/>
+        <location filename="../src/Cabinet/App/pages/PatientFile.qml" line="147"/>
+        <source>Back to consultations</source>
+        <translation>Retour aux consultations</translation>
+    </message>
+    <message>
+        <location filename="../src/Cabinet/App/pages/PatientFile.qml" line="157"/>
         <source>Shortcut: Esc</source>
         <translation>Raccourci&#xa0;: Échap</translation>
     </message>
     <message>
-        <location filename="../src/Cabinet/App/pages/PatientFile.qml" line="170"/>
+        <location filename="../src/Cabinet/App/pages/PatientFile.qml" line="176"/>
         <source>File</source>
         <translation>Dossier</translation>
     </message>
     <message>
-        <location filename="../src/Cabinet/App/pages/PatientFile.qml" line="172"/>
+        <location filename="../src/Cabinet/App/pages/PatientFile.qml" line="178"/>
         <source>Consultations (%1)</source>
         <translation>Consultations (%1)</translation>
     </message>
     <message>
-        <location filename="../src/Cabinet/App/pages/PatientFile.qml" line="173"/>
+        <location filename="../src/Cabinet/App/pages/PatientFile.qml" line="179"/>
         <source>Consultations</source>
         <translation>Consultations</translation>
     </message>
     <message>
-        <location filename="../src/Cabinet/App/pages/PatientFile.qml" line="179"/>
+        <location filename="../src/Cabinet/App/pages/PatientFile.qml" line="185"/>
         <source>Shortcut: Ctrl+Tab</source>
         <translation>Raccourci&#xa0;: Ctrl+Tab</translation>
     </message>
     <message>
-        <location filename="../src/Cabinet/App/pages/PatientFile.qml" line="190"/>
-        <source>Back</source>
-        <translation>Retour</translation>
-    </message>
-    <message>
-        <location filename="../src/Cabinet/App/pages/PatientFile.qml" line="199"/>
+        <location filename="../src/Cabinet/App/pages/PatientFile.qml" line="196"/>
         <source>New consultation</source>
         <translation>Nouvelle consultation</translation>
     </message>
