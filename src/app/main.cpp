@@ -13,6 +13,10 @@
 #include <exception>
 #include <memory>
 
+#ifdef Q_OS_WIN
+#include <qt_windows.h>
+#endif
+
 // QML modules are static libraries: import their plugins explicitly.
 Q_IMPORT_QML_PLUGIN(Cabinet_ThemePlugin)
 Q_IMPORT_QML_PLUGIN(Cabinet_StylePlugin)
@@ -22,6 +26,11 @@ Q_IMPORT_QML_PLUGIN(Cabinet_AppPlugin)
 int main(int argc, char* argv[])
 {
     QGuiApplication app(argc, argv);
+#ifdef Q_OS_WIN
+    // Held while Cabinet runs: the installer asks to close it first (AppMutex in
+    // packaging/windows/installer.iss).
+    CreateMutexW(nullptr, FALSE, L"CabinetRunning");
+#endif
     // Technical names decide where data and settings live: keep them stable even if
     // the product name changes. The visible name is the display name.
     QGuiApplication::setOrganizationName(QStringLiteral("cabinet"));

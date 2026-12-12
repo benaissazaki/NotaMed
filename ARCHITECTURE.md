@@ -9,7 +9,7 @@ data in SQLite. Nothing leaves the user's computer.
 ├── CMakeLists.txt  CMakePresets.json     # C++20, Qt ≥ 6.9; debug / release / debug-asan
 ├── cmake/                                # warnings, sanitizers, pinned dependencies
 ├── .github/workflows/ci.yml              # build, tests (debug, ASan), qmllint, clang-format
-├── packaging/                            # linux .desktop, windows .rc (icon, version)
+├── packaging/                            # linux .desktop, windows .rc (icon, version) and installer
 ├── resources/                            # fonts (OFL), images (star, app mark), window icons
 ├── src/
 │   ├── app/          # executable: main.cpp only (names, icon, database, style, engine)

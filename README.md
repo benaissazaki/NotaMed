@@ -19,3 +19,14 @@ configure time (pinned by hash).
 
 `CABINET_SCREENSHOT_DIR=/some/dir build/debug/tests/app/tst_app` saves a screenshot of every
 screen.
+
+## Windows installer
+
+CI builds `Cabinet-Setup-<version>.exe` on every push (the `Cabinet-Setup` file of the run on
+GitHub), then installs, updates and uninstalls it. The version is the one in `CMakeLists.txt`:
+raise it for each release. On a Windows PC with Qt, MSVC and Inno Setup 6:
+
+    cmake --preset release
+    cmake --build --preset release
+    cmake --install build/release --component app --prefix C:/full/path/to/cabinet/dist
+    ISCC packaging/windows/installer.iss

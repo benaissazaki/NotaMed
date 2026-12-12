@@ -8,8 +8,7 @@ env:
   QT_VERSION: "6.10.3" # aqtinstall 3.3 cannot fetch 6.11 or later for Windows; stop at 6.12, the last for Windows 10
 
 jobs:
-  # Tests the release build, then uploads Cabinet with the Qt files it needs: a folder that
-  # runs on any 64-bit Windows 10 or later.
+  # Tests the release build, then makes and tests the installer, for 64-bit Windows 10 or later.
   windows:
     runs-on: windows-2022
     steps:
@@ -39,28 +38,20 @@ jobs:
       - name: Gather the application
         run: cmake --install build/release --component app --prefix "${{ github.workspace }}/dist"
 
-      # Without Qt or the compiler in reach, as on a doctor's PC.
-      - name: Start it
+      - name: Make the installer
         shell: pwsh
         run: |
-          $env:PATH = "$env:SystemRoot\System32;$env:SystemRoot"
-          Get-ChildItem Env: | Where-Object Name -match '^(QT|QML)' | ForEach-Object { Remove-Item "Env:$($_.Name)" }
-          $env:QT_FORCE_STDERR_LOGGING = 1
-          $app = Start-Process dist\bin\cabinet.exe -PassThru -RedirectStandardError start.log
-          Start-Sleep 15
-          $app.Refresh()
-          Get-Content start.log
-          if ($app.HasExited) { throw "Cabinet stopped: code $($app.ExitCode)" }
-          "Window: '$($app.MainWindowTitle)'"
-          if (-not $app.MainWindowTitle) { throw "Cabinet opened no window" }
-          $app.Kill()
-          "{0:N0} MB" -f ((Get-ChildItem dist -Recurse | Measure-Object Length -Sum).Sum / 1MB)
-          Get-ChildItem dist\bin | Select-Object Name, Length
+          & "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe" /Q packaging\windows\installer.iss
+          if ($LASTEXITCODE) { throw "ISCC failed" }
+
+      - name: Install, update, uninstall
+        shell: pwsh
+        run: packaging\windows\test_installer.ps1 (Get-Item Cabinet-Setup-*.exe).FullName
 
       - uses: actions/upload-artifact@v4
         with:
-          name: Cabinet-windows
-          path: dist/
+          name: Cabinet-Setup
+          path: Cabinet-Setup-*.exe
           if-no-files-found: error
 
   linux:

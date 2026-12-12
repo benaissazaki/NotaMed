@@ -1,5 +1,7 @@
 # Build output
 /build/
+/dist/
+/Cabinet-Setup-*.exe
 /cmake-build-*/
 CMakeUserPresets.json
 compile_commands.json
