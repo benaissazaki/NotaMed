@@ -1,17 +1,15 @@
 #!/usr/bin/env python3
-"""Draws a starter logo: the app's initial inside the brass 8-point zellige star, on a
-Casbah-blue tile, with a bolder version for 16–32 px, and the wordmark.
+"""Draws the logo: a heartbeat line that forms the N of NotaMed, on a blue tile, with a
+bolder version for 16-32 px, and the wordmark.
 
     tools/logo/make_logo.py
 
-Writes resources/images/app-mark*.svg, the window icons resources/icons/app-*.png and the
-Windows icon resources/icons/app.ico (with Pillow) and the
-wordmarks docs/brand/wordmark-{light,dark}.svg, all text turned into outlines with the
-bundled fonts. Needs rsvg-convert (librsvg) and Inkscape. Replace the drawing in mark()
-with the app's own once it has one.
+Writes resources/images/app-mark*.svg, the window icons resources/icons/app-*.png, the
+Windows icon resources/icons/app.ico (with Pillow) and the wordmarks
+docs/brand/wordmark-{light,dark}.svg, their text turned into outlines with the bundled
+fonts. Needs rsvg-convert (librsvg) and Inkscape.
 """
 import argparse
-import math
 import os
 import subprocess
 import tempfile
@@ -23,27 +21,16 @@ LATIN = ("font-variant-ligatures:none;font-feature-settings:'calt' 0, 'liga' 0;"
          "font-variation-settings:'WONK' 0, 'SOFT' 0, 'opsz' 144")
 
 
-def star(cx, cy, radius):
-    """8-point zellige star (two overlapping squares) of outer radius `radius`."""
-    inner = radius * math.cos(math.pi / 4) / math.cos(math.pi / 8)
-    points = []
-    for i in range(16):
-        angle = math.radians(-90 + i * 22.5)
-        r = radius if i % 2 == 0 else inner
-        points.append(f"{cx + r * math.cos(angle):.2f},{cy + r * math.sin(angle):.2f}")
-    return "M" + " L".join(points) + " Z"
+def line(points, width, color):
+    return (f'<polyline points="{points}" fill="none" stroke="{color}" stroke-width="{width}" '
+            f'stroke-linecap="round" stroke-linejoin="round"/>')
 
 
-def mark(letter, small=False):
-    tile = f'<rect x="16" y="16" width="480" height="480" rx="112" fill="{BLUE}"/>'
-    text = (f'<text x="256" y="{338 if small else 326}" text-anchor="middle" font-family="Fraunces" '
-            f'font-weight="600" font-size="{250 if small else 210}" style="{LATIN}" '
-            f'fill="{BLUE if small else PAPER}">{letter}</text>')
-    if small:
-        # 16–32 px: a solid brass star, the letter cut out in blue.
-        return tile + f'<path d="{star(256, 256, 214)}" fill="{BRASS}"/>' + text
-    return (tile + f'<path d="{star(256, 256, 196)}" fill="{BRASS}"/>'
-            f'<path d="{star(256, 256, 166)}" fill="{BLUE}"/>' + text)
+def mark(small=False):
+    ends, letter = (48, 60) if small else (38, 48)
+    return (f'<rect x="16" y="16" width="480" height="480" rx="112" fill="{BLUE}"/>'
+            + line("72,300 168,300", ends, BRASS) + line("344,212 440,212", ends, BRASS)
+            + line("168,300 168,132 344,380 344,212", letter, PAPER))
 
 
 def svg(body, width=512, height=512):
@@ -65,7 +52,6 @@ def outlined(source: str, target: Path, env):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    parser.add_argument("--letter", default="N")
     parser.add_argument("--name", default="NotaMed")
     parser.add_argument("--second-name", default="")
     args = parser.parse_args()
@@ -78,8 +64,8 @@ def main():
 <dir>{ROOT / 'resources/fonts'}</dir><cachedir>{tmp}/cache</cachedir></fontconfig>""")
         env = dict(os.environ, FONTCONFIG_FILE=str(conf))
 
-        outlined(svg(mark(args.letter)), images / "app-mark.svg", env)
-        outlined(svg(mark(args.letter, small=True)), images / "app-mark-small.svg", env)
+        (images / "app-mark.svg").write_text(svg(mark()))
+        (images / "app-mark-small.svg").write_text(svg(mark(small=True)))
 
         icons.mkdir(parents=True, exist_ok=True)
         for size in (16, 24, 32, 48, 64, 128, 256, 512):
@@ -102,7 +88,7 @@ def main():
                       f'font-weight="bold" font-size="120" fill="{BRASS}">{args.second_name}</text>'
                       if args.second_name else "")
             body = (f'<rect width="{460 + 92 * len(args.name) + 300}" height="320" fill="{background}"/>'
-                    f'<g transform="translate(48,48) scale(0.4375)">{mark(args.letter)}</g>'
+                    f'<g transform="translate(48,48) scale(0.4375)">{mark()}</g>'
                     f'<text x="316" y="208" font-family="Fraunces" font-weight="600" '
                     f'font-size="150" style="{LATIN}" fill="{ink}">{args.name}</text>{second}')
             outlined(svg(body, 460 + 92 * len(args.name) + 300, 320),
