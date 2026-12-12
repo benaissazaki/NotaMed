@@ -35,6 +35,11 @@ ColumnLayout {
         && (showingConsultation ? !consultation.isNew && !consultation.modified
                                 : !patient.isNew && !patient.modified)
 
+    // The open consultation's prescription: with medications, and only once saved, so the
+    // paper and the file always agree. Printing reads only: allowed without a licence too.
+    readonly property bool canPrint: showingConsultation && consultation.hasMedications
+                                     && !consultation.isNew && !consultation.modified
+
     signal closeRequested()
 
     // Shows a consultation of the patient; "" for a new one.
@@ -55,6 +60,10 @@ ColumnLayout {
             root.consultationOpen = false
     }
 
+    function printPrescription() {
+        prescriptionDialog.openFor(root.consultation.consultationId)
+    }
+
     // What was saved stays open.
     function save() {
         if (root.showingConsultation)
@@ -73,8 +82,8 @@ ColumnLayout {
 
     Shortcut {
         sequences: [StandardKey.Print]
-        enabled: root.visible && root.showingConsultation && consultationEditor.canPrint
-        onActivated: prescriptionDialog.openFor(root.consultation.consultationId)
+        enabled: root.visible && root.canPrint
+        onActivated: root.printPrescription()
     }
 
     PrescriptionDialog {
@@ -108,6 +117,7 @@ ColumnLayout {
         id: saveButton
 
         Button {
+            objectName: "save"
             text: root.saved ? qsTr("Saved ✓") : qsTr("Save")
             highlighted: true
             enabled: root.canSave
@@ -173,11 +183,13 @@ ColumnLayout {
                 spacing: Theme.spacing.md
 
                 SegmentedControl {
+                    objectName: "patientTabs"
                     visible: !root.patient.isNew
                     value: root.showingConsultations
                     model: [
                         { text: qsTr("File"), value: false, font: Theme.font.label },
-                        { text: consultations.count > 0
+                        // The count leaves its room to the buttons of an open consultation.
+                        { text: consultations.count > 0 && !root.showingConsultation
                                 ? qsTr("Consultations (%1)").arg(consultations.count)
                                 : qsTr("Consultations"),
                           value: true, font: Theme.font.label }
@@ -200,6 +212,29 @@ ColumnLayout {
                     highlighted: true
                     enabled: !root.readOnly
                     onClicked: root.openConsultation("")
+                }
+                // Around the button: a disabled one does not see the mouse, and that is when
+                // it has something to explain.
+                Item {
+                    visible: root.showingConsultation
+                    implicitWidth: printButton.implicitWidth
+                    implicitHeight: printButton.implicitHeight
+
+                    ToolTip.visible: printHover.hovered
+                    ToolTip.delay: root.canPrint ? 600 : 0
+                    ToolTip.text: root.canPrint ? qsTr("Print the prescription. Shortcut: Ctrl+P")
+                                  : root.consultation.hasMedications ? qsTr("Save first to print.")
+                                  : qsTr("Add a medication to print.")
+
+                    HoverHandler { id: printHover }
+
+                    Button {
+                        id: printButton
+                        objectName: "print"
+                        text: qsTr("Print")
+                        enabled: root.canPrint
+                        onClicked: root.printPrescription()
+                    }
                 }
                 Loader {
                     active: !root.patient.isNew && (!root.showingConsultations || root.consultationOpen)
@@ -241,12 +276,10 @@ ColumnLayout {
     }
 
     ConsultationEditor {
-        id: consultationEditor
         Layout.fillWidth: true
         Layout.fillHeight: true
         visible: root.showingConsultation
         form: root.consultation
         readOnly: root.readOnly
-        onPrintRequested: prescriptionDialog.openFor(root.consultation.consultationId)
     }
 }

@@ -18,7 +18,7 @@ MasterDetailPage {
     readonly property bool consultationChanged: patientFile.consultationOpen && consultationForm.modified
 
     // The list stays beside the file from the default window size.
-    wideWidth: 900
+    wideWidth: 910
     hasUnsavedChanges: patientForm.modified || consultationChanged
     discardText: !consultationChanged ? qsTr("The changes made to this patient have not been saved.")
                  : !patientForm.modified ? qsTr("The changes made to this consultation have not been saved.")

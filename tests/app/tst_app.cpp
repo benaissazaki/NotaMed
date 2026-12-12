@@ -677,12 +677,12 @@ private slots:
             }
         }
         QVERIFY(dialog);
-        QObject* editor = findPage("ConsultationEditor");
-        QVERIFY(!editor->property("canPrint").toBool());
-        auto* flickable = editor->property("contentItem").value<QQuickItem*>();
-        flickable->setProperty("contentY",
-                               flickable->property("contentHeight").toReal() - flickable->height());
-        QTest::qWait(200);
+        QVERIFY(!file->property("canPrint").toBool());
+        // Pointed at, the disabled button says why.
+        const QQuickItem* print = findItem(QStringLiteral("print"));
+        QVERIFY(print);
+        QTest::mouseMove(window(), print->mapToScene(print->boundingRect().center()).toPoint());
+        QTest::qWait(300);
         screenshot(QStringLiteral("fr-17-consultation-print-disabled"));
         QTest::keyClick(window(), Qt::Key_P, Qt::ControlModifier);
         QTest::qWait(200);
@@ -693,8 +693,25 @@ private slots:
         QTest::qWait(300);
         QVERIFY(file->property("consultationOpen").toBool());
         QVERIFY(file->property("saved").toBool());
-        QVERIFY(editor->property("canPrint").toBool());
+        QVERIFY(file->property("canPrint").toBool());
+        QTest::mouseMove(window(), QPoint(700, 500));
+        QTest::qWait(300);
         screenshot(QStringLiteral("fr-17-consultation-saved"));
+
+        // The narrowest header with the list beside it: the buttons still fit.
+        window()->resize(1158, 760);
+        QTest::qWait(300);
+        QVERIFY(page->property("wide").toBool());
+        screenshot(QStringLiteral("fr-17-consultation-saved-narrow"));
+        const QQuickItem* save = findItem(QStringLiteral("save"));
+        QVERIFY(save);
+        const QQuickItem* tabs = findItem(QStringLiteral("patientTabs"));
+        QVERIFY(tabs);
+        QVERIFY(print->mapToScene(QPointF(0, 0)).x() >=
+                tabs->mapToScene(QPointF(tabs->width(), 0)).x());
+        QVERIFY(save->mapToScene(QPointF(save->width(), 0)).x() <= window()->width() - 40);
+        window()->resize(1180, 760);
+        QTest::qWait(300);
 
         // Esc: back to the list of consultations.
         QTest::keyClick(window(), Qt::Key_Escape);
@@ -767,7 +784,7 @@ private slots:
         QVERIFY(!dialog->property("visible").toBool());
         QTest::keyClick(window(), Qt::Key_S, Qt::ControlModifier);
         QVERIFY(!shell->property("hasUnsavedChanges").toBool());
-        QTest::keyClick(window(), Qt::Key_P, Qt::ControlModifier);
+        clickButton(QStringLiteral("Imprimer"));
         QTRY_VERIFY(dialog->property("opened").toBool());
         QVERIFY(file->property("consultationOpen").toBool());
         QVERIFY(m_env->services->consultations().findById(c.id)->symptoms.endsWith(u"persistante"));
@@ -796,7 +813,7 @@ private slots:
         QVERIFY(QMetaObject::invokeMethod(
             file, "openConsultation", Q_ARG(QVariant, adviceId.toString(QUuid::WithoutBraces))));
         QTest::qWait(300);
-        QVERIFY(!editor->property("canPrint").toBool());
+        QVERIFY(!file->property("canPrint").toBool());
         QTest::keyClick(window(), Qt::Key_P, Qt::ControlModifier);
         QTest::qWait(200);
         QVERIFY(!dialog->property("visible").toBool());

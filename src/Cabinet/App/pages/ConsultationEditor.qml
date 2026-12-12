@@ -8,7 +8,7 @@ import Cabinet.Components
 import Cabinet.App
 
 // One consultation of a patient: date, symptoms, diseases and the medications given.
-// Saved from PatientFile's header.
+// Saved and printed from PatientFile's header.
 // In the medication lines, Enter goes from the medication to its quantity, then to the
 // next line (a new one after the last).
 ScrollView {
@@ -16,11 +16,6 @@ ScrollView {
 
     required property ConsultationFormController form
     property bool readOnly: false
-
-    // « Imprimer l'ordonnance » (Ctrl+P): with medications, and only once saved, so the
-    // paper and the file always agree.
-    readonly property bool canPrint: form.hasMedications && !form.isNew && !form.modified
-    signal printRequested()
 
     contentWidth: availableWidth
     clip: true
@@ -187,40 +182,14 @@ ScrollView {
                     wrapMode: Text.Wrap
                 }
 
-                RowLayout {
-                    Layout.fillWidth: true
-                    spacing: Theme.spacing.md
-
-                    Button {
-                        text: qsTr("Add a medication")
-                        flat: true
-                        enabled: !root.readOnly
-                        onClicked: {
-                            root.form.addLine()
-                            root.focusLine(lines.count - 1)
-                        }
+                Button {
+                    text: qsTr("Add a medication")
+                    flat: true
+                    enabled: !root.readOnly
+                    onClicked: {
+                        root.form.addLine()
+                        root.focusLine(lines.count - 1)
                     }
-                    Item { Layout.fillWidth: true }
-                    // Printing reads only: allowed without a licence too.
-                    Button {
-                        text: qsTr("Print the prescription")
-                        enabled: root.canPrint
-                        onClicked: root.printRequested()
-                        ToolTip.visible: hovered
-                        ToolTip.delay: 600
-                        ToolTip.text: qsTr("Shortcut: Ctrl+P")
-                    }
-                }
-
-                // Why printing is disabled.
-                Text {
-                    Layout.fillWidth: true
-                    visible: !root.canPrint && !root.readOnly
-                    text: root.form.hasMedications ? qsTr("Save first to print.")
-                                                   : qsTr("Add a medication to print.")
-                    horizontalAlignment: Text.AlignRight
-                    font: Theme.font.caption
-                    color: Theme.color.inkMuted
                 }
             }
         }
