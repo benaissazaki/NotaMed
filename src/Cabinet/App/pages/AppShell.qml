@@ -13,12 +13,12 @@ Page {
     id: shell
 
     // A key of `sections`.
-    property string section: "patients"
+    property string section: "home"
 
     readonly property var sections: [
+        { key: "home", icon: "home", title: qsTr("Home") },
         { key: "patients", icon: "clients", title: qsTr("Patients") },
         { key: "medications", icon: "medication", title: qsTr("Medications") },
-        { key: "dashboard", icon: "dashboard", title: qsTr("Dashboard") },
         { key: "settings", icon: "settings", title: qsTr("Settings") }
     ]
 
@@ -38,6 +38,22 @@ Page {
     function navigate(key) {
         if (key !== section)
             guarded(() => shell.section = key)
+    }
+
+    // Patients, on a new patient's empty file.
+    function newPatient() {
+        guarded(() => {
+            shell.section = "patients"
+            shell.currentPage.startNew()
+        })
+    }
+
+    // Patients, on the consultations of the patient `id`.
+    function openPatient(id) {
+        guarded(() => {
+            shell.section = "patients"
+            shell.currentPage.openConsultations(id)
+        })
     }
 
     // Settings, on `tab` (a key of SettingsPage.tabs).
@@ -98,14 +114,18 @@ Page {
                 sourceComponent: shell.section === "patients" ? patientsPage
                                : shell.section === "medications" ? medicationsPage
                                : shell.section === "settings" ? settingsPage
-                               : dashboardPage
+                               : homePage
             }
         }
     }
 
     Component {
-        id: dashboardPage
-        DashboardPage {}
+        id: homePage
+        HomePage {
+            onNewPatientRequested: shell.newPatient()
+            onSearchRequested: shell.navigate("patients") // its search takes the focus
+            onPatientRequested: (id) => shell.openPatient(id)
+        }
     }
 
     Component {

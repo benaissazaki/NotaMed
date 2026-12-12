@@ -4,6 +4,7 @@
 #include "data/DataError.h"
 
 #include <QDate>
+#include <QString>
 #include <QUuid>
 
 #include <optional>
@@ -17,6 +18,17 @@ namespace cabinet::data {
 
 using InvalidConsultationError = ValidationError<core::ConsultationProblem>;
 
+// A consultation with its patient's name, for the home page.
+struct RecentConsultation
+{
+    QUuid patientId;
+    QString lastName;
+    QString firstName;
+    QDate date;
+    QString symptoms;
+    QString diseases;
+};
+
 // Stores consultations with their medications. Errors are DataError
 // (InvalidConsultationError when validation fails, NotFoundError for an unknown id).
 class ConsultationRepository
@@ -27,6 +39,8 @@ public:
     // The patient's consultations with their medications, newest first.
     [[nodiscard]] std::vector<core::Consultation> listForPatient(const QUuid& patientId) const;
     [[nodiscard]] std::optional<core::Consultation> findById(const QUuid& id) const;
+    // The `limit` latest consultations of all patients, newest first.
+    [[nodiscard]] std::vector<RecentConsultation> recent(int limit) const;
 
     // Each returns the consultation as stored. A line's medication is found by its name
     // (ignoring case and accents) or added to the medications, in the same transaction.

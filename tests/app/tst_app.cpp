@@ -120,6 +120,13 @@ private:
         QVERIFY(QTest::qWaitForWindowExposed(window()));
     }
 
+    // Opens a section of the sidebar (a key of AppShell.sections).
+    void openSection(const QString& key)
+    {
+        QVERIFY(QMetaObject::invokeMethod(findPage("AppShell"), "navigate", Q_ARG(QVariant, key)));
+        QTest::qWait(300);
+    }
+
     void setLanguage(const QString& code)
     {
         auto* language = m_engine->singletonInstance<cabinet::app::LanguageManager*>(
@@ -204,8 +211,8 @@ private slots:
         QTest::qWait(500);
         QVERIFY(m_env->services->onboarded());
         QVERIFY(findPage("AppShell"));
-        QVERIFY(findPage("PatientsPage"));
-        screenshot(language + QStringLiteral("-3-patients"));
+        QVERIFY(findPage("HomePage"));
+        screenshot(language + QStringLiteral("-3-home-empty"));
     }
 
     void shell_data() { languages(); }
@@ -247,9 +254,82 @@ private slots:
         // Narrow windows keep working.
         window()->resize(900, 640);
         QTest::qWait(200);
-        shell->setProperty("section", QStringLiteral("dashboard"));
+        openSection(QStringLiteral("home"));
+        screenshot(language + QStringLiteral("-6-home-narrow"));
+    }
+
+    // The first page: the recent consultations, and the two ways into Patients.
+    void home()
+    {
+        m_env->services->completeOnboarding();
+        cabinet::core::Practice practice;
+        practice.doctorName = QStringLiteral("Dr Karim Haddad");
+        m_env->services->practice().save(practice);
+        const auto add = [this](const char* lastName, const char* firstName, int daysAgo,
+                                const QString& diseases) {
+            cabinet::core::Patient p;
+            p.lastName = QString::fromLatin1(lastName);
+            p.firstName = QString::fromLatin1(firstName);
+            p.insertionDate = QDate(2024, 1, 15);
+            cabinet::core::Consultation c;
+            c.patientId = m_env->services->patients().create(p).id;
+            c.date = QDate::currentDate().addDays(-daysAgo);
+            c.diseases = diseases;
+            m_env->services->consultations().create(c);
+            QTest::qWait(2); // the same day, the last one written comes first
+            return c.patientId.toString(QUuid::WithoutBraces);
+        };
+        add("Meziane", "Lina", 4, {});
+        add("Haddad", "Samir", 1, QStringLiteral("Grippe"));
+        const QString amine = add("Zerrouki", "Amine", 0, QStringLiteral("Hypertension"));
+        const QString fatima = add("Benali", "Fatima", 0, QStringLiteral("Angine"));
+
+        start();
+        setLanguage(QStringLiteral("fr"));
+        QVERIFY(findPage("HomePage"));
         QTest::qWait(300);
-        screenshot(language + QStringLiteral("-6-dashboard-narrow"));
+        screenshot(QStringLiteral("fr-23-home"));
+
+        // Down, Down, Enter: the second patient, on their consultations.
+        QTest::keyClick(window(), Qt::Key_Down);
+        QTest::keyClick(window(), Qt::Key_Down);
+        QTest::keyClick(window(), Qt::Key_Return);
+        QTest::qWait(300);
+        QCOMPARE(findPage("PatientsPage")->property("selectedId").toString(), amine);
+        QVERIFY(findPage("PatientConsultations"));
+
+        // A click on the first one.
+        openSection(QStringLiteral("home"));
+        QQuickItem* row = findItem(QStringLiteral("recentConsultation"));
+        QVERIFY(row);
+        QTest::mouseClick(window(), Qt::LeftButton, {},
+                          row->mapToScene(row->boundingRect().center()).toPoint());
+        QTest::qWait(300);
+        QCOMPARE(findPage("PatientsPage")->property("selectedId").toString(), fatima);
+
+        // « Nouveau patient » and Ctrl+N.
+        openSection(QStringLiteral("home"));
+        clickButton(QStringLiteral("Nouveau patient"));
+        QVERIFY(findPage("PatientsPage")->property("creating").toBool());
+        openSection(QStringLiteral("home"));
+        QTest::keyClick(window(), Qt::Key_N, Qt::ControlModifier);
+        QTest::qWait(300);
+        QVERIFY(findPage("PatientsPage")->property("creating").toBool());
+
+        // « Chercher un patient » and Ctrl+F: a name can be typed at once.
+        openSection(QStringLiteral("home"));
+        clickButton(QStringLiteral("Chercher un patient"));
+        type("ben");
+        QTest::keyClick(window(), Qt::Key_Return);
+        QTest::qWait(200);
+        QCOMPARE(findPage("PatientsPage")->property("selectedId").toString(), fatima);
+        openSection(QStringLiteral("home"));
+        QTest::keyClick(window(), Qt::Key_F, Qt::ControlModifier);
+        QTest::qWait(300);
+        type("zer");
+        QTest::keyClick(window(), Qt::Key_Return);
+        QTest::qWait(200);
+        QCOMPARE(findPage("PatientsPage")->property("selectedId").toString(), amine);
     }
 
     void restoringABackup()
@@ -272,6 +352,7 @@ private slots:
 
         start();
         setLanguage(QStringLiteral("fr"));
+        openSection(QStringLiteral("patients"));
         const auto* patients =
             findPage("PatientsPage")->findChild<cabinet::app::PatientListModel*>();
         QVERIFY(patients);
@@ -375,7 +456,8 @@ private slots:
         m_env->services->patients().create(p);
 
         start();
-        QObject* page = findPage("PatientsPage"); // the first section
+        openSection(QStringLiteral("patients"));
+        QObject* page = findPage("PatientsPage");
         QVERIFY(page);
         QTest::qWait(300);
         screenshot(QStringLiteral("fr-10-patients"));
@@ -405,6 +487,7 @@ private slots:
         m_env->services->patients().create(p);
 
         start();
+        openSection(QStringLiteral("patients"));
         QObject* shell = findPage("AppShell");
         QObject* page = findPage("PatientsPage");
         QVERIFY(page);
@@ -535,6 +618,7 @@ private slots:
         }
 
         start();
+        openSection(QStringLiteral("patients"));
         QObject* shell = findPage("AppShell");
         QObject* page = findPage("PatientsPage");
         QVERIFY(QMetaObject::invokeMethod(

@@ -76,6 +76,34 @@ private slots:
         m_db.reset();
     }
 
+    void listsTheRecentOnesOfAllPatients()
+    {
+        core::Patient p;
+        p.lastName = QStringLiteral("Zerrouki");
+        p.firstName = QStringLiteral("Amine");
+        p.insertionDate = kToday;
+        const QUuid amine = m_patients->create(p, kToday).id;
+
+        m_repo->create(consultation(kToday.addDays(-5)), kToday);
+        Consultation latest = consultation(kToday);
+        latest.patientId = amine;
+        latest.symptoms = QStringLiteral("Toux");
+        latest.diseases = QStringLiteral("Grippe");
+        m_repo->create(latest, kToday);
+        m_repo->create(consultation(kToday.addDays(-1)), kToday); // written last, not the latest
+
+        const auto recent = m_repo->recent(2);
+        QCOMPARE(recent.size(), std::size_t(2));
+        QCOMPARE(recent[0].patientId, amine);
+        QCOMPARE(recent[0].lastName, QStringLiteral("Zerrouki"));
+        QCOMPARE(recent[0].firstName, QStringLiteral("Amine"));
+        QCOMPARE(recent[0].date, kToday);
+        QCOMPARE(recent[0].symptoms, QStringLiteral("Toux"));
+        QCOMPARE(recent[0].diseases, QStringLiteral("Grippe"));
+        QCOMPARE(recent[1].patientId, m_patientId);
+        QCOMPARE(recent[1].date, kToday.addDays(-1));
+    }
+
     void createsWithExistingAndNewMedications()
     {
         core::Medication doliprane;

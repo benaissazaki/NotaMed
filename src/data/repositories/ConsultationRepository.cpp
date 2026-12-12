@@ -77,6 +77,27 @@ std::optional<Consultation> ConsultationRepository::findById(const QUuid& id) co
     });
 }
 
+std::vector<RecentConsultation> ConsultationRepository::recent(int limit) const
+{
+    return detail::guarded([&] {
+        SQLite::Statement statement(m_db, "SELECT p.id, p.last_name, p.first_name, c.date, "
+                                          "c.symptoms, c.diseases FROM consultation c "
+                                          "JOIN patient p ON p.id = c.patient_id "
+                                          "ORDER BY c.date DESC, c.created_at DESC LIMIT ?");
+        statement.bind(1, limit);
+        std::vector<RecentConsultation> consultations;
+        while (statement.executeStep()) {
+            consultations.push_back({.patientId = sql::toUuid(statement.getColumn(0)),
+                                     .lastName = sql::toQString(statement.getColumn(1)),
+                                     .firstName = sql::toQString(statement.getColumn(2)),
+                                     .date = sql::toDate(statement.getColumn(3)),
+                                     .symptoms = sql::toQString(statement.getColumn(4)),
+                                     .diseases = sql::toQString(statement.getColumn(5))});
+        }
+        return consultations;
+    });
+}
+
 Consultation ConsultationRepository::create(const Consultation& input, const QDate& today)
 {
     Consultation c = checked(input, today);

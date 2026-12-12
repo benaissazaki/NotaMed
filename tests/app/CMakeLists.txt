@@ -34,3 +34,7 @@ cabinet_add_test(tst_backup_settings
 cabinet_add_test(tst_backup_manager
     SOURCES tst_backup_manager.cpp TestEnvironment.h
     LIBS cabinet_appmodule ${cabinet_qml_plugins})
+
+cabinet_add_test(tst_recent_consultations
+    SOURCES tst_recent_consultations.cpp TestEnvironment.h
+    LIBS cabinet_appmodule ${cabinet_qml_plugins})

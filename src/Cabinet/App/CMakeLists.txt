@@ -8,7 +8,7 @@ qt_add_qml_module(cabinet_appmodule
         pages/AppShell.qml
         pages/ConsultationEditor.qml
         pages/ConsultationLine.qml
-        pages/DashboardPage.qml
+        pages/HomePage.qml
         pages/LicenseSection.qml
         pages/MedicationField.qml
         pages/MedicationDialog.qml
@@ -55,6 +55,8 @@ qt_add_qml_module(cabinet_appmodule
         models/ConsultationLinesModel.cpp
         models/ConsultationListModel.h
         models/ConsultationListModel.cpp
+        models/RecentConsultationsModel.h
+        models/RecentConsultationsModel.cpp
 )
 
 # Headers are included by file name from generated QML type registration code.

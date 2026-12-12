@@ -47,6 +47,12 @@ MasterDetailPage {
             page.select(id)
     }
 
+    // Opens a patient's file on their consultations.
+    function openConsultations(id) {
+        page.open(id)
+        patientFile.consultationsTab = true
+    }
+
     // Esc closes the consultation, then the file, then clears the search.
     Keys.onEscapePressed: {
         if (page.showingDetail && patientFile.showingConsultation)
