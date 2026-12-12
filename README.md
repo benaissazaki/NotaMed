@@ -4,7 +4,7 @@ Made from qt-desktop-template. Read ARCHITECTURE.md, then add a section with doc
 
 ## Requirements
 
-Qt ≥ 6.8 (Quick, QuickControls2, Pdf, LinguistTools), CMake ≥ 3.25, Ninja, a C++20
+Qt ≥ 6.9 (Quick, QuickControls2, Pdf, LinguistTools), CMake ≥ 3.25, Ninja, a C++20
 compiler. For the logo tool: `rsvg-convert` and Inkscape. SQLiteCpp is downloaded at
 configure time (pinned by hash).
 

@@ -5,7 +5,7 @@ on:
   pull_request:
 
 env:
-  QT_VERSION: "6.12.1" # Qt 6.12 is the last to support Windows 10
+  QT_VERSION: "6.10.3" # aqtinstall 3.3 cannot fetch 6.11 or later for Windows; stop at 6.12, the last for Windows 10
 
 jobs:
   # Tests the release build, then uploads Cabinet with the Qt files it needs: a folder that

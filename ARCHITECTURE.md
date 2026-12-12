@@ -6,7 +6,7 @@ data in SQLite. Nothing leaves the user's computer.
 ## Project structure
 
 ```
-├── CMakeLists.txt  CMakePresets.json     # C++20, Qt ≥ 6.8; debug / release / debug-asan
+├── CMakeLists.txt  CMakePresets.json     # C++20, Qt ≥ 6.9; debug / release / debug-asan
 ├── cmake/                                # warnings, sanitizers, pinned dependencies
 ├── .github/workflows/ci.yml              # build, tests (debug, ASan), qmllint, clang-format
 ├── packaging/                            # linux .desktop, windows .rc (icon, version)
