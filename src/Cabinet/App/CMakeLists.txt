@@ -27,6 +27,8 @@ qt_add_qml_module(cabinet_appmodule
     SOURCES
         AppServices.h
         AppServices.cpp
+        SingleInstance.h
+        SingleInstance.cpp
         controllers/BackupManager.h
         controllers/BackupManager.cpp
         controllers/BackupSettings.h
@@ -74,6 +76,7 @@ target_link_libraries(cabinet_appmodule
         cabinet_data
         cabinet_print
         Qt6::PrintSupport
+        Qt6::Network
     PRIVATE
         cabinet_theme
         cabinet_style

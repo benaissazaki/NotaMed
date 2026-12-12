@@ -36,6 +36,9 @@ Check (Test-Path $desktopIcon) "puts an icon on the desktop"
 $cabinet = Start-Cabinet
 Check (Test-Path $data) "creates its data"
 
+$second = Start-Process $app -PassThru
+Check ($second.WaitForExit(15000) -and -not $cabinet.HasExited) "opens only once"
+
 Check ((Run-Setup) -ne 0) "does not update while Cabinet is open"
 Check (-not $cabinet.HasExited) "leaves Cabinet open"
 [void]$cabinet.CloseMainWindow()

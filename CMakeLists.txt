@@ -21,6 +21,7 @@ find_package(Qt6 6.9 REQUIRED COMPONENTS
     Quick
     QuickControls2
     PrintSupport
+    Network
     LinguistTools
 )
 
