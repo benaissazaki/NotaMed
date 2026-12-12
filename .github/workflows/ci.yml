@@ -37,7 +37,7 @@ jobs:
           QT_FORCE_STDERR_LOGGING: 1 # or Windows hides what the tests print
 
       - name: Gather the application
-        run: cmake --install build/release --prefix dist
+        run: cmake --install build/release --component app --prefix "${{ github.workspace }}/dist"
 
       # Without Qt or the compiler in reach, as on a doctor's PC.
       - name: Start it

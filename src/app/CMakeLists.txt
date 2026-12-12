@@ -59,12 +59,13 @@ if(WIN32)
 endif()
 
 # Windows: the executable with the Qt and compiler libraries it needs, as a folder that runs
-# without installing anything.
+# without installing anything. Only the "app" component: SQLite would add its headers.
 if(WIN32)
-    install(TARGETS cabinet RUNTIME DESTINATION bin)
+    install(TARGETS cabinet RUNTIME DESTINATION bin COMPONENT app)
     qt_generate_deploy_qml_app_script(TARGET cabinet OUTPUT_SCRIPT cabinet_deploy_script
                                       NO_COMPILER_RUNTIME)
-    install(SCRIPT "${cabinet_deploy_script}")
+    install(SCRIPT "${cabinet_deploy_script}" COMPONENT app)
+    set(CMAKE_INSTALL_SYSTEM_RUNTIME_COMPONENT app)
     include(InstallRequiredSystemLibraries)
 endif()
 
