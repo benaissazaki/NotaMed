@@ -1,5 +1,5 @@
 # Domain model and business rules: QtCore only, no UI, no SQL.
-qt_add_library(cabinet_core STATIC
+qt_add_library(notamed_core STATIC
     text/SearchNormalizer.h
     text/SearchNormalizer.cpp
     money/DecimalInput.h
@@ -16,6 +16,6 @@ qt_add_library(cabinet_core STATIC
     domain/Practice.cpp
 )
 
-target_include_directories(cabinet_core PUBLIC "${PROJECT_SOURCE_DIR}/src")
-target_link_libraries(cabinet_core PUBLIC Qt6::Core PRIVATE monocypher)
-cabinet_enable_warnings(cabinet_core)
+target_include_directories(notamed_core PUBLIC "${PROJECT_SOURCE_DIR}/src")
+target_link_libraries(notamed_core PUBLIC Qt6::Core PRIVATE monocypher)
+notamed_enable_warnings(notamed_core)

@@ -1,6 +1,6 @@
 import QtQuick
 import QtTest
-import Cabinet.Theme
+import NotaMed.Theme
 
 TestCase {
     id: testCase

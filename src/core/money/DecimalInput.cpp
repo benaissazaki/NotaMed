@@ -2,7 +2,7 @@
 
 #include <QRegularExpression>
 
-namespace cabinet::core {
+namespace notamed::core {
 
 namespace {
 
@@ -61,4 +61,4 @@ QString formatDecimal(qint64 value, int decimals)
     return negative ? u'-' + text : text;
 }
 
-} // namespace cabinet::core
+} // namespace notamed::core

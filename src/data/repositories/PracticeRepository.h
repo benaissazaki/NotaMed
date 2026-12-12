@@ -6,7 +6,7 @@ namespace SQLite {
 class Database;
 }
 
-namespace cabinet::data {
+namespace notamed::data {
 
 // Stores the practice's details. Errors are DataError.
 class PracticeRepository
@@ -23,4 +23,4 @@ private:
     SQLite::Database& m_db;
 };
 
-} // namespace cabinet::data
+} // namespace notamed::data

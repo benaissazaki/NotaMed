@@ -12,7 +12,7 @@
 #include <string>
 #include <utility>
 
-namespace cabinet::data::detail {
+namespace notamed::data::detail {
 
 // Runs f, converting SQLite exceptions into DataError.
 template <typename F>
@@ -65,4 +65,4 @@ inline void bindWords(SQLite::Statement& statement, const QStringList& words)
     }
 }
 
-} // namespace cabinet::data::detail
+} // namespace notamed::data::detail

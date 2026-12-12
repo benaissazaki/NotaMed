@@ -2,7 +2,7 @@
 
 #include <QString>
 
-namespace cabinet::core {
+namespace notamed::core {
 
 // The practice's details, printed at the top of prescriptions, and the paper they are
 // printed on.
@@ -26,4 +26,4 @@ inline constexpr int kMaxHeaderSpaceMm = 120; // more than half of an A5 page
 // Trimmed, and the header space within 0 to kMaxHeaderSpaceMm.
 [[nodiscard]] Practice normalized(Practice practice);
 
-} // namespace cabinet::core
+} // namespace notamed::core

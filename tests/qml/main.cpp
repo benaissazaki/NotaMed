@@ -7,9 +7,9 @@
 #include <QtQuickTest>
 
 // QML modules are static libraries: import their plugins explicitly.
-Q_IMPORT_QML_PLUGIN(Cabinet_ThemePlugin)
-Q_IMPORT_QML_PLUGIN(Cabinet_StylePlugin)
-Q_IMPORT_QML_PLUGIN(Cabinet_ComponentsPlugin)
+Q_IMPORT_QML_PLUGIN(NotaMed_ThemePlugin)
+Q_IMPORT_QML_PLUGIN(NotaMed_StylePlugin)
+Q_IMPORT_QML_PLUGIN(NotaMed_ComponentsPlugin)
 
 // Exposed to tests as `testHelper` for application-level state QML cannot change.
 class TestHelper : public QObject
@@ -28,7 +28,7 @@ class Setup : public QObject
     Q_OBJECT
 
 public slots:
-    void applicationAvailable() { QQuickStyle::setStyle(QStringLiteral("Cabinet.Style")); }
+    void applicationAvailable() { QQuickStyle::setStyle(QStringLiteral("NotaMed.Style")); }
 
     void qmlEngineAvailable(QQmlEngine* engine)
     {

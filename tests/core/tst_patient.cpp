@@ -4,7 +4,7 @@
 
 #include <algorithm>
 
-using namespace cabinet::core;
+using namespace notamed::core;
 
 namespace {
 

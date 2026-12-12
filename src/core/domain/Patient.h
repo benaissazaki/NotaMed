@@ -8,7 +8,7 @@
 
 #include <vector>
 
-namespace cabinet::core {
+namespace notamed::core {
 
 struct Patient
 {
@@ -54,4 +54,4 @@ enum class PatientProblem
 // Full years between `birthDate` and `today`; -1 when the birth date is unknown.
 [[nodiscard]] int ageOn(const QDate& birthDate, const QDate& today);
 
-} // namespace cabinet::core
+} // namespace notamed::core

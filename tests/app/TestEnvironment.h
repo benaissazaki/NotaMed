@@ -17,14 +17,14 @@ struct TestEnvironment
 {
     QTemporaryDir settingsDir;
     QTemporaryDir filesDir;
-    QTemporaryDir backupDir; // never the real Documents/Cabinet
-    std::unique_ptr<cabinet::data::Database> db;
-    std::unique_ptr<cabinet::app::AppServices> services;
+    QTemporaryDir backupDir; // never the real Documents/NotaMed
+    std::unique_ptr<notamed::data::Database> db;
+    std::unique_ptr<notamed::app::AppServices> services;
 
     explicit TestEnvironment(const QByteArray& licensePublicKey = {})
     {
-        QCoreApplication::setOrganizationName(QStringLiteral("cabinet-tests"));
-        QCoreApplication::setApplicationName(QStringLiteral("cabinet-tests"));
+        QCoreApplication::setOrganizationName(QStringLiteral("notamed-tests"));
+        QCoreApplication::setApplicationName(QStringLiteral("notamed-tests"));
         QSettings::setDefaultFormat(QSettings::IniFormat);
         QSettings::setPath(QSettings::IniFormat, QSettings::UserScope, settingsDir.path());
         if (!settingsDir.isValid() || !filesDir.isValid() || !backupDir.isValid()) {
@@ -32,15 +32,15 @@ struct TestEnvironment
         }
         QSettings().setValue(QStringLiteral("backup/folder"), backupDir.path());
 
-        db = std::make_unique<cabinet::data::Database>(cabinet::data::Database::inMemory());
-        cabinet::data::Migrator(db->connection())
-            .migrate(cabinet::data::Migrator::loadFromDirectory());
+        db = std::make_unique<notamed::data::Database>(notamed::data::Database::inMemory());
+        notamed::data::Migrator(db->connection())
+            .migrate(notamed::data::Migrator::loadFromDirectory());
         services =
-            std::make_unique<cabinet::app::AppServices>(*db, filesDir.path(), licensePublicKey);
-        cabinet::app::AppServices::setInstance(services.get());
+            std::make_unique<notamed::app::AppServices>(*db, filesDir.path(), licensePublicKey);
+        notamed::app::AppServices::setInstance(services.get());
     }
 
-    ~TestEnvironment() { cabinet::app::AppServices::setInstance(nullptr); }
+    ~TestEnvironment() { notamed::app::AppServices::setInstance(nullptr); }
 
     TestEnvironment(const TestEnvironment&) = delete;
     TestEnvironment& operator=(const TestEnvironment&) = delete;

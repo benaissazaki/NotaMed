@@ -2,7 +2,7 @@
 
 #include <algorithm>
 
-namespace cabinet::core {
+namespace notamed::core {
 
 Consultation normalized(Consultation consultation)
 {
@@ -34,4 +34,4 @@ std::vector<ConsultationProblem> validate(const Consultation& consultation, cons
     return problems;
 }
 
-} // namespace cabinet::core
+} // namespace notamed::core

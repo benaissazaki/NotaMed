@@ -1,9 +1,9 @@
-// cabinet-license: makes the vendor's signing keys and issues licence keys.
+// notamed-license: makes the vendor's signing keys and issues licence keys.
 //
-//   cabinet-license keygen                      new key pair (private key kept outside the repo)
-//   cabinet-license issue --licensee "Dr X" [--edition pro] [--features a,b]
+//   notamed-license keygen                      new key pair (private key kept outside the repo)
+//   notamed-license issue --licensee "Dr X" [--edition pro] [--features a,b]
 //                      [--expires 2027-12-31] [--machine ABCD-EFGH-JKMN-PQRS]
-//   cabinet-license check <key> [--machine CODE]  what a key says, and whether it is valid
+//   notamed-license check <key> [--machine CODE]  what a key says, and whether it is valid
 //
 // The private key signs keys: keep it safe and backed up. Losing it means no new keys
 // for the apps already shipped with its public key.
@@ -23,9 +23,9 @@
 
 namespace {
 
-using namespace cabinet::core;
+using namespace notamed::core;
 
-const QString kProduct = QStringLiteral("cabinet");
+const QString kProduct = QStringLiteral("notamed");
 
 QTextStream& out()
 {
@@ -47,7 +47,7 @@ QString defaultPrivateKey()
 
 QString defaultPublicKey()
 {
-    return QStringLiteral(CABINET_SOURCE_DIR "/packaging/license-public.key");
+    return QStringLiteral(NOTAMED_SOURCE_DIR "/packaging/license-public.key");
 }
 
 QByteArray readHex(const QString& path)

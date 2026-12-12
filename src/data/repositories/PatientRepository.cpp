@@ -5,7 +5,7 @@
 #include <SQLiteCpp/Database.h>
 #include <SQLiteCpp/Statement.h>
 
-namespace cabinet::data {
+namespace notamed::data {
 
 using core::Patient;
 
@@ -135,4 +135,4 @@ void PatientRepository::remove(const QUuid& id)
     });
 }
 
-} // namespace cabinet::data
+} // namespace notamed::data

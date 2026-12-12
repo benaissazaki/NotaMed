@@ -18,7 +18,7 @@
 #include <SQLiteCpp/Column.h>
 #include <string>
 
-namespace cabinet::data::sql {
+namespace notamed::data::sql {
 
 inline std::string toSql(const QString& value)
 {
@@ -66,4 +66,4 @@ inline QDateTime toDateTime(const SQLite::Column& column)
     return QDateTime::fromString(toQString(column), Qt::ISODateWithMs);
 }
 
-} // namespace cabinet::data::sql
+} // namespace notamed::data::sql

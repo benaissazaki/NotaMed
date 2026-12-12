@@ -6,7 +6,7 @@
 #include <QPaintDevice>
 #include <QPainter>
 
-namespace cabinet::print {
+namespace notamed::print {
 
 namespace {
 
@@ -267,4 +267,4 @@ void PageLayout::setCurrentPage(int page)
     m_current = static_cast<std::size_t>(page);
 }
 
-} // namespace cabinet::print
+} // namespace notamed::print

@@ -8,8 +8,8 @@
 
 #include <SQLiteCpp/Exception.h>
 
-using cabinet::app::LicenseManager;
-using namespace cabinet::core;
+using notamed::app::LicenseManager;
+using namespace notamed::core;
 
 class TestLicenseManager : public QObject
 {
@@ -24,7 +24,7 @@ private:
     std::unique_ptr<LicenseManager> manager(bool required = true)
     {
         auto m = std::make_unique<LicenseManager>(
-            *m_env->db, m_files.path(), QStringLiteral("cabinet"),
+            *m_env->db, m_files.path(), QStringLiteral("notamed"),
             required ? m_keys.publicKey : QByteArray(), m_machineId);
         return m;
     }
@@ -33,7 +33,7 @@ private:
                 const QStringList& features = {QStringLiteral("agenda")})
     {
         License l;
-        l.product = QStringLiteral("cabinet");
+        l.product = QStringLiteral("notamed");
         l.licensee = QStringLiteral("Cabinet Dr Benali");
         l.edition = QStringLiteral("pro");
         l.features = features;
@@ -114,7 +114,7 @@ private slots:
 
         const LicenseKeyPair other = licenseKeyPair(QByteArray(32, '\x06'));
         License l;
-        l.product = QStringLiteral("cabinet");
+        l.product = QStringLiteral("notamed");
         l.licensee = QStringLiteral("Forged");
         QVERIFY(!m->activate(signLicense(licensePayload(l), other.secretKey)));
         QCOMPARE(m->lastStatus(), QStringLiteral("badSignature"));
@@ -197,7 +197,7 @@ private slots:
     {
         const auto m = manager();
         QTemporaryDir dir;
-        const QString path = dir.filePath(QStringLiteral("cabinet.lic"));
+        const QString path = dir.filePath(QStringLiteral("notamed.lic"));
         QFile file(path);
         QVERIFY(file.open(QIODevice::WriteOnly));
         file.write(key().toUtf8() + "\n");

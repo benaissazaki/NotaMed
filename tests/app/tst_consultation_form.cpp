@@ -10,7 +10,7 @@
 
 #include <memory>
 
-using namespace cabinet::app;
+using namespace notamed::app;
 
 class TestConsultationForm : public QObject
 {
@@ -28,7 +28,7 @@ private slots:
     void init()
     {
         m_env = std::make_unique<TestEnvironment>();
-        cabinet::core::Patient p;
+        notamed::core::Patient p;
         p.lastName = QStringLiteral("Benali");
         p.firstName = QStringLiteral("Fatima");
         p.insertionDate = QDate::currentDate();

@@ -6,8 +6,8 @@
 #include <QTemporaryDir>
 #include <QTest>
 
-using cabinet::data::FileStore;
-using cabinet::data::FileStoreError;
+using notamed::data::FileStore;
+using notamed::data::FileStoreError;
 
 class TestFileStore : public QObject
 {

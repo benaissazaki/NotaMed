@@ -3,7 +3,7 @@
 #include <QFontDatabase>
 #include <QStringList>
 
-namespace cabinet::print {
+namespace notamed::print {
 
 namespace {
 
@@ -38,4 +38,4 @@ const FontFamilies& fontFamilies()
     return families;
 }
 
-} // namespace cabinet::print
+} // namespace notamed::print

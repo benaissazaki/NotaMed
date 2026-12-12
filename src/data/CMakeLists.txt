@@ -1,5 +1,5 @@
 # Persistence: the only layer that knows SQL.
-qt_add_library(cabinet_data STATIC
+qt_add_library(notamed_data STATIC
     Database.h
     Database.cpp
     Migrator.h
@@ -21,10 +21,10 @@ qt_add_library(cabinet_data STATIC
     repositories/PracticeRepository.cpp
 )
 
-# Migrations are embedded under :/cabinet/migrations.
+# Migrations are embedded under :/notamed/migrations.
 # Migration files are append-only: never edit one after it has been committed.
-qt_add_resources(cabinet_data "migrations"
-    PREFIX "/cabinet"
+qt_add_resources(notamed_data "migrations"
+    PREFIX "/notamed"
     FILES
         migrations/0001_initial.sql
         migrations/0002_patients.sql
@@ -34,6 +34,6 @@ qt_add_resources(cabinet_data "migrations"
         migrations/0006_practice_logo.sql
 )
 
-target_include_directories(cabinet_data PUBLIC "${PROJECT_SOURCE_DIR}/src")
-target_link_libraries(cabinet_data PUBLIC cabinet_core Qt6::Core SQLiteCpp)
-cabinet_enable_warnings(cabinet_data)
+target_include_directories(notamed_data PUBLIC "${PROJECT_SOURCE_DIR}/src")
+target_link_libraries(notamed_data PUBLIC notamed_core Qt6::Core SQLiteCpp)
+notamed_enable_warnings(notamed_data)

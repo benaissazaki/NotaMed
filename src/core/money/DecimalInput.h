@@ -7,7 +7,7 @@
 
 // Decimal numbers typed in forms, stored as scaled integers (amounts in minor units,
 // quantities in thousandths).
-namespace cabinet::core {
+namespace notamed::core {
 
 // Parses a non-negative number with at most `decimals` decimals into an integer scaled
 // by 10^decimals: "1 500,5" -> 150050 with 2 decimals. Accepts ',' or '.' as decimal
@@ -19,4 +19,4 @@ namespace cabinet::core {
 // zero decimals dropped. 150050 with 2 decimals -> "1500,5"; 150000 -> "1500".
 [[nodiscard]] QString formatDecimal(qint64 value, int decimals);
 
-} // namespace cabinet::core
+} // namespace notamed::core

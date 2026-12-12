@@ -7,7 +7,7 @@
 
 #include <vector>
 
-namespace cabinet::core {
+namespace notamed::core {
 
 // A medication given at a consultation. The data layer finds the medication by its name
 // (ignoring case and accents), or adds it to the list.
@@ -48,4 +48,4 @@ enum class ConsultationProblem
 [[nodiscard]] std::vector<ConsultationProblem> validate(const Consultation& consultation,
                                                         const QDate& today);
 
-} // namespace cabinet::core
+} // namespace notamed::core

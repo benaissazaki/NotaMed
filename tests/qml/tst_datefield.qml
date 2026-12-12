@@ -1,6 +1,6 @@
 import QtQuick
 import QtTest
-import Cabinet.Components
+import NotaMed.Components
 
 Item {
     id: root

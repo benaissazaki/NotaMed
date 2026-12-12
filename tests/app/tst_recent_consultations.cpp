@@ -6,7 +6,7 @@
 
 #include <memory>
 
-using cabinet::app::RecentConsultationsModel;
+using notamed::app::RecentConsultationsModel;
 
 class TestRecentConsultations : public QObject
 {
@@ -16,7 +16,7 @@ class TestRecentConsultations : public QObject
 
     QUuid addPatient(const QString& lastName)
     {
-        cabinet::core::Patient p;
+        notamed::core::Patient p;
         p.lastName = lastName;
         p.firstName = QStringLiteral("Fatima");
         p.insertionDate = QDate::currentDate();
@@ -26,7 +26,7 @@ class TestRecentConsultations : public QObject
     void addConsultation(const QUuid& patientId, int daysAgo, const QString& diseases,
                          const QString& symptoms = {})
     {
-        cabinet::core::Consultation c;
+        notamed::core::Consultation c;
         c.patientId = patientId;
         c.date = QDate::currentDate().addDays(-daysAgo);
         c.diseases = diseases;

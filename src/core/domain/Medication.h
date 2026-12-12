@@ -6,7 +6,7 @@
 
 #include <vector>
 
-namespace cabinet::core {
+namespace notamed::core {
 
 struct Medication
 {
@@ -35,4 +35,4 @@ enum class MedicationProblem
 // "doliprane" are the same medication.
 [[nodiscard]] QString searchText(const Medication& medication);
 
-} // namespace cabinet::core
+} // namespace notamed::core

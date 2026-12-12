@@ -14,7 +14,7 @@ namespace SQLite {
 class Database;
 }
 
-namespace cabinet::data {
+namespace notamed::data {
 
 using InvalidPatientError = ValidationError<core::PatientProblem>;
 
@@ -39,4 +39,4 @@ private:
     SQLite::Database& m_db;
 };
 
-} // namespace cabinet::data
+} // namespace notamed::data

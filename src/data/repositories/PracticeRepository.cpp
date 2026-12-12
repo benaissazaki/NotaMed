@@ -5,7 +5,7 @@
 #include <SQLiteCpp/Database.h>
 #include <SQLiteCpp/Statement.h>
 
-namespace cabinet::data {
+namespace notamed::data {
 
 using core::Practice;
 
@@ -57,4 +57,4 @@ Practice PracticeRepository::save(const Practice& input)
     return p;
 }
 
-} // namespace cabinet::data
+} // namespace notamed::data

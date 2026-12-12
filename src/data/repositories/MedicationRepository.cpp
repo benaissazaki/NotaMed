@@ -6,7 +6,7 @@
 #include <SQLiteCpp/Database.h>
 #include <SQLiteCpp/Statement.h>
 
-namespace cabinet::data {
+namespace notamed::data {
 
 using core::Medication;
 
@@ -157,4 +157,4 @@ Medication MedicationRepository::checked(const Medication& input) const
     return m;
 }
 
-} // namespace cabinet::data
+} // namespace notamed::data

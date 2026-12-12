@@ -15,7 +15,7 @@
 class QPainter;
 class QPaintDevice;
 
-namespace cabinet::print {
+namespace notamed::print {
 
 // Casbah palette, print-friendly: ink on white, blue only for titles.
 namespace palette {
@@ -130,4 +130,4 @@ private:
     std::size_t m_current = 0;
 };
 
-} // namespace cabinet::print
+} // namespace notamed::print

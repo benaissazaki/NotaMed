@@ -4,7 +4,7 @@
 #include <QTemporaryDir>
 #include <QTest>
 
-using cabinet::data::Database;
+using notamed::data::Database;
 
 class TestDatabase : public QObject
 {

@@ -1,6 +1,6 @@
-# cabinet_enable_warnings(<target>)
+# notamed_enable_warnings(<target>)
 # Applies the project's warning flags to a target.
-function(cabinet_enable_warnings target)
+function(notamed_enable_warnings target)
     if(MSVC)
         target_compile_options(${target} PRIVATE /W4 /permissive-)
     else()

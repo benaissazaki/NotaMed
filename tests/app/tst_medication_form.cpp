@@ -8,7 +8,7 @@
 
 #include <memory>
 
-using namespace cabinet::app;
+using namespace notamed::app;
 
 class TestMedicationForm : public QObject
 {

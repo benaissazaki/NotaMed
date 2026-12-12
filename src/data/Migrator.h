@@ -10,7 +10,7 @@ namespace SQLite {
 class Database;
 }
 
-namespace cabinet::data {
+namespace notamed::data {
 
 struct Migration
 {
@@ -40,7 +40,7 @@ public:
 class Migrator
 {
 public:
-    static constexpr auto kDefaultDirectory = ":/cabinet/migrations";
+    static constexpr auto kDefaultDirectory = ":/notamed/migrations";
 
     explicit Migrator(SQLite::Database& db);
 
@@ -61,4 +61,4 @@ private:
     SQLite::Database& m_db;
 };
 
-} // namespace cabinet::data
+} // namespace notamed::data

@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=NotaMed
+Comment=A calm place for your work
+Exec=notamed
+Icon=notamed
+Terminal=false
+Categories=Office;
+StartupWMClass=notamed

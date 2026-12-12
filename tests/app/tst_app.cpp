@@ -21,13 +21,13 @@
 
 #include <memory>
 
-Q_IMPORT_QML_PLUGIN(Cabinet_ThemePlugin)
-Q_IMPORT_QML_PLUGIN(Cabinet_StylePlugin)
-Q_IMPORT_QML_PLUGIN(Cabinet_ComponentsPlugin)
-Q_IMPORT_QML_PLUGIN(Cabinet_AppPlugin)
+Q_IMPORT_QML_PLUGIN(NotaMed_ThemePlugin)
+Q_IMPORT_QML_PLUGIN(NotaMed_StylePlugin)
+Q_IMPORT_QML_PLUGIN(NotaMed_ComponentsPlugin)
+Q_IMPORT_QML_PLUGIN(NotaMed_AppPlugin)
 
 // Loads the real application UI and walks through it in French. Any QML warning
-// fails the test. With CABINET_SCREENSHOT_DIR set, each screen is saved there as a PNG.
+// fails the test. With NOTAMED_SCREENSHOT_DIR set, each screen is saved there as a PNG.
 class TestApp : public QObject
 {
     Q_OBJECT
@@ -123,7 +123,7 @@ private:
         m_engine = std::make_unique<QQmlApplicationEngine>();
         connect(m_engine.get(), &QQmlEngine::warnings, this,
                 [this](const QList<QQmlError>& warnings) { m_warnings << warnings; });
-        m_engine->loadFromModule("Cabinet.App", "Main");
+        m_engine->loadFromModule("NotaMed.App", "Main");
         QVERIFY(window());
         window()->resize(1180, 760);
         QVERIFY(QTest::qWaitForWindowExposed(window()));
@@ -138,8 +138,8 @@ private:
 
     void setLanguage(const QString& code)
     {
-        auto* language = m_engine->singletonInstance<cabinet::app::LanguageManager*>(
-            "Cabinet.App", "LanguageManager");
+        auto* language = m_engine->singletonInstance<notamed::app::LanguageManager*>(
+            "NotaMed.App", "LanguageManager");
         QVERIFY(language);
         language->setLanguage(code);
         QTest::qWait(100);
@@ -155,7 +155,7 @@ private:
 
     void setDark(bool dark)
     {
-        auto* theme = m_engine->singletonInstance<QObject*>("Cabinet.Theme", "Theme");
+        auto* theme = m_engine->singletonInstance<QObject*>("NotaMed.Theme", "Theme");
         QVERIFY(theme);
         theme->setProperty("dark", dark);
         QTest::qWait(500); // let color transitions finish before screenshots
@@ -163,7 +163,7 @@ private:
 
     void screenshot(const QString& name)
     {
-        const QString dir = qEnvironmentVariable("CABINET_SCREENSHOT_DIR");
+        const QString dir = qEnvironmentVariable("NOTAMED_SCREENSHOT_DIR");
         if (dir.isEmpty()) {
             return;
         }
@@ -178,7 +178,7 @@ private:
     }
 
 private slots:
-    void initTestCase() { QQuickStyle::setStyle(QStringLiteral("Cabinet.Style")); }
+    void initTestCase() { QQuickStyle::setStyle(QStringLiteral("NotaMed.Style")); }
 
     void init()
     {
@@ -259,7 +259,7 @@ private slots:
         QVERIFY(findPage("SettingsSupportTab"));
         auto* report =
             findPage("SettingsSupportTab")
-                ->findChild<cabinet::app::SupportReport*>(QStringLiteral("supportReport"));
+                ->findChild<notamed::app::SupportReport*>(QStringLiteral("supportReport"));
         QVERIFY(report);
         QVERIFY(report->createIn(m_env->filesDir.path())); // not on the real desktop
         QTest::qWait(200);
@@ -283,16 +283,16 @@ private slots:
     void home()
     {
         m_env->services->completeOnboarding();
-        cabinet::core::Practice practice;
+        notamed::core::Practice practice;
         practice.doctorName = QStringLiteral("Dr Karim Haddad");
         m_env->services->practice().save(practice);
         const auto add = [this](const char* lastName, const char* firstName, int daysAgo,
                                 const QString& diseases) {
-            cabinet::core::Patient p;
+            notamed::core::Patient p;
             p.lastName = QString::fromLatin1(lastName);
             p.firstName = QString::fromLatin1(firstName);
             p.insertionDate = QDate(2024, 1, 15);
-            cabinet::core::Consultation c;
+            notamed::core::Consultation c;
             c.patientId = m_env->services->patients().create(p).id;
             c.date = QDate::currentDate().addDays(-daysAgo);
             c.diseases = diseases;
@@ -355,7 +355,7 @@ private slots:
     void restoringABackup()
     {
         m_env->services->completeOnboarding();
-        cabinet::core::Patient p;
+        notamed::core::Patient p;
         p.lastName = QStringLiteral("Benali");
         p.firstName = QStringLiteral("Fatima");
         p.insertionDate = QDate(2024, 1, 15);
@@ -364,7 +364,7 @@ private slots:
         backups->setClock([] { return QDateTime(QDate(2026, 12, 10), QTime(18, 40)); });
         QVERIFY(backups->backUpNow());
         const QString backup =
-            cabinet::data::dailyBackupPath(m_env->backupDir.path(), QDate(2026, 12, 10));
+            notamed::data::dailyBackupPath(m_env->backupDir.path(), QDate(2026, 12, 10));
         p.lastName = QStringLiteral("Zerrouki");
         p.firstName = QStringLiteral("Amine");
         m_env->services->patients().create(p);
@@ -374,7 +374,7 @@ private slots:
         setLanguage(QStringLiteral("fr"));
         openSection(QStringLiteral("patients"));
         const auto* patients =
-            findPage("PatientsPage")->findChild<cabinet::app::PatientListModel*>();
+            findPage("PatientsPage")->findChild<notamed::app::PatientListModel*>();
         QVERIFY(patients);
         QCOMPARE(patients->count(), 2);
         QVERIFY(QMetaObject::invokeMethod(findPage("AppShell"), "openSettings",
@@ -382,7 +382,7 @@ private slots:
         QTest::qWait(300);
 
         // A file that is not a backup: said so, nothing else.
-        const QString notes = m_env->filesDir.filePath(QStringLiteral("notes.cabinet"));
+        const QString notes = m_env->filesDir.filePath(QStringLiteral("notes.notamed"));
         QFile file(notes);
         QVERIFY(file.open(QIODevice::WriteOnly));
         file.write("Not a backup");
@@ -406,7 +406,7 @@ private slots:
         QVERIFY(QMetaObject::invokeMethod(findPage("AppShell"), "navigate",
                                           Q_ARG(QVariant, QStringLiteral("patients"))));
         QTest::qWait(300);
-        patients = findPage("PatientsPage")->findChild<cabinet::app::PatientListModel*>();
+        patients = findPage("PatientsPage")->findChild<notamed::app::PatientListModel*>();
         QCOMPARE(patients->count(), 1);
     }
 
@@ -440,7 +440,7 @@ private slots:
 
         // The folder is gone (the USB stick is unplugged): said in red.
         QSettings().setValue(QStringLiteral("backup/folder"),
-                             m_env->filesDir.filePath(QStringLiteral("missing/Cabinet")));
+                             m_env->filesDir.filePath(QStringLiteral("missing/NotaMed")));
         QFile blocker(m_env->filesDir.filePath(QStringLiteral("missing")));
         QVERIFY(blocker.open(QIODevice::WriteOnly));
         blocker.close();
@@ -463,7 +463,7 @@ private slots:
     void patients()
     {
         m_env->services->completeOnboarding();
-        cabinet::core::Patient p;
+        notamed::core::Patient p;
         p.lastName = QStringLiteral("Benali");
         p.firstName = QStringLiteral("Fatima");
         p.birthDate = QDate(1950, 3, 12);
@@ -497,7 +497,7 @@ private slots:
     void patientsByKeyboard()
     {
         m_env->services->completeOnboarding();
-        cabinet::core::Patient p;
+        notamed::core::Patient p;
         p.lastName = QStringLiteral("Benali");
         p.firstName = QStringLiteral("Fatima");
         p.insertionDate = QDate::currentDate();
@@ -551,7 +551,7 @@ private slots:
     void medications()
     {
         m_env->services->completeOnboarding();
-        cabinet::core::Medication m;
+        notamed::core::Medication m;
         m.name = QStringLiteral("Spasfon");
         m_env->services->medications().create(m);
         m.name = QStringLiteral("Augmentin 1 g");
@@ -625,14 +625,14 @@ private slots:
     void consultation()
     {
         m_env->services->completeOnboarding();
-        cabinet::core::Patient p;
+        notamed::core::Patient p;
         p.lastName = QStringLiteral("Benali");
         p.firstName = QStringLiteral("Fatima");
         p.birthDate = QDate(1950, 3, 12);
         p.insertionDate = QDate(2024, 1, 15);
         const QUuid patientId = m_env->services->patients().create(p).id;
         for (const char* name : {"Doliprane 1000 mg", "Doliprane 500 mg", "Spasfon"}) {
-            cabinet::core::Medication m;
+            notamed::core::Medication m;
             m.name = QString::fromLatin1(name);
             m_env->services->medications().create(m);
         }
@@ -748,7 +748,7 @@ private slots:
         QCOMPARE(m_env->services->medications().list().size(), std::size_t(4)); // Smecta added
 
         // Reopened, Ctrl+P shows its prescription, ready to print; Esc closes it.
-        cabinet::core::Practice practice;
+        notamed::core::Practice practice;
         practice.doctorName = QStringLiteral("Dr Karim Haddad");
         practice.specialty = QStringLiteral("Médecine générale");
         practice.address = QStringLiteral("12 rue Didouche Mourad\n16000 Alger");
@@ -779,7 +779,7 @@ private slots:
         QTRY_VERIFY(dialog->property("opened").toBool());
         QTest::qWait(300);
         screenshot(QStringLiteral("fr-19-prescription"));
-        auto* printer = dialog->findChild<cabinet::app::PrescriptionPrinter*>();
+        auto* printer = dialog->findChild<notamed::app::PrescriptionPrinter*>();
         QVERIFY(printer);
         QCOMPARE(printer->pages().size(), 1);
         QTest::keyClick(window(), Qt::Key_Escape);
@@ -788,7 +788,7 @@ private slots:
         QVERIFY(file->property("consultationOpen").toBool()); // Esc closed the dialog only
 
         // Changed: it prints again only once saved, and stays open behind the dialog.
-        auto* consultationForm = page->findChild<cabinet::app::ConsultationFormController*>();
+        auto* consultationForm = page->findChild<notamed::app::ConsultationFormController*>();
         QVERIFY(consultationForm);
         consultationForm->setProperty("symptoms", QStringLiteral("fievre, toux persistante"));
         QVERIFY(shell->property("hasUnsavedChanges").toBool());
@@ -818,7 +818,7 @@ private slots:
         QVERIFY(file->property("consultationOpen").toBool());
 
         // Saved, but without medications: nothing to print.
-        cabinet::core::Consultation advice;
+        notamed::core::Consultation advice;
         advice.patientId = patientId;
         advice.date = QDate::currentDate();
         advice.symptoms = QStringLiteral("Fatigue");
@@ -885,7 +885,7 @@ private slots:
         type("toux");
         QVERIFY(shell->property("hasUnsavedChanges").toBool());
         QTest::keyClick(window(), Qt::Key_Tab, Qt::ControlModifier);
-        auto* patientForm = page->findChild<cabinet::app::PatientFormController*>();
+        auto* patientForm = page->findChild<notamed::app::PatientFormController*>();
         QVERIFY(patientForm);
         QVERIFY(patientForm->remove());
         QTest::qWait(100);
@@ -898,7 +898,7 @@ private slots:
     void licensing()
     {
         QFETCH(QString, language);
-        const auto keys = cabinet::core::licenseKeyPair(QByteArray(32, '\x03'));
+        const auto keys = notamed::core::licenseKeyPair(QByteArray(32, '\x03'));
         m_env.reset(); // its destructor unregisters the services: before the new ones
         m_env = std::make_unique<TestEnvironment>(keys.publicKey);
         m_env->services->completeOnboarding();
@@ -922,13 +922,13 @@ private slots:
         QTest::qWait(200);
         screenshot(language + QStringLiteral("-8-licence-missing"));
 
-        cabinet::core::License l;
+        notamed::core::License l;
         l.product = QCoreApplication::applicationName();
         l.licensee = QStringLiteral("Cabinet Dr Benali");
         l.edition = QStringLiteral("pro");
         l.expires = QDate(2027, 12, 31);
         QVERIFY(license->activate(
-            cabinet::core::signLicense(cabinet::core::licensePayload(l), keys.secretKey)));
+            notamed::core::signLicense(notamed::core::licensePayload(l), keys.secretKey)));
         QVERIFY(!license->readOnly());
         QTest::qWait(300);
         screenshot(language + QStringLiteral("-9-licence-active"));
@@ -981,18 +981,18 @@ private slots:
     {
         QFETCH(bool, tooNew);
         QFETCH(QString, details);
-        cabinet::app::AppServices::setInstance(nullptr); // it needs the database
+        notamed::app::AppServices::setInstance(nullptr); // it needs the database
         m_engine = std::make_unique<QQmlApplicationEngine>();
         connect(m_engine.get(), &QQmlEngine::warnings, this,
                 [this](const QList<QQmlError>& warnings) { m_warnings << warnings; });
         m_engine->setInitialProperties(
             {{QStringLiteral("tooNew"), tooNew}, {QStringLiteral("details"), details}});
-        m_engine->loadFromModule("Cabinet.App", "StartupError");
+        m_engine->loadFromModule("NotaMed.App", "StartupError");
         QVERIFY(window());
         QVERIFY(QTest::qWaitForWindowExposed(window()));
         QTest::qWait(200);
         auto* report =
-            window()->findChild<cabinet::app::SupportReport*>(QStringLiteral("supportReport"));
+            window()->findChild<notamed::app::SupportReport*>(QStringLiteral("supportReport"));
         QVERIFY(report);
         QVERIFY(report->createIn(m_env->filesDir.path())); // not on the real desktop
         QTest::qWait(200);
@@ -1006,10 +1006,10 @@ private slots:
     {
         m_env->services->completeOnboarding();
         start();
-        auto* language = m_engine->singletonInstance<cabinet::app::LanguageManager*>(
-            "Cabinet.App", "LanguageManager");
+        auto* language = m_engine->singletonInstance<notamed::app::LanguageManager*>(
+            "NotaMed.App", "LanguageManager");
         QCOMPARE(language->language(), QStringLiteral("fr"));
-        QCOMPARE(cabinet::app::LanguageManager::supportedLanguages(),
+        QCOMPARE(notamed::app::LanguageManager::supportedLanguages(),
                  QStringList{QStringLiteral("fr")});
         QCOMPARE(QGuiApplication::layoutDirection(), Qt::LeftToRight);
         QCOMPARE(QLocale().language(), QLocale::French);

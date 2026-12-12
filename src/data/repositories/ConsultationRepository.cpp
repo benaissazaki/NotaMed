@@ -8,7 +8,7 @@
 #include <SQLiteCpp/Transaction.h>
 #include <unordered_map>
 
-namespace cabinet::data {
+namespace notamed::data {
 
 using core::Consultation;
 using core::ConsultationLine;
@@ -202,4 +202,4 @@ void ConsultationRepository::readLines(std::vector<Consultation>& consultations,
     }
 }
 
-} // namespace cabinet::data
+} // namespace notamed::data

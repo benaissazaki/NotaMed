@@ -4,7 +4,7 @@
 #include <QStringList>
 #include <QtTypes>
 
-namespace cabinet::data {
+namespace notamed::data {
 
 // Copies of the user's files (attachments, images…), kept in a folder of their own next
 // to the database so they survive the original being moved or deleted. Each copy gets a
@@ -40,4 +40,4 @@ private:
     qint64 m_maxSize = 0;
 };
 
-} // namespace cabinet::data
+} // namespace notamed::data

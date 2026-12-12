@@ -46,12 +46,12 @@ jobs:
 
       - name: Install, update, uninstall
         shell: pwsh
-        run: packaging\windows\test_installer.ps1 (Get-Item Cabinet-Setup-*.exe).FullName
+        run: packaging\windows\test_installer.ps1 (Get-Item NotaMed-Setup-*.exe).FullName
 
       - uses: actions/upload-artifact@v4
         with:
-          name: Cabinet-Setup
-          path: Cabinet-Setup-*.exe
+          name: NotaMed-Setup
+          path: NotaMed-Setup-*.exe
           if-no-files-found: error
 
   linux:
@@ -94,7 +94,7 @@ jobs:
       - name: Screenshots
         if: matrix.preset == 'debug'
         run: |
-          CABINET_SCREENSHOT_DIR=screenshots QT_QPA_PLATFORM=offscreen build/debug/tests/app/tst_app
+          NOTAMED_SCREENSHOT_DIR=screenshots QT_QPA_PLATFORM=offscreen build/debug/tests/app/tst_app
 
       - uses: actions/upload-artifact@v4
         if: matrix.preset == 'debug'
@@ -112,7 +112,7 @@ jobs:
     steps:
       - uses: actions/download-artifact@v4
         with:
-          name: Cabinet-Setup
+          name: NotaMed-Setup
 
       - name: Create the release
         env:
@@ -120,9 +120,9 @@ jobs:
           GH_REPO: ${{ github.repository }}
         run: |
           version="${GITHUB_REF_NAME#v}"
-          setup="Cabinet-Setup-$version.exe"
+          setup="NotaMed-Setup-$version.exe"
           if [ ! -f "$setup" ]; then
             echo "The tag is $GITHUB_REF_NAME, but this built $(ls): run 'make version V=$version' first."
             exit 1
           fi
-          gh release create "$GITHUB_REF_NAME" "$setup" --verify-tag --title "Cabinet $version" --notes ""
+          gh release create "$GITHUB_REF_NAME" "$setup" --verify-tag --title "NotaMed $version" --notes ""

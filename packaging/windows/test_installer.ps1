@@ -1,5 +1,5 @@
-# Installs Cabinet, updates it and uninstalls it, without Qt or the compiler in reach, as on
-# a doctor's PC. Changes the current user's Cabinet: for CI, not for a PC in use.
+# Installs NotaMed, updates it and uninstalls it, without Qt or the compiler in reach, as on
+# a doctor's PC. Changes the current user's NotaMed: for CI, not for a PC in use.
 param([string]$Setup)
 $ErrorActionPreference = "Stop"
 
@@ -7,10 +7,10 @@ $env:PATH = "$env:SystemRoot\System32;$env:SystemRoot"
 Get-ChildItem Env: | Where-Object Name -match "^(QT|QML)" | ForEach-Object { Remove-Item "Env:$($_.Name)" }
 $env:QT_FORCE_STDERR_LOGGING = 1
 
-$folder = "$env:LOCALAPPDATA\Programs\Cabinet"
-$app = "$folder\bin\cabinet.exe"
-$data = "$env:APPDATA\cabinet\cabinet\cabinet.sqlite"
-$desktopIcon = "$([Environment]::GetFolderPath("Desktop"))\Cabinet.lnk"
+$folder = "$env:LOCALAPPDATA\Programs\NotaMed"
+$app = "$folder\bin\notamed.exe"
+$data = "$env:APPDATA\notamed\notamed\notamed.sqlite"
+$desktopIcon = "$([Environment]::GetFolderPath("Desktop"))\NotaMed.lnk"
 $silent = "/VERYSILENT", "/SUPPRESSMSGBOXES", "/NORESTART"
 
 function Check($ok, $what) {
@@ -18,14 +18,14 @@ function Check($ok, $what) {
     "ok: $what"
 }
 
-function Start-Cabinet {
+function Start-NotaMed {
     $p = Start-Process $app -PassThru -RedirectStandardError start.log
     for ($i = 0; $i -lt 30 -and -not $p.HasExited -and -not $p.MainWindowTitle; $i++) {
         Start-Sleep 1
         $p.Refresh()
     }
     Get-Content start.log | Out-Host
-    Check (-not $p.HasExited -and $p.MainWindowTitle -eq "Cabinet") "Cabinet opens its window" | Out-Host
+    Check (-not $p.HasExited -and $p.MainWindowTitle -eq "NotaMed") "NotaMed opens its window" | Out-Host
     $p
 }
 
@@ -33,17 +33,17 @@ function Run-Setup { (Start-Process $Setup $silent -Wait -PassThru).ExitCode }
 
 Check ((Run-Setup) -eq 0) "installs"
 Check (Test-Path $desktopIcon) "puts an icon on the desktop"
-$cabinet = Start-Cabinet
+$notamed = Start-NotaMed
 Check (Test-Path $data) "creates its data"
 
 $second = Start-Process $app -PassThru
-Check ($second.WaitForExit(15000) -and -not $cabinet.HasExited) "opens only once"
+Check ($second.WaitForExit(15000) -and -not $notamed.HasExited) "opens only once"
 
-Check ((Run-Setup) -ne 0) "does not update while Cabinet is open"
-Check (-not $cabinet.HasExited) "leaves Cabinet open"
-[void]$cabinet.CloseMainWindow()
-Check ($cabinet.WaitForExit(30000)) "Cabinet closes"
-$log = Get-Content "$env:APPDATA\cabinet\cabinet\cabinet.log"
+Check ((Run-Setup) -ne 0) "does not update while NotaMed is open"
+Check (-not $notamed.HasExited) "leaves NotaMed open"
+[void]$notamed.CloseMainWindow()
+Check ($notamed.WaitForExit(30000)) "NotaMed closes"
+$log = Get-Content "$env:APPDATA\notamed\notamed\notamed.log"
 $log | Out-Host
 Check ($log -match "started" -and $log -match "closed") "writes its log"
 
@@ -53,9 +53,9 @@ Check ((Run-Setup) -eq 0) "updates"
 Check (-not (Test-Path "$folder\bin\old.dll")) "removes the earlier version's files"
 Check ((Get-FileHash $data).Hash -eq $before) "keeps the data on updating"
 
-$cabinet = Start-Cabinet
-[void]$cabinet.CloseMainWindow()
-Check ($cabinet.WaitForExit(30000)) "Cabinet closes again"
+$notamed = Start-NotaMed
+[void]$notamed.CloseMainWindow()
+Check ($notamed.WaitForExit(30000)) "NotaMed closes again"
 
 $before = (Get-FileHash $data).Hash
 Start-Process "$folder\unins000.exe" $silent -Wait

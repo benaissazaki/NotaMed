@@ -4,7 +4,7 @@
 
 #include <SQLiteCpp/Database.h>
 
-namespace cabinet::data {
+namespace notamed::data {
 
 // How a database is doing, for support.
 struct DatabaseState
@@ -53,4 +53,4 @@ private:
     SQLite::Database m_db;
 };
 
-} // namespace cabinet::data
+} // namespace notamed::data

@@ -8,7 +8,7 @@
 
 #include <memory>
 
-using namespace cabinet;
+using namespace notamed;
 using core::Consultation;
 using core::ConsultationLine;
 using core::ConsultationProblem;

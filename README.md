@@ -1,4 +1,4 @@
-# Cabinet
+# NotaMed
 
 Made from qt-desktop-template. Read ARCHITECTURE.md, then add a section with docs/adding-a-section.md.
 
@@ -15,19 +15,19 @@ configure time (pinned by hash).
     ctest --preset debug            # also: --preset debug-asan
 
     cmake --build --preset debug --target all_qmllint      # QML lint
-    cmake --build --preset debug --target Cabinet_lupdate     # update translations/app_fr.ts
+    cmake --build --preset debug --target NotaMed_lupdate     # update translations/app_fr.ts
 
-`CABINET_SCREENSHOT_DIR=/some/dir build/debug/tests/app/tst_app` saves a screenshot of every
+`NOTAMED_SCREENSHOT_DIR=/some/dir build/debug/tests/app/tst_app` saves a screenshot of every
 screen.
 
 ## Windows installer
 
-CI builds `Cabinet-Setup-<version>.exe` on every push (the `Cabinet-Setup` file of the run on
+CI builds `NotaMed-Setup-<version>.exe` on every push (the `NotaMed-Setup` file of the run on
 GitHub), then installs, updates and uninstalls it. On a Windows PC with Qt, MSVC and Inno Setup 6:
 
     cmake --preset release
     cmake --build --preset release
-    cmake --install build/release --component app --prefix C:/full/path/to/cabinet/dist
+    cmake --install build/release --component app --prefix C:/full/path/to/notamed/dist
     ISCC packaging/windows/installer.iss
 
 ## Releasing a version

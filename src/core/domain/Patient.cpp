@@ -4,7 +4,7 @@
 
 #include <algorithm>
 
-namespace cabinet::core {
+namespace notamed::core {
 
 namespace {
 
@@ -113,4 +113,4 @@ int ageOn(const QDate& birthDate, const QDate& today)
     return age;
 }
 
-} // namespace cabinet::core
+} // namespace notamed::core

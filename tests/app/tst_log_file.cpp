@@ -5,7 +5,7 @@
 #include <QTemporaryDir>
 #include <QTest>
 
-using cabinet::app::LogFile;
+using notamed::app::LogFile;
 
 class TestLogFile : public QObject
 {
@@ -80,7 +80,7 @@ $)"));
 
     void worksWithoutItsFile()
     {
-        const LogFile log(m_dir.filePath(QStringLiteral("missing/folder/cabinet.log")));
+        const LogFile log(m_dir.filePath(QStringLiteral("missing/folder/notamed.log")));
         qInfo("Nowhere to go");
     }
 };

@@ -12,7 +12,7 @@
 #include <SQLiteCpp/Database.h>
 #include <memory>
 
-using namespace cabinet;
+using namespace notamed;
 
 namespace {
 
@@ -127,11 +127,11 @@ private slots:
         addPatient(QStringLiteral("Benali"));
         touch(QDir(m_imagesDir).filePath(QStringLiteral("logo.png")), "PNG data");
 
-        const QString backup = path("folder/holds.cabinet"); // its folder is created
+        const QString backup = path("folder/holds.notamed"); // its folder is created
         data::writeBackup(*m_db, m_imagesDir, backup, kNow);
 
         const Contents c = read(backup);
-        QCOMPARE(c.application, std::string("cabinet"));
+        QCOMPARE(c.application, std::string("notamed"));
         QCOMPARE(c.createdAt, std::string("2026-12-11T18:40:00"));
         QCOMPARE(c.patients, 1);
         QCOMPARE(c.logo, QByteArray("PNG data"));
@@ -142,7 +142,7 @@ private slots:
 
     void replacesAnEarlierBackup()
     {
-        const QString backup = path("replaces.cabinet");
+        const QString backup = path("replaces.notamed");
         data::writeBackup(*m_db, m_imagesDir, backup, kNow);
         addPatient(QStringLiteral("Benali"));
         data::writeBackup(*m_db, m_imagesDir, backup, kNow.addSecs(60));
@@ -154,7 +154,7 @@ private slots:
 
     void keepsTheEarlierBackupWhenItCannotBeReplaced()
     {
-        const QString backup = path("kept.cabinet");
+        const QString backup = path("kept.notamed");
         data::writeBackup(*m_db, m_imagesDir, backup, kNow);
         addPatient(QStringLiteral("Benali"));
         // The earlier backup cannot be set aside (a folder is in the way).
@@ -168,7 +168,7 @@ private slots:
 
     void bringsBackTheOnlyCopyOfAnEarlierBackup()
     {
-        const QString backup = path("only.cabinet");
+        const QString backup = path("only.notamed");
         data::writeBackup(*m_db, m_imagesDir, backup, kNow);
         // An earlier write stopped once the backup was set aside: that is the only copy.
         QVERIFY(QFile::rename(backup, backup + QStringLiteral(".old")));
@@ -184,7 +184,7 @@ private slots:
         touch(path("blocker"), "a file, where the folder would go");
         QVERIFY_THROWS_EXCEPTION(
             data::BackupError,
-            data::writeBackup(*m_db, m_imagesDir, path("blocker/Cabinet/x.cabinet"), kNow));
+            data::writeBackup(*m_db, m_imagesDir, path("blocker/NotaMed/x.notamed"), kNow));
     }
 
     // --- Daily backups
@@ -192,7 +192,7 @@ private slots:
     void namesBackupsByDay()
     {
         QCOMPARE(data::dailyBackupPath(QStringLiteral("/backups"), QDate(2026, 12, 11)),
-                 QStringLiteral("/backups/Sauvegarde 2026-12-11.cabinet"));
+                 QStringLiteral("/backups/Sauvegarde 2026-12-11.notamed"));
     }
 
     void listsTheDailyBackupsNewestFirst()
@@ -204,8 +204,8 @@ private slots:
         }
         // Not daily backups: left out.
         for (const char* name :
-             {"Sauvegarde 2026-12-10.cabinet.old", "Sauvegarde 2026-13-01.cabinet",
-              "Sauvegarde 2026-12-10 avant restauration.cabinet", "notes.txt"}) {
+             {"Sauvegarde 2026-12-10.notamed.old", "Sauvegarde 2026-13-01.notamed",
+              "Sauvegarde 2026-12-10 avant restauration.notamed", "notes.txt"}) {
             touch(QDir(folder).filePath(name), "x");
         }
 
@@ -226,7 +226,7 @@ private slots:
             touch(data::dailyBackupPath(folder, day), "x");
         }
         touch(QDir(folder).filePath(
-                  QStringLiteral("Sauvegarde 2025-01-02 avant restauration.cabinet")),
+                  QStringLiteral("Sauvegarde 2025-01-02 avant restauration.notamed")),
               "x");
 
         data::pruneBackups(folder, today);
@@ -241,7 +241,7 @@ private slots:
         QCOMPARE(kept.size(), std::size_t(30 + 11));
         // Other files are left alone.
         QVERIFY(QFile::exists(QDir(folder).filePath(
-            QStringLiteral("Sauvegarde 2025-01-02 avant restauration.cabinet"))));
+            QStringLiteral("Sauvegarde 2025-01-02 avant restauration.notamed"))));
     }
 
     void keepsWhatTheRetentionSays()
@@ -297,7 +297,7 @@ private slots:
         c.patientId = benali.id;
         c.date = kNow.date();
         data::ConsultationRepository(m_db->connection()).create(c, kNow.date());
-        const QString backup = path("reads.cabinet");
+        const QString backup = path("reads.notamed");
         data::writeBackup(*m_db, m_imagesDir, backup, kNow);
         const QByteArray bytes = [&] {
             QFile f(backup);
@@ -312,7 +312,7 @@ private slots:
         QFile after(backup);
         QVERIFY(after.open(QIODevice::ReadOnly));
         QCOMPARE(after.readAll(), bytes);
-        QCOMPARE(QDir(m_dir.path()).entryList({QStringLiteral("reads.cabinet*")}).size(), 1);
+        QCOMPARE(QDir(m_dir.path()).entryList({QStringLiteral("reads.notamed*")}).size(), 1);
     }
 
     void readsAnOlderBackup()
@@ -322,7 +322,7 @@ private slots:
         auto migrations = data::Migrator::loadFromDirectory();
         migrations.resize(2);
         data::Migrator(old.connection()).migrate(migrations);
-        const QString backup = path("older.cabinet");
+        const QString backup = path("older.notamed");
         data::writeBackup(old, m_imagesDir, backup, kNow);
 
         const data::BackupInfo info = data::inspectBackup(backup);
@@ -332,7 +332,7 @@ private slots:
 
     void refusesABackupWithoutADate()
     {
-        const QString backup = path("nodate.cabinet");
+        const QString backup = path("nodate.notamed");
         data::writeBackup(*m_db, m_imagesDir, backup, kNow);
         SQLite::Database(backup.toStdString(), SQLite::OPEN_READWRITE)
             .exec("UPDATE backup_info SET value = 'yesterday' WHERE key = 'created_at'");
@@ -344,7 +344,7 @@ private slots:
         addPatient(QStringLiteral("Benali"));
         const QString logo = QDir(m_imagesDir).filePath(QStringLiteral("logo.png"));
         touch(logo, "PNG data");
-        const QString backup = path("restores.cabinet");
+        const QString backup = path("restores.notamed");
         data::writeBackup(*m_db, m_imagesDir, backup, kNow);
         const QByteArray backupBytes = [&] {
             QFile f(backup);
@@ -386,7 +386,7 @@ private slots:
         p.firstName = QStringLiteral("Fatima");
         p.insertionDate = kNow.date();
         data::PatientRepository(old.connection()).create(p, kNow.date());
-        const QString backup = path("old.cabinet");
+        const QString backup = path("old.notamed");
         data::writeBackup(old, m_imagesDir, backup, kNow);
 
         data::restoreBackup(*m_db, backup, m_imagesDir, workDir());
@@ -398,9 +398,9 @@ private slots:
     void refusesWhatIsNotABackup()
     {
         addPatient(QStringLiteral("Benali"));
-        touch(path("notes.cabinet"), "Some notes, not a database");
-        refused(path("notes.cabinet"), data::BackupError::Reason::NotABackup);
-        refused(path("missing.cabinet"), data::BackupError::Reason::NotABackup);
+        touch(path("notes.notamed"), "Some notes, not a database");
+        refused(path("notes.notamed"), data::BackupError::Reason::NotABackup);
+        refused(path("missing.notamed"), data::BackupError::Reason::NotABackup);
         // A database, but not a backup: the application's own, say.
         refused(m_dir.filePath(QStringLiteral("refusesWhatIsNotABackup.sqlite")),
                 data::BackupError::Reason::NotABackup);
@@ -411,7 +411,7 @@ private slots:
         for (int i = 0; i < 200; ++i) { // a few pages of patients
             addPatient(QStringLiteral("Patient%1").arg(i));
         }
-        const QString backup = path("damaged.cabinet");
+        const QString backup = path("damaged.notamed");
         data::writeBackup(*m_db, m_imagesDir, backup, kNow);
         // A worn USB stick: the end of the file is garbage.
         QFile file(backup);
@@ -424,7 +424,7 @@ private slots:
 
     void refusesABackupFromANewerVersion()
     {
-        const QString backup = path("newer.cabinet");
+        const QString backup = path("newer.notamed");
         data::writeBackup(*m_db, m_imagesDir, backup, kNow);
         SQLite::Database(backup.toStdString(), SQLite::OPEN_READWRITE)
             .exec("PRAGMA user_version = 9999");
@@ -434,7 +434,7 @@ private slots:
 
     void changesNothingWhenTheLoadFails()
     {
-        const QString backup = path("pages.cabinet");
+        const QString backup = path("pages.notamed");
         data::writeBackup(*m_db, m_imagesDir, backup, kNow);
         // A backup with other page sizes cannot be loaded into a WAL database.
         {
@@ -463,7 +463,7 @@ private slots:
         if (QFile(logo).open(QIODevice::ReadOnly)) {
             QSKIP("Files stay readable here (Windows, or running as root)");
         }
-        const QString backup = path("unreadable.cabinet");
+        const QString backup = path("unreadable.notamed");
         QVERIFY_THROWS_EXCEPTION(data::BackupError,
                                  data::writeBackup(*m_db, m_imagesDir, backup, kNow));
         QVERIFY(!QFile::exists(backup));

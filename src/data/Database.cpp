@@ -5,7 +5,7 @@
 
 #include <stdexcept>
 
-namespace cabinet::data {
+namespace notamed::data {
 
 Database::Database(const QString& filePath)
     : m_db(filePath.toStdString(), SQLite::OPEN_READWRITE | SQLite::OPEN_CREATE, kBusyTimeoutMs)
@@ -53,7 +53,7 @@ QString Database::defaultFilePath()
 {
     const QString dir = QStandardPaths::writableLocation(QStandardPaths::AppDataLocation);
     QDir().mkpath(dir);
-    return QDir(dir).filePath(QStringLiteral("cabinet.sqlite"));
+    return QDir(dir).filePath(QStringLiteral("notamed.sqlite"));
 }
 
-} // namespace cabinet::data
+} // namespace notamed::data

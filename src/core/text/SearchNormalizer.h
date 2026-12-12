@@ -3,7 +3,7 @@
 #include <QString>
 #include <QStringView>
 
-namespace cabinet::core {
+namespace notamed::core {
 
 // Canonical form of text for searching, stored beside searchable records. Works for
 // Latin and Arabic text:
@@ -18,4 +18,4 @@ namespace cabinet::core {
 // "eric", "#" when it does not start with a letter.
 [[nodiscard]] QString initialOf(QStringView searchText);
 
-} // namespace cabinet::core
+} // namespace notamed::core

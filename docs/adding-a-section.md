@@ -48,12 +48,12 @@ normalizes and validates (throwing `ValidationError<core::ClientProblem>`), bind
 value, wraps its body in `detail::guarded` and returns what was stored. Test it against an
 in-memory database with all migrations (`tests/data/`).
 
-## 4. Services (`src/Cabinet/App/AppServices.*`)
+## 4. Services (`src/NotaMed/App/AppServices.*`)
 
 Add the repository as a member built from the database, an accessor, and a
 `notifyClientsChanged()` with its `clientsChanged()` signal.
 
-## 5. Controller and list model (`src/Cabinet/App/controllers`, `models/`)
+## 5. Controller and list model (`src/NotaMed/App/controllers`, `models/`)
 
 - `ClientListModel` (`QAbstractListModel`, `QML_ELEMENT`): `search`, roles, `count`;
   reloads on `clientsChanged`. It only reads.
@@ -64,7 +64,7 @@ Add the repository as a member built from the database, an accessor, and a
 
 Test both with `TestEnvironment` (`tests/app/`), and the list with `QAbstractItemModelTester`.
 
-## 6. Page (`src/Cabinet/App/pages/ClientsPage.qml`, `ClientDetail.qml`)
+## 6. Page (`src/NotaMed/App/pages/ClientsPage.qml`, `ClientDetail.qml`)
 
 ```qml
 MasterDetailPage {
@@ -94,6 +94,6 @@ property, with `onTextEdited: { form.name = text; form.clearError("name") }`.
 
 - `AppShell.qml`: an entry in `sections` (key, icon, title), a `Component`, a line in the
   `Loader`. Add an icon path to `Icon.qml` if needed.
-- Register the new files in `src/Cabinet/App/CMakeLists.txt`.
-- Run the `Cabinet_lupdate` target, translate (`tools/fill_translations.py`), rebuild.
+- Register the new files in `src/NotaMed/App/CMakeLists.txt`.
+- Run the `NotaMed_lupdate` target, translate (`tools/fill_translations.py`), rebuild.
 - Add a step to `tests/app/tst_app.cpp` that opens the section and takes a screenshot.

@@ -2,7 +2,7 @@
 
 #include <QString>
 
-namespace cabinet::print {
+namespace notamed::print {
 
 // Families of the bundled fonts (resources/), loaded on first use. Requires a
 // QGuiApplication.
@@ -15,4 +15,4 @@ struct FontFamilies
 
 [[nodiscard]] const FontFamilies& fontFamilies();
 
-} // namespace cabinet::print
+} // namespace notamed::print

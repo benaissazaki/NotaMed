@@ -1,7 +1,7 @@
 # Bundled fonts (SIL Open Font License, see each folder's OFL.txt), shared by the UI
-# (Cabinet.Theme) and the PDF renderer (cabinet_print). Embedded under :/fonts.
-qt_add_library(cabinet_fonts STATIC Fonts.cpp)
-qt_add_resources(cabinet_fonts "fonts"
+# (NotaMed.Theme) and the PDF renderer (notamed_print). Embedded under :/fonts.
+qt_add_library(notamed_fonts STATIC Fonts.cpp)
+qt_add_resources(notamed_fonts "fonts"
     PREFIX "/fonts"
     BASE "${CMAKE_CURRENT_SOURCE_DIR}/fonts"
     FILES
@@ -15,4 +15,4 @@ qt_add_resources(cabinet_fonts "fonts"
         fonts/ibm-plex-sans-arabic/IBMPlexSansArabic-SemiBold.ttf
         fonts/ibm-plex-sans-arabic/IBMPlexSansArabic-Bold.ttf
 )
-target_link_libraries(cabinet_fonts PUBLIC Qt6::Core)
+target_link_libraries(notamed_fonts PUBLIC Qt6::Core)

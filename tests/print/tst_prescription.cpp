@@ -5,7 +5,7 @@
 #include <QTemporaryDir>
 #include <QTest>
 
-using namespace cabinet;
+using namespace notamed;
 
 namespace {
 
@@ -86,8 +86,8 @@ class TestPrescription : public QObject
                              data.pageSize)) {
             return {};
         }
-        // Saved for a look at the page: CABINET_SCREENSHOT_DIR=… tst_prescription
-        const QString shots = qEnvironmentVariable("CABINET_SCREENSHOT_DIR");
+        // Saved for a look at the page: NOTAMED_SCREENSHOT_DIR=… tst_prescription
+        const QString shots = qEnvironmentVariable("NOTAMED_SCREENSHOT_DIR");
         if (!shots.isEmpty()) {
             const auto images = print::renderPages(print::prescription(data), 110, data.pageSize);
             for (int i = 0; i < images.size(); ++i) {

@@ -6,8 +6,8 @@
 
 #include <SQLiteCpp/Statement.h>
 
-using cabinet::data::Database;
-namespace sql = cabinet::data::sql;
+using notamed::data::Database;
+namespace sql = notamed::data::sql;
 
 class TestSqlConversions : public QObject
 {

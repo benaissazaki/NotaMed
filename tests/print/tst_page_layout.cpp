@@ -5,7 +5,7 @@
 #include <QTemporaryDir>
 #include <QTest>
 
-using namespace cabinet;
+using namespace notamed;
 
 namespace {
 

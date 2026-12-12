@@ -15,11 +15,11 @@
 #include <stdexcept>
 #include <string>
 
-namespace cabinet::data {
+namespace notamed::data {
 
 namespace {
 
-constexpr auto kApplication = "cabinet";
+constexpr auto kApplication = "notamed";
 
 // Writes the backup into `path`: the database, then what marks it as a backup, then the
 // images. Checks the result. Throws on any failure.
@@ -87,7 +87,7 @@ void replaceWith(const QString& part, const QString& filePath)
 }
 
 // Whether `db` was written by writeBackup().
-bool isCabinetBackup(SQLite::Database& db)
+bool isNotaMedBackup(SQLite::Database& db)
 {
     try {
         return db.tableExists("backup_info") &&
@@ -102,8 +102,8 @@ bool isCabinetBackup(SQLite::Database& db)
 // Throws BackupError: not a backup, damaged, or made by a newer version.
 BackupInfo check(SQLite::Database& db, int newestVersion)
 {
-    if (!isCabinetBackup(db)) {
-        throw BackupError(BackupError::Reason::NotABackup, "Not a Cabinet backup");
+    if (!isNotaMedBackup(db)) {
+        throw BackupError(BackupError::Reason::NotABackup, "Not a NotaMed backup");
     }
     try {
         if (db.execAndGet("PRAGMA quick_check").getString() != "ok") {
@@ -135,7 +135,7 @@ BackupInfo check(SQLite::Database& db, int newestVersion)
     }
 }
 
-// Checks that `copy` is a Cabinet backup that can be restored, and brings it up to date.
+// Checks that `copy` is a NotaMed backup that can be restored, and brings it up to date.
 void prepare(SQLite::Database& copy)
 {
     const std::vector<Migration> migrations = Migrator::loadFromDirectory();
@@ -228,7 +228,7 @@ void writeBackup(Database& db, const QString& imagesDir, const QString& filePath
 QString dailyBackupPath(const QString& folder, const QDate& day)
 {
     return QDir(folder).filePath(
-        QStringLiteral("Sauvegarde %1.cabinet").arg(day.toString(Qt::ISODate)));
+        QStringLiteral("Sauvegarde %1.notamed").arg(day.toString(Qt::ISODate)));
 }
 
 std::vector<DailyBackup> dailyBackups(const QString& folder)
@@ -236,8 +236,8 @@ std::vector<DailyBackup> dailyBackups(const QString& folder)
     std::vector<DailyBackup> backups;
     const QDir dir(folder);
     for (const QString& name :
-         dir.entryList({QStringLiteral("Sauvegarde *.cabinet")}, QDir::Files)) {
-        // Exactly "Sauvegarde YYYY-MM-DD.cabinet".
+         dir.entryList({QStringLiteral("Sauvegarde *.notamed")}, QDir::Files)) {
+        // Exactly "Sauvegarde YYYY-MM-DD.notamed".
         const QDate day = QDate::fromString(name.mid(11, 10), Qt::ISODate);
         if (day.isValid() && name == QFileInfo(dailyBackupPath(folder, day)).fileName()) {
             backups.push_back({.day = day, .path = dir.filePath(name)});
@@ -302,4 +302,4 @@ void restoreBackup(Database& db, const QString& backupFile, const QString& image
     removeWork();
 }
 
-} // namespace cabinet::data
+} // namespace notamed::data

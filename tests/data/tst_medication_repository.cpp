@@ -7,7 +7,7 @@
 #include <functional>
 #include <memory>
 
-using namespace cabinet;
+using namespace notamed;
 using core::Medication;
 using core::MedicationProblem;
 

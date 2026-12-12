@@ -2,8 +2,8 @@
 
 #include <QTest>
 
-using cabinet::core::initialOf;
-using cabinet::core::normalizeForSearch;
+using notamed::core::initialOf;
+using notamed::core::normalizeForSearch;
 
 class TestSearchNormalizer : public QObject
 {

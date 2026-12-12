@@ -11,7 +11,7 @@
 
 #include <vector>
 
-namespace cabinet::print {
+namespace notamed::print {
 
 // What a prescription shows.
 struct PrescriptionData
@@ -33,4 +33,4 @@ struct PrescriptionData
 // page repeats the top, and carries "Page n of N" when there are several.
 [[nodiscard]] DocumentFactory prescription(PrescriptionData data);
 
-} // namespace cabinet::print
+} // namespace notamed::print

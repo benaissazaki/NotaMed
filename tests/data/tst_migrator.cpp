@@ -5,10 +5,10 @@
 #include <QTemporaryDir>
 #include <QTest>
 
-using cabinet::data::Database;
-using cabinet::data::Migration;
-using cabinet::data::MigrationError;
-using cabinet::data::Migrator;
+using notamed::data::Database;
+using notamed::data::Migration;
+using notamed::data::MigrationError;
+using notamed::data::Migrator;
 
 namespace {
 
@@ -95,7 +95,7 @@ private slots:
         db.connection().exec("PRAGMA user_version = 3");
         Migrator migrator(db.connection());
 
-        QVERIFY_THROWS_EXCEPTION(cabinet::data::DatabaseTooNewError,
+        QVERIFY_THROWS_EXCEPTION(notamed::data::DatabaseTooNewError,
                                  migrator.migrate({migration(1, "CREATE TABLE a (x TEXT)")}));
         QVERIFY(!db.connection().tableExists("a"));
         QCOMPARE(migrator.currentVersion(), 3);

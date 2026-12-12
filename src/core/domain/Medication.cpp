@@ -2,7 +2,7 @@
 
 #include "core/text/SearchNormalizer.h"
 
-namespace cabinet::core {
+namespace notamed::core {
 
 Medication normalized(Medication medication)
 {
@@ -24,4 +24,4 @@ QString searchText(const Medication& medication)
     return normalizeForSearch(medication.name);
 }
 
-} // namespace cabinet::core
+} // namespace notamed::core

@@ -12,7 +12,7 @@
 
 class QPagedPaintDevice;
 
-namespace cabinet::print {
+namespace notamed::print {
 
 // Lays a document out on a page-sized device (a PDF writer or an image) and returns it.
 // Documents are laid out in the device's units, so each output builds its own.
@@ -32,4 +32,4 @@ using DocumentFactory = std::function<std::unique_ptr<PageLayout>(const QPaintDe
 [[nodiscard]] QList<QImage> renderPages(const DocumentFactory& document, int dpi = 150,
                                         QPageSize::PageSizeId pageSize = QPageSize::A4);
 
-} // namespace cabinet::print
+} // namespace notamed::print

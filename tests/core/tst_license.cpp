@@ -3,7 +3,7 @@
 #include <QRegularExpression>
 #include <QTest>
 
-using namespace cabinet::core;
+using namespace notamed::core;
 
 class TestLicense : public QObject
 {
@@ -11,13 +11,13 @@ class TestLicense : public QObject
 
 private:
     const LicenseKeyPair m_keys = licenseKeyPair(QByteArray(32, '\x07'));
-    const QString m_machine = machineCode("machine-id-1", QStringLiteral("cabinet"));
+    const QString m_machine = machineCode("machine-id-1", QStringLiteral("notamed"));
     const QDate m_today{2026, 12, 10};
 
     License license() const
     {
         License l;
-        l.product = QStringLiteral("cabinet");
+        l.product = QStringLiteral("notamed");
         l.licensee = QStringLiteral("Cabinet Dr Benali");
         l.edition = QStringLiteral("pro");
         l.features = {QStringLiteral("agenda"), QStringLiteral("billing")};
@@ -27,7 +27,7 @@ private:
 
     LicenseCheck check(const QString& key, const QString& machine = {}) const
     {
-        return checkLicense(key, m_keys.publicKey, QStringLiteral("cabinet"),
+        return checkLicense(key, m_keys.publicKey, QStringLiteral("notamed"),
                             machine.isEmpty() ? m_machine : machine, m_today);
     }
 
@@ -94,7 +94,7 @@ private slots:
         l = license();
         l.machine = m_machine;
         QCOMPARE(check(issue(l)).status, LicenseStatus::Valid);
-        QCOMPARE(check(issue(l), machineCode("machine-id-2", QStringLiteral("cabinet"))).status,
+        QCOMPARE(check(issue(l), machineCode("machine-id-2", QStringLiteral("notamed"))).status,
                  LicenseStatus::WrongMachine);
     }
 
@@ -114,9 +114,9 @@ private slots:
         static const QRegularExpression shape(
             QStringLiteral("^([0-9A-HJKMNP-TV-Z]{4}-){3}[0-9A-HJKMNP-TV-Z]{4}$"));
         QVERIFY2(shape.match(m_machine).hasMatch(), qPrintable(m_machine));
-        QCOMPARE(machineCode("machine-id-1", QStringLiteral("cabinet")), m_machine); // stable
+        QCOMPARE(machineCode("machine-id-1", QStringLiteral("notamed")), m_machine); // stable
         QVERIFY(machineCode("machine-id-1", QStringLiteral("notes")) != m_machine);  // per app
-        QVERIFY(machineCode("machine-id-2", QStringLiteral("cabinet")) != m_machine);
+        QVERIFY(machineCode("machine-id-2", QStringLiteral("notamed")) != m_machine);
     }
 };
 

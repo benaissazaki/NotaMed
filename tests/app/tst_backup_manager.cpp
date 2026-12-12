@@ -12,9 +12,9 @@
 
 #include <memory>
 
-using cabinet::app::BackupManager;
-using cabinet::app::BackupSettings;
-namespace data = cabinet::data;
+using notamed::app::BackupManager;
+using notamed::app::BackupSettings;
+namespace data = notamed::data;
 
 class TestBackupManager : public QObject
 {
@@ -50,7 +50,7 @@ class TestBackupManager : public QObject
 
     void addPatient()
     {
-        cabinet::core::Patient p;
+        notamed::core::Patient p;
         p.lastName = QStringLiteral("Benali");
         p.firstName = QStringLiteral("Fatima");
         p.insertionDate = m_now.date();
@@ -65,7 +65,7 @@ class TestBackupManager : public QObject
         if (file.open(QIODevice::WriteOnly)) {
             file.write("x");
         }
-        return blocker + QStringLiteral("/Cabinet");
+        return blocker + QStringLiteral("/NotaMed");
     }
 
 private slots:
@@ -234,7 +234,7 @@ private slots:
         const QString backup = today(folder());
         m_now = m_now.addSecs(3600);
         addPatient();
-        QSignalSpy listsReload(m_env->services.get(), &cabinet::app::AppServices::patientsChanged);
+        QSignalSpy listsReload(m_env->services.get(), &notamed::app::AppServices::patientsChanged);
 
         const QVariantMap result = backups().restore(url(backup));
         QVERIFY(result.value("ok").toBool());
@@ -247,7 +247,7 @@ private slots:
 
         // The copy holds the data from before: restoring it undoes the restore.
         const QString copy = QDir(folder()).filePath(
-            QStringLiteral("Sauvegarde avant restauration 2026-12-11 10-12.cabinet"));
+            QStringLiteral("Sauvegarde avant restauration 2026-12-11 10-12.notamed"));
         QCOMPARE(patientsIn(copy), 2);
         // In the same minute: that copy stays, the new one is named apart.
         QCOMPARE(backups().restore(url(copy)).value("text").toString(),
@@ -261,13 +261,13 @@ private slots:
     void refusesAFileThatIsNotABackup()
     {
         addPatient();
-        const QString notes = m_env->filesDir.filePath(QStringLiteral("notes.cabinet"));
+        const QString notes = m_env->filesDir.filePath(QStringLiteral("notes.notamed"));
         QFile file(notes);
         QVERIFY(file.open(QIODevice::WriteOnly));
         file.write("Not a backup");
         file.close();
 
-        const QString refused = QStringLiteral("This file is not a Cabinet backup.");
+        const QString refused = QStringLiteral("This file is not a NotaMed backup.");
         QCOMPARE(backups().preview(url(notes)).value("text").toString(), refused);
         const QVariantMap result = backups().restore(url(notes));
         QVERIFY(!result.value("ok").toBool());
@@ -279,7 +279,7 @@ private slots:
     void restoresNothingWithoutACopyFirst()
     {
         QVERIFY(backups().backUpNow());
-        const QString backup = m_env->filesDir.filePath(QStringLiteral("chosen.cabinet"));
+        const QString backup = m_env->filesDir.filePath(QStringLiteral("chosen.notamed"));
         QVERIFY(QFile::copy(today(folder()), backup));
         addPatient();
         // Neither the chosen folder nor the fallback can take the copy.
@@ -313,7 +313,7 @@ private slots:
 
     void backsUpWithoutALicence()
     {
-        start(cabinet::core::licenseKeyPair(QByteArray(32, '\x03')).publicKey);
+        start(notamed::core::licenseKeyPair(QByteArray(32, '\x03')).publicKey);
         QVERIFY(m_env->services->license()->readOnly());
         QVERIFY(backups().backUpNow());
         QVERIFY(QFile::exists(today(folder())));

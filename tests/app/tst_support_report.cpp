@@ -11,8 +11,8 @@
 
 #include <memory>
 
-using cabinet::app::LogFile;
-using cabinet::app::SupportReport;
+using notamed::app::LogFile;
+using notamed::app::SupportReport;
 
 class TestSupportReport : public QObject
 {
@@ -20,9 +20,9 @@ class TestSupportReport : public QObject
 
     std::unique_ptr<TestEnvironment> m_env;
 
-    cabinet::core::Patient addPatient()
+    notamed::core::Patient addPatient()
     {
-        cabinet::core::Patient p;
+        notamed::core::Patient p;
         p.lastName = QStringLiteral("Zerrouki");
         p.firstName = QStringLiteral("Yasmina");
         p.phone = QStringLiteral("0555123456");
@@ -35,7 +35,7 @@ private slots:
     void init() { m_env = std::make_unique<TestEnvironment>(); }
     void cleanup() { m_env.reset(); }
 
-    void describesCabinet()
+    void describesNotaMed()
     {
         addPatient();
         QCoreApplication::setApplicationVersion(QStringLiteral("1.2.3"));
@@ -62,7 +62,7 @@ private slots:
     // What fails with a patient open, or a file named after one, must not name them.
     void saysNothingAboutPatients()
     {
-        const cabinet::core::Patient patient = addPatient();
+        const notamed::core::Patient patient = addPatient();
         QTemporaryDir dir;
         const auto named = [&dir](const char* suffix) {
             return dir.filePath(QStringLiteral("Zerrouki Yasmina.") + QString::fromLatin1(suffix));
@@ -72,29 +72,29 @@ private slots:
             auto* services = m_env->services.get();
 
             // Restoring a file that is not a backup, then one that is missing.
-            QFile notABackup(named("cabinet"));
+            QFile notABackup(named("notamed"));
             QVERIFY(notABackup.open(QIODevice::WriteOnly));
             notABackup.write("Zerrouki");
             notABackup.close();
-            for (const char* suffix : {"cabinet", "missing"}) {
+            for (const char* suffix : {"notamed", "missing"}) {
                 const QUrl file = QUrl::fromLocalFile(named(suffix));
                 (void)services->backups()->preview(file);
                 (void)services->backups()->restore(file);
             }
             // A logo that cannot be used.
             QVERIFY(QImage(8, 8, QImage::Format_RGB32).save(named("bmp")));
-            cabinet::app::PracticeController practice;
+            notamed::app::PracticeController practice;
             QVERIFY(!practice.chooseLogo(QUrl::fromLocalFile(named("bmp"))));
             for (const char* suffix : {"missing", "bmp"}) {
                 try {
                     (void)services->images().add(named(suffix));
-                } catch (const cabinet::data::FileStoreError& e) {
+                } catch (const notamed::data::FileStoreError& e) {
                     qWarning("Cannot copy the logo: %s", e.what());
                 }
             }
             // A patient that can be read but not saved.
             m_env->db->connection().exec("PRAGMA query_only = ON");
-            cabinet::app::PatientFormController form;
+            notamed::app::PatientFormController form;
             form.load(patient.id.toString(QUuid::WithoutBraces));
             form.setProperty("phone", QStringLiteral("0666123456"));
             QVERIFY(!form.save());
@@ -112,10 +112,10 @@ private slots:
     {
         {
             const LogFile log(LogFile::pathIn(m_env->filesDir.path()));
-            qWarning("Cannot write %s", qPrintable(QDir::home().filePath("Documents/Cabinet")));
+            qWarning("Cannot write %s", qPrintable(QDir::home().filePath("Documents/NotaMed")));
         }
         const QString text = SupportReport::text();
-        QVERIFY(text.contains(QStringLiteral("Cannot write ~/Documents/Cabinet")));
+        QVERIFY(text.contains(QStringLiteral("Cannot write ~/Documents/NotaMed")));
         QVERIFY(!text.contains(QDir::homePath()));
     }
 
@@ -124,10 +124,10 @@ private slots:
         QTemporaryDir desktop;
         SupportReport report;
         QVERIFY(report.createIn(desktop.path()));
-        QVERIFY(report.fileName().startsWith(QStringLiteral("Rapport Cabinet 20")));
+        QVERIFY(report.fileName().startsWith(QStringLiteral("Rapport NotaMed 20")));
         QFile file(report.file().toLocalFile());
         QVERIFY(file.open(QIODevice::ReadOnly));
-        QVERIFY(file.readAll().contains("Cabinet report"));
+        QVERIFY(file.readAll().contains("NotaMed report"));
 
         QVERIFY(!report.createIn(desktop.filePath(QStringLiteral("missing"))));
         QVERIFY(report.fileName().isEmpty());
@@ -136,7 +136,7 @@ private slots:
 
     void worksWithoutTheDatabase()
     {
-        cabinet::app::AppServices::setInstance(nullptr);
+        notamed::app::AppServices::setInstance(nullptr);
         const QString text = SupportReport::text();
         QVERIFY(text.contains(QStringLiteral("Database: cannot be opened")));
         QVERIFY(text.contains(QStringLiteral("Printers: ")) ||

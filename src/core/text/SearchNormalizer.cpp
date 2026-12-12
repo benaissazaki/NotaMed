@@ -1,6 +1,6 @@
 #include "core/text/SearchNormalizer.h"
 
-namespace cabinet::core {
+namespace notamed::core {
 
 namespace {
 
@@ -90,4 +90,4 @@ QString initialOf(QStringView searchText)
     return QString(searchText.front().toUpper());
 }
 
-} // namespace cabinet::core
+} // namespace notamed::core

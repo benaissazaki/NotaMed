@@ -6,7 +6,7 @@
 
 #include <memory>
 
-using namespace cabinet;
+using namespace notamed;
 
 class TestPracticeRepository : public QObject
 {

@@ -8,12 +8,12 @@
 
 #include <vector>
 
-namespace cabinet::data {
+namespace notamed::data {
 
 class Database;
 
 // A backup is one file: a copy of the database made while it is in use, with the user's
-// images (the logo) stored inside it, and a `backup_info` table that marks it as Cabinet's
+// images (the logo) stored inside it, and a `backup_info` table that marks it as NotaMed's
 // and says when it was made. It holds everything, so it can be copied anywhere.
 
 class BackupError : public DataError
@@ -45,7 +45,7 @@ private:
 void writeBackup(Database& db, const QString& imagesDir, const QString& filePath,
                  const QDateTime& now);
 
-// --- Daily backups: one file a day in a folder, named "Sauvegarde 2026-12-11.cabinet".
+// --- Daily backups: one file a day in a folder, named "Sauvegarde 2026-12-11.notamed".
 
 struct DailyBackup
 {
@@ -91,4 +91,4 @@ struct BackupInfo
 void restoreBackup(Database& db, const QString& backupFile, const QString& imagesDir,
                    const QString& workDir);
 
-} // namespace cabinet::data
+} // namespace notamed::data

@@ -22,11 +22,11 @@ data in SQLite. Nothing leaves the user's computer.
 │   │   ├── migrations/       # NNNN_name.sql, embedded, append-only
 │   │   └── repositories/     # one per entity; RepositorySupport.h helpers
 │   ├── print/        # static lib, QtGui: A4 documents (PageLayout) and PDF export
-│   └── Cabinet/         # QML modules, directory path == URI
-│       ├── Theme/    #   Cabinet.Theme: Theme.qml singleton of design tokens
-│       ├── Style/    #   Cabinet.Style: Qt Quick Controls style built on Templates
-│       ├── Components/  # Cabinet.Components: generic building blocks, no C++
-│       └── App/      #   Cabinet.App: AppServices, controllers, models, pages
+│   └── NotaMed/         # QML modules, directory path == URI
+│       ├── Theme/    #   NotaMed.Theme: Theme.qml singleton of design tokens
+│       ├── Style/    #   NotaMed.Style: Qt Quick Controls style built on Templates
+│       ├── Components/  # NotaMed.Components: generic building blocks, no C++
+│       └── App/      #   NotaMed.App: AppServices, controllers, models, pages
 ├── tests/            # mirrors src/: core, data, print, qml (Quick Test), app (whole UI)
 ├── translations/     # app_fr.ts: the interface is in French only
 ├── tools/            # fill_translations.py, logo/, license/
@@ -36,15 +36,15 @@ data in SQLite. Nothing leaves the user's computer.
 ## Layering
 
 ```
-core  <──  data  <──  Cabinet.App (C++ models/controllers + QML)  <──  app
+core  <──  data  <──  NotaMed.App (C++ models/controllers + QML)  <──  app
 core  <──  print <──┘
 ```
 
 - **core**: domain model and rules, QtCore only, fully unit-testable.
 - **data**: persistence; SQLite types and exceptions never leave it.
 - **print**: documents drawn with QPainter; knows core types, not the database or the UI.
-- **Cabinet.\***: UI. QML renders and forwards intent; logic lives in the C++ controllers and
-  models of `Cabinet.App`, testable without the UI.
+- **NotaMed.\***: UI. QML renders and forwards intent; logic lives in the C++ controllers and
+  models of `NotaMed.App`, testable without the UI.
 - **app**: the thin executable.
 
 Dependencies only point left.
@@ -58,7 +58,7 @@ Dependencies only point left.
 - The default look is **Casbah**: lime-wash surfaces, Casbah-door blue, brass accents,
   Fraunces + Amiri for display, Inter + IBM Plex Sans Arabic for text, pill buttons,
   24 px cards, one blue hero surface per screen with a faint zellige star.
-- `Cabinet.Components` holds generic blocks (no C++): `MasterDetailPage` (list beside a form,
+- `NotaMed.Components` holds generic blocks (no C++): `MasterDetailPage` (list beside a form,
   one at a time when narrow, unsaved-changes guard), `ModalPopup`, `ConfirmDialog`,
   `FormField` with `TextInputField`/`TextAreaField`/`DateField`/`AmountField`,
   `SearchField`, `AmountText`/`CurrencyLabel`, `EmptyState`, `Card`, `StatCard`,
@@ -103,12 +103,12 @@ Dependencies only point left.
   SQLite errors become `DataError` (`detail::guarded`).
 - User files (attachments, images) are copied into a `FileStore` next to the database,
   readable by the user only.
-- Data and settings live under the technical name (`cabinet`); the display name can change
+- Data and settings live under the technical name (`notamed`); the display name can change
   without moving data.
 
 ## Support
 
-- `LogFile` keeps starts, closes and every `qWarning` in `cabinet.log`, in the data folder.
+- `LogFile` keeps starts, closes and every `qWarning` in `notamed.log`, in the data folder.
 - `SupportReport` (Settings → Support, and the window shown when the database cannot be
   opened) writes a text file on the desktop for the doctor to send: versions, licence,
   database, backups, printers and the end of the log. Never log what a patient's file holds,
@@ -116,7 +116,7 @@ Dependencies only point left.
 
 ## Licensing (optional)
 
-- With `CABINET_ENABLE_LICENSING=ON` the app requires a licence key, checked offline: an
+- With `NOTAMED_ENABLE_LICENSING=ON` the app requires a licence key, checked offline: an
   Ed25519 signature (Monocypher) over a small JSON record (product, licensee, edition,
   features, dates, optional machine code), verified with the public key embedded at build
   time from `packaging/license-public.key`. `tools/license` makes keys; the private key
@@ -148,7 +148,7 @@ Dependencies only point left.
 ## Tests
 
 - `tests/app/tst_app` loads the real UI offscreen and fails on any QML warning; with
-  `CABINET_SCREENSHOT_DIR` it saves every screen.
+  `NOTAMED_SCREENSHOT_DIR` it saves every screen.
 - `TestEnvironment` gives each app test an in-memory database with all migrations and
   isolated settings and files.
 - PDFs are tested by reading their text back (`QPdfDocument`).

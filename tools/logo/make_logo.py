@@ -65,8 +65,8 @@ def outlined(source: str, target: Path, env):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    parser.add_argument("--letter", default="C")
-    parser.add_argument("--name", default="Cabinet")
+    parser.add_argument("--letter", default="N")
+    parser.add_argument("--name", default="NotaMed")
     parser.add_argument("--second-name", default="")
     args = parser.parse_args()
 

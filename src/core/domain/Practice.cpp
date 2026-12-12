@@ -2,7 +2,7 @@
 
 #include <algorithm>
 
-namespace cabinet::core {
+namespace notamed::core {
 
 Practice normalized(Practice practice)
 {
@@ -14,4 +14,4 @@ Practice normalized(Practice practice)
     return practice;
 }
 
-} // namespace cabinet::core
+} // namespace notamed::core

@@ -9,7 +9,7 @@
 
 #include <memory>
 
-using cabinet::app::BackupSettings;
+using notamed::app::BackupSettings;
 
 class TestBackupSettings : public QObject
 {
@@ -21,11 +21,11 @@ private slots:
     void init() { m_env = std::make_unique<TestEnvironment>(); }
     void cleanup() { m_env.reset(); }
 
-    void defaultsToDocumentsCabinet()
+    void defaultsToDocumentsNotaMed()
     {
         QCOMPARE(BackupSettings::defaultFolder(),
                  QDir(QStandardPaths::writableLocation(QStandardPaths::DocumentsLocation))
-                     .filePath(QStringLiteral("Cabinet")));
+                     .filePath(QStringLiteral("NotaMed")));
         QSettings().remove(QStringLiteral("backup/folder"));
         BackupSettings settings;
         QCOMPARE(settings.folder(), BackupSettings::defaultFolder());

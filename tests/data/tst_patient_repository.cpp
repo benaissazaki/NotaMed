@@ -6,7 +6,7 @@
 
 #include <memory>
 
-using namespace cabinet;
+using namespace notamed;
 using core::Patient;
 using core::PatientProblem;
 

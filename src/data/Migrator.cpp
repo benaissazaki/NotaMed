@@ -9,7 +9,7 @@
 #include <algorithm>
 #include <ranges>
 
-namespace cabinet::data {
+namespace notamed::data {
 
 namespace {
 
@@ -105,4 +105,4 @@ int Migrator::migrate(std::vector<Migration> migrations)
     return applied;
 }
 
-} // namespace cabinet::data
+} // namespace notamed::data

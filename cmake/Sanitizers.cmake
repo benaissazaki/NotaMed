@@ -1,5 +1,5 @@
-# Enables ASan + UBSan globally when CABINET_ENABLE_SANITIZERS is ON.
-if(CABINET_ENABLE_SANITIZERS)
+# Enables ASan + UBSan globally when NOTAMED_ENABLE_SANITIZERS is ON.
+if(NOTAMED_ENABLE_SANITIZERS)
     if(MSVC)
         add_compile_options(/fsanitize=address)
     else()

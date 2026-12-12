@@ -10,7 +10,7 @@
 
 #include <utility>
 
-namespace cabinet::data {
+namespace notamed::data {
 
 FileStore::FileStore(QString directory, QStringList acceptedSuffixes, qint64 maxSize)
     : m_directory(std::move(directory))
@@ -72,4 +72,4 @@ void FileStore::remove(const QString& fileName) const
     QFile::remove(pathOf(fileName));
 }
 
-} // namespace cabinet::data
+} // namespace notamed::data

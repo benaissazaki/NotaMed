@@ -4,14 +4,14 @@
 
 #include <algorithm>
 
-namespace cabinet::print {
+namespace notamed::print {
 
 namespace {
 
 class PrescriptionLayout : public PageLayout
 {
     // The context lupdate gives this class: the full name.
-    Q_DECLARE_TR_FUNCTIONS(cabinet::print::PrescriptionLayout)
+    Q_DECLARE_TR_FUNCTIONS(notamed::print::PrescriptionLayout)
 
 public:
     PrescriptionLayout(const QPaintDevice& device, const PrescriptionData& data)
@@ -109,4 +109,4 @@ DocumentFactory prescription(PrescriptionData data)
     };
 }
 
-} // namespace cabinet::print
+} // namespace notamed::print

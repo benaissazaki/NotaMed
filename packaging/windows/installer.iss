@@ -1,25 +1,25 @@
 ﻿; The Windows installer, made with Inno Setup 6 from the folder `cmake --install` fills (dist/):
 ;
-;   ISCC packaging\windows\installer.iss        -> Cabinet-Setup-<version>.exe
+;   ISCC packaging\windows\installer.iss        -> NotaMed-Setup-<version>.exe
 ;
 ; It installs for the current user, without an administrator password. Running a newer one
-; updates Cabinet. The patients' data is in %APPDATA%\cabinet: nothing here touches it.
+; updates NotaMed. The patients' data is in %APPDATA%\notamed: nothing here touches it.
 
-#define Version GetStringFileInfo(AddBackslash(SourcePath) + "..\..\dist\bin\cabinet.exe", "ProductVersion")
+#define Version GetStringFileInfo(AddBackslash(SourcePath) + "..\..\dist\bin\notamed.exe", "ProductVersion")
 
 [Setup]
-; Identifies Cabinet from one version to the next: never change it.
+; Identifies NotaMed from one version to the next: never change it.
 AppId={{7C1B8E52-3F0A-4D4E-9B67-5A2E8D1C64F3}
-AppName=Cabinet
+AppName=NotaMed
 AppVersion={#Version}
-AppVerName=Cabinet {#Version}
+AppVerName=NotaMed {#Version}
 VersionInfoVersion={#Version}
 SourceDir=..\..
 OutputDir=.
-OutputBaseFilename=Cabinet-Setup-{#Version}
+OutputBaseFilename=NotaMed-Setup-{#Version}
 SetupIconFile=resources\icons\app.ico
-UninstallDisplayIcon={app}\bin\cabinet.exe
-DefaultDirName={autopf}\Cabinet
+UninstallDisplayIcon={app}\bin\notamed.exe
+DefaultDirName={autopf}\NotaMed
 PrivilegesRequired=lowest
 ArchitecturesAllowed=x64compatible
 ArchitecturesInstallIn64BitMode=x64compatible
@@ -27,8 +27,8 @@ MinVersion=10.0.17763
 ; Nothing to choose: one page, « Installer ».
 DisableDirPage=yes
 DisableProgramGroupPage=yes
-; Asks to close Cabinet first (main.cpp holds this mutex), so that it makes its backup.
-AppMutex=CabinetRunning
+; Asks to close NotaMed first (main.cpp holds this mutex), so that it makes its backup.
+AppMutex=NotaMedRunning
 CloseApplications=no
 SolidCompression=yes
 
@@ -49,8 +49,8 @@ Type: filesandordirs; Name: "{app}\translations"
 Source: "dist\*"; DestDir: "{app}"; Flags: recursesubdirs ignoreversion
 
 [Icons]
-Name: "{autoprograms}\Cabinet"; Filename: "{app}\bin\cabinet.exe"
-Name: "{autodesktop}\Cabinet"; Filename: "{app}\bin\cabinet.exe"
+Name: "{autoprograms}\NotaMed"; Filename: "{app}\bin\notamed.exe"
+Name: "{autodesktop}\NotaMed"; Filename: "{app}\bin\notamed.exe"
 
 [Run]
-Filename: "{app}\bin\cabinet.exe"; Description: "{cm:LaunchProgram,Cabinet}"; Flags: nowait postinstall skipifsilent
+Filename: "{app}\bin\notamed.exe"; Description: "{cm:LaunchProgram,NotaMed}"; Flags: nowait postinstall skipifsilent

@@ -2,7 +2,7 @@
 
 #include <QTest>
 
-using namespace cabinet::core;
+using namespace notamed::core;
 
 class TestDecimalInput : public QObject
 {

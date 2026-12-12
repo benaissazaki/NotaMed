@@ -15,7 +15,7 @@
 #include <SQLiteCpp/Database.h>
 #include <memory>
 
-using namespace cabinet::app;
+using namespace notamed::app;
 
 class TestPrescriptionPrinter : public QObject
 {
@@ -28,7 +28,7 @@ private slots:
     void init()
     {
         m_env = std::make_unique<TestEnvironment>();
-        cabinet::core::Patient p;
+        notamed::core::Patient p;
         p.lastName = QStringLiteral("Benali");
         p.firstName = QStringLiteral("Fatima");
         p.birthDate = QDate(1950, 3, 12);
@@ -121,7 +121,7 @@ private slots:
     // Details that could not be read are never saved over with blanks.
     void neverSavesOverUnreadDetails()
     {
-        cabinet::core::Practice stored;
+        notamed::core::Practice stored;
         stored.doctorName = QStringLiteral("Dr Karim Haddad");
         m_env->services->practice().save(stored);
 

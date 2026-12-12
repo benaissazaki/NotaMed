@@ -29,7 +29,7 @@
       "inherits": "base",
       "cacheVariables": {
         "CMAKE_BUILD_TYPE": "Debug",
-        "CABINET_ENABLE_SANITIZERS": "ON"
+        "NOTAMED_ENABLE_SANITIZERS": "ON"
       }
     }
   ],

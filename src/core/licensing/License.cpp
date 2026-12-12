@@ -8,7 +8,7 @@
 #include <monocypher-ed25519.h>
 #include <monocypher.h>
 
-namespace cabinet::core {
+namespace notamed::core {
 
 namespace {
 
@@ -162,4 +162,4 @@ QString machineCode(const QByteArray& machineId, const QString& product)
     return code;
 }
 
-} // namespace cabinet::core
+} // namespace notamed::core

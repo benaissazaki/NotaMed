@@ -8,7 +8,7 @@
 
 #include <memory>
 
-using cabinet::app::SingleInstance;
+using notamed::app::SingleInstance;
 
 class TestSingleInstance : public QObject
 {
@@ -72,7 +72,7 @@ private slots:
         const QTemporaryDir dir;
         SingleInstance first(dir.filePath(QStringLiteral("new/folder")));
         QVERIFY(first.start());
-        QVERIFY(QFile::exists(dir.filePath(QStringLiteral("new/folder/cabinet.lock"))));
+        QVERIFY(QFile::exists(dir.filePath(QStringLiteral("new/folder/notamed.lock"))));
     }
 };
 

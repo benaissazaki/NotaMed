@@ -5,7 +5,7 @@
 #include <utility>
 #include <vector>
 
-namespace cabinet::data {
+namespace notamed::data {
 
 // Base of every error thrown by the data layer. SQLite exceptions never leave data/.
 // Messages go to the log, which the doctor may send for support: never put in them what a
@@ -66,4 +66,4 @@ private:
     Reason m_reason;
 };
 
-} // namespace cabinet::data
+} // namespace notamed::data

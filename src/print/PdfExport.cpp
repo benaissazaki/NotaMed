@@ -7,7 +7,7 @@
 
 #include <cmath>
 
-namespace cabinet::print {
+namespace notamed::print {
 
 namespace {
 
@@ -39,7 +39,7 @@ bool writePdf(const QString& filePath, const QString& title, const DocumentFacto
     writer.setResolution(kPdfResolution);
     writer.setPageLayout(QPageLayout(QPageSize(pageSize), QPageLayout::Portrait, {}));
     writer.setTitle(title);
-    writer.setCreator(QStringLiteral("Cabinet"));
+    writer.setCreator(QStringLiteral("NotaMed"));
     return paintDocument(writer, document);
 }
 
@@ -65,4 +65,4 @@ QList<QImage> renderPages(const DocumentFactory& document, int dpi, QPageSize::P
     return pages;
 }
 
-} // namespace cabinet::print
+} // namespace notamed::print

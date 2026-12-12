@@ -5,7 +5,7 @@
 #include <QString>
 #include <QStringList>
 
-namespace cabinet::core {
+namespace notamed::core {
 
 // Offline licence keys, signed with Ed25519. The vendor keeps the secret key and issues
 // keys with tools/license; the application holds only the public key and checks them
@@ -71,4 +71,4 @@ struct LicenseKeyPair
 // to their computer; the id itself is never shown.
 [[nodiscard]] QString machineCode(const QByteArray& machineId, const QString& product);
 
-} // namespace cabinet::core
+} // namespace notamed::core
