@@ -101,3 +101,28 @@ jobs:
         with:
           name: screenshots
           path: screenshots/
+
+  # Pushing a tag such as v1.2.0 releases that version, once everything above has passed.
+  release:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: [windows, linux]
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: Cabinet-Setup
+
+      - name: Create the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          version="${GITHUB_REF_NAME#v}"
+          setup="Cabinet-Setup-$version.exe"
+          if [ ! -f "$setup" ]; then
+            echo "The tag is $GITHUB_REF_NAME, but this built $(ls): run 'make version V=$version' first."
+            exit 1
+          fi
+          gh release create "$GITHUB_REF_NAME" "$setup" --verify-tag --title "Cabinet $version" --notes ""

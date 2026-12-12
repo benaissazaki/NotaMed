@@ -23,10 +23,17 @@ screen.
 ## Windows installer
 
 CI builds `Cabinet-Setup-<version>.exe` on every push (the `Cabinet-Setup` file of the run on
-GitHub), then installs, updates and uninstalls it. The version is the one in `CMakeLists.txt`:
-raise it for each release. On a Windows PC with Qt, MSVC and Inno Setup 6:
+GitHub), then installs, updates and uninstalls it. On a Windows PC with Qt, MSVC and Inno Setup 6:
 
     cmake --preset release
     cmake --build --preset release
     cmake --install build/release --component app --prefix C:/full/path/to/cabinet/dist
     ISCC packaging/windows/installer.iss
+
+## Releasing a version
+
+    make version V=1.2.0        # changes CMakeLists.txt: commit it, merge into master
+    git tag v1.2.0
+    git push origin master v1.2.0
+
+Once every test has passed, CI creates the GitHub release with its installer.
