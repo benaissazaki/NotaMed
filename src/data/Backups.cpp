@@ -186,8 +186,7 @@ void restoreThrough(Database& db, const QString& backupFile, const QString& imag
                     const QString& work)
 {
     if (!QDir().mkpath(QFileInfo(work).absolutePath()) || !QFile::copy(backupFile, work)) {
-        throw BackupError(BackupError::Reason::CannotWrite,
-                          "Cannot copy " + backupFile.toStdString());
+        throw BackupError(BackupError::Reason::CannotWrite, "Cannot copy the backup");
     }
     QFile::setPermissions(work, QFile::ReadOwner | QFile::WriteOwner);
 
@@ -271,7 +270,7 @@ void pruneBackups(const QString& folder, const QDate& today, const Retention& re
 BackupInfo inspectBackup(const QString& filePath)
 {
     if (!QFileInfo(filePath).isFile()) {
-        throw BackupError(BackupError::Reason::NotABackup, "No file " + filePath.toStdString());
+        throw BackupError(BackupError::Reason::NotABackup, "No such file");
     }
     try {
         SQLite::Database db(filePath.toStdString(), SQLite::OPEN_READONLY);
@@ -285,7 +284,7 @@ void restoreBackup(Database& db, const QString& backupFile, const QString& image
                    const QString& workDir)
 {
     if (!QFileInfo(backupFile).isFile()) {
-        throw BackupError(BackupError::Reason::NotABackup, "No file " + backupFile.toStdString());
+        throw BackupError(BackupError::Reason::NotABackup, "No such file");
     }
     // The backup itself is never changed: the work is done on a copy, removed in any case.
     const QString work = QDir(workDir).filePath(QStringLiteral("restore.part"));

@@ -5,8 +5,8 @@ import Cabinet.Theme
 import Cabinet.Components
 import Cabinet.App
 
-// Preferences, in tabs (Ctrl+Tab switches): prescriptions, backups, and the licence when
-// licensing is on. Everything is saved as it is changed.
+// Preferences, in tabs (Ctrl+Tab switches): prescriptions, backups, the licence when
+// licensing is on, and support. Everything is saved as it is changed.
 Page {
     id: page
 
@@ -17,7 +17,8 @@ Page {
         { text: qsTr("Prescriptions"), value: "prescriptions", font: Theme.font.label },
         { text: qsTr("Backups"), value: "backups", font: Theme.font.label }
     ].concat(AppServices.license.enabled
-             ? [{ text: qsTr("Licence"), value: "licence", font: Theme.font.label }] : [])
+             ? [{ text: qsTr("Licence"), value: "licence", font: Theme.font.label }] : [],
+             [{ text: qsTr("Support"), value: "support", font: Theme.font.label }])
 
     // Shows the next tab (`step` 1) or the previous one (-1), going round.
     function showNextTab(step) {
@@ -76,6 +77,7 @@ Page {
                 Layout.fillWidth: true
                 sourceComponent: page.tab === "backups" ? backupsTab
                                : page.tab === "licence" ? licenceTab
+                               : page.tab === "support" ? supportTab
                                : prescriptionsTab
             }
 
@@ -91,6 +93,11 @@ Page {
     Component {
         id: backupsTab
         SettingsBackupsTab {}
+    }
+
+    Component {
+        id: supportTab
+        SettingsSupportTab {}
     }
 
     Component {

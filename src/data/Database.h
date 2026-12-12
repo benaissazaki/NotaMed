@@ -6,6 +6,16 @@
 
 namespace cabinet::data {
 
+// How a database is doing, for support.
+struct DatabaseState
+{
+    QString problem; // what is damaged; empty when intact, and then:
+    int version = 0; // its last migration
+    int patients = 0;
+    int consultations = 0;
+    int medications = 0;
+};
+
 // Owns one SQLite connection, configured for the application.
 //
 // A connection must only be used from the thread that created it.
@@ -29,6 +39,9 @@ public:
     // Replaces the whole database with the one in filePath, in one step: on any failure it
     // stays as it was. Nothing else may be using the database meanwhile.
     void restoreFrom(const QString& filePath);
+
+    // Reads the whole database through. Never throws.
+    [[nodiscard]] DatabaseState state();
 
     // Location of the database file in the user's application data directory.
     // Requires QCoreApplication's organization/application names to be set.

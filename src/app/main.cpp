@@ -5,7 +5,6 @@
 #include "data/FileStore.h"
 #include "data/Migrator.h"
 
-#include <QDir>
 #include <QGuiApplication>
 #include <QIcon>
 #include <QQmlApplicationEngine>
@@ -88,7 +87,7 @@ int main(int argc, char* argv[])
     QObject::connect(&app, &QCoreApplication::aboutToQuit, &instance,
                      &cabinet::app::SingleInstance::stop);
 
-    const cabinet::app::LogFile log(QDir(dataDirectory).filePath(QStringLiteral("cabinet.log")));
+    const cabinet::app::LogFile log(cabinet::app::LogFile::pathIn(dataDirectory));
     qInfo("Cabinet %s started on %s", CABINET_VERSION, qPrintable(QSysInfo::prettyProductName()));
 
     QQuickStyle::setStyle(QStringLiteral("Cabinet.Style"));

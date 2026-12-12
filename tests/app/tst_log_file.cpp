@@ -45,6 +45,20 @@ $)"));
         QVERIFY2(expected.match(read(path())).hasMatch(), qPrintable(read(path())));
     }
 
+    void givesTheLastLines()
+    {
+        QCOMPARE(LogFile::lastLines(path(), 2), QStringList());
+        const LogFile log(path());
+        for (const char* message : {"one", "two", "three"}) {
+            qInfo("%s", message);
+        }
+        const QStringList last = LogFile::lastLines(path(), 2);
+        QCOMPARE(last.size(), 2);
+        QVERIFY(last.at(0).endsWith(QStringLiteral("two")));
+        QVERIFY(last.at(1).endsWith(QStringLiteral("three")));
+        QCOMPARE(LogFile::lastLines(path(), 10).size(), 3);
+    }
+
     void staysSmall()
     {
         for (const char* content : {"older", "old"}) {

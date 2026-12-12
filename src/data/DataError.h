@@ -8,6 +8,8 @@
 namespace cabinet::data {
 
 // Base of every error thrown by the data layer. SQLite exceptions never leave data/.
+// Messages go to the log, which the doctor may send for support: never put in them what a
+// patient's file holds, nor the name of a file the user chose.
 class DataError : public std::runtime_error
 {
 public:

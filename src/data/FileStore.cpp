@@ -29,7 +29,7 @@ QString FileStore::add(const QString& sourcePath) const
     using Reason = FileStoreError::Reason;
     const QFileInfo source(sourcePath);
     if (!source.isFile() || !source.isReadable()) {
-        throw FileStoreError(Reason::Unreadable, "Cannot read " + sourcePath.toStdString());
+        throw FileStoreError(Reason::Unreadable, "Cannot read the chosen file");
     }
     const QString suffix = source.suffix().toLower();
     if (!m_acceptedSuffixes.contains(suffix)) {
@@ -37,7 +37,7 @@ QString FileStore::add(const QString& sourcePath) const
                              "Unsupported file type: " + suffix.toStdString());
     }
     if (source.size() > m_maxSize) {
-        throw FileStoreError(Reason::TooLarge, "File too large: " + sourcePath.toStdString());
+        throw FileStoreError(Reason::TooLarge, "The chosen file is too large");
     }
 
     QDir dir(m_directory);

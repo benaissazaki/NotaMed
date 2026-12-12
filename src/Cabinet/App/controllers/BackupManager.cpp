@@ -139,7 +139,7 @@ QVariantMap BackupManager::preview(const QUrl& file) const
                       tr("The current data will be replaced. A copy of it is kept first, in the "
                          "backup folder."));
     } catch (const data::BackupError& e) {
-        qWarning("Cannot restore %s: %s", qPrintable(file.toLocalFile()), e.what());
+        qWarning("Cannot restore the chosen file: %s", e.what());
         return result(false, refusal(e));
     }
 }
@@ -183,7 +183,7 @@ QVariantMap BackupManager::restore(const QUrl& file)
                                      info.createdAt.toString(QStringLiteral("HH:mm")),
                                      QFileInfo(copy).completeBaseName()));
     } catch (const data::BackupError& e) {
-        qWarning("Cannot restore %s: %s", qPrintable(path), e.what());
+        qWarning("Cannot restore the chosen file: %s", e.what());
         return result(false, refusal(e));
     }
 }

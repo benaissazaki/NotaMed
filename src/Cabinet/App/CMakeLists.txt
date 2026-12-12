@@ -6,6 +6,7 @@ qt_add_qml_module(cabinet_appmodule
     QML_FILES
         Main.qml
         StartupError.qml
+        SupportReportPanel.qml
         pages/AppShell.qml
         pages/ConsultationEditor.qml
         pages/ConsultationLine.qml
@@ -23,6 +24,7 @@ qt_add_qml_module(cabinet_appmodule
         pages/SettingsPage.qml
         pages/SettingsBackupsTab.qml
         pages/SettingsPrescriptionsTab.qml
+        pages/SettingsSupportTab.qml
         pages/Sidebar.qml
         pages/WelcomePage.qml
     SOURCES
@@ -56,6 +58,8 @@ qt_add_qml_module(cabinet_appmodule
         controllers/PracticeController.cpp
         controllers/PrescriptionPrinter.h
         controllers/PrescriptionPrinter.cpp
+        controllers/SupportReport.h
+        controllers/SupportReport.cpp
         models/ConsultationLinesModel.h
         models/ConsultationLinesModel.cpp
         models/ConsultationListModel.h

@@ -44,3 +44,7 @@ cabinet_add_test(tst_single_instance
 cabinet_add_test(tst_log_file
     SOURCES tst_log_file.cpp
     LIBS cabinet_appmodule ${cabinet_qml_plugins})
+
+cabinet_add_test(tst_support_report
+    SOURCES tst_support_report.cpp TestEnvironment.h
+    LIBS cabinet_appmodule ${cabinet_qml_plugins})

@@ -3,6 +3,7 @@
 #include "PatientFormController.h"
 #include "PatientListModel.h"
 #include "PrescriptionPrinter.h"
+#include "SupportReport.h"
 #include "TestEnvironment.h"
 #include "core/licensing/License.h"
 #include "data/Backups.h"
@@ -254,7 +255,19 @@ private slots:
         setDark(false);
         QTest::keyClick(window(), Qt::Key_Tab, Qt::ControlModifier);
         QTest::qWait(200);
+        QCOMPARE(settings->property("tab").toString(), QStringLiteral("support"));
+        QVERIFY(findPage("SettingsSupportTab"));
+        auto* report =
+            findPage("SettingsSupportTab")
+                ->findChild<cabinet::app::SupportReport*>(QStringLiteral("supportReport"));
+        QVERIFY(report);
+        QVERIFY(report->createIn(m_env->filesDir.path())); // not on the real desktop
+        QTest::qWait(200);
+        screenshot(language + QStringLiteral("-4-settings-support"));
+        QTest::keyClick(window(), Qt::Key_Tab, Qt::ControlModifier);
+        QTest::qWait(200);
         QCOMPARE(settings->property("tab").toString(), QStringLiteral("prescriptions"));
+        QTest::keyClick(window(), Qt::Key_Backtab, Qt::ControlModifier | Qt::ShiftModifier);
         QTest::keyClick(window(), Qt::Key_Backtab, Qt::ControlModifier | Qt::ShiftModifier);
         QTest::qWait(200);
         QCOMPARE(settings->property("tab").toString(), QStringLiteral("backups"));
@@ -977,6 +990,11 @@ private slots:
         m_engine->loadFromModule("Cabinet.App", "StartupError");
         QVERIFY(window());
         QVERIFY(QTest::qWaitForWindowExposed(window()));
+        QTest::qWait(200);
+        auto* report =
+            window()->findChild<cabinet::app::SupportReport*>(QStringLiteral("supportReport"));
+        QVERIFY(report);
+        QVERIFY(report->createIn(m_env->filesDir.path())); // not on the real desktop
         QTest::qWait(200);
         screenshot(QStringLiteral("fr-cannot-start-") +
                    QString::fromLatin1(QTest::currentDataTag()));

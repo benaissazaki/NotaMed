@@ -106,6 +106,14 @@ Dependencies only point left.
 - Data and settings live under the technical name (`cabinet`); the display name can change
   without moving data.
 
+## Support
+
+- `LogFile` keeps starts, closes and every `qWarning` in `cabinet.log`, in the data folder.
+- `SupportReport` (Settings → Support, and the window shown when the database cannot be
+  opened) writes a text file on the desktop for the doctor to send: versions, licence,
+  database, backups, printers and the end of the log. Never log what a patient's file holds,
+  nor the name of a file the user chose: it would end up there.
+
 ## Licensing (optional)
 
 - With `CABINET_ENABLE_LICENSING=ON` the app requires a licence key, checked offline: an

@@ -1,6 +1,9 @@
 #include "LogFile.h"
 
 #include <QDateTime>
+#include <QDir>
+
+#include <algorithm>
 
 namespace cabinet::app {
 
@@ -40,6 +43,21 @@ LogFile::~LogFile()
 {
     qInstallMessageHandler(s_console);
     s_log = nullptr;
+}
+
+QString LogFile::pathIn(const QString& dataDirectory)
+{
+    return QDir(dataDirectory).filePath(QStringLiteral("cabinet.log"));
+}
+
+QStringList LogFile::lastLines(const QString& filePath, int count)
+{
+    QFile file(filePath);
+    if (!file.open(QIODevice::ReadOnly)) {
+        return {};
+    }
+    const QStringList lines = QString::fromUtf8(file.readAll()).split(u'\n', Qt::SkipEmptyParts);
+    return lines.mid(std::max<qsizetype>(lines.size() - count, 0));
 }
 
 void LogFile::handle(QtMsgType type, const QMessageLogContext& context, const QString& message)

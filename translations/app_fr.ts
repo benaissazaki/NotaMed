@@ -1075,12 +1075,17 @@
         <translation>Sauvegardes</translation>
     </message>
     <message>
-        <location filename="../src/Cabinet/App/pages/SettingsPage.qml" line="58"/>
+        <location filename="../src/Cabinet/App/pages/SettingsPage.qml" line="21"/>
+        <source>Support</source>
+        <translation>Assistance</translation>
+    </message>
+    <message>
+        <location filename="../src/Cabinet/App/pages/SettingsPage.qml" line="59"/>
         <source>Settings</source>
         <translation>Réglages</translation>
     </message>
     <message>
-        <location filename="../src/Cabinet/App/pages/SettingsPage.qml" line="69"/>
+        <location filename="../src/Cabinet/App/pages/SettingsPage.qml" line="70"/>
         <source>Shortcut: Ctrl+Tab</source>
         <translation>Raccourci&#xa0;: Ctrl+Tab</translation>
     </message>
@@ -1194,31 +1199,57 @@
     </message>
 </context>
 <context>
+    <name>SettingsSupportTab</name>
+    <message>
+        <location filename="../src/Cabinet/App/pages/SettingsSupportTab.qml" line="21"/>
+        <source>If something is wrong, create a report and send it to the person who gave you Cabinet. It describes this computer and the latest errors. It holds nothing about your patients.</source>
+        <translation>En cas de problème, créez un rapport et envoyez-le à la personne qui vous a fourni Cabinet. Il décrit cet ordinateur et les dernières erreurs. Il ne contient rien sur vos patients.</translation>
+    </message>
+</context>
+<context>
     <name>StartupError</name>
     <message>
-        <location filename="../src/Cabinet/App/StartupError.qml" line="38"/>
+        <location filename="../src/Cabinet/App/StartupError.qml" line="41"/>
         <source>Cabinet cannot open</source>
         <translation>Cabinet ne peut pas s’ouvrir</translation>
     </message>
     <message>
-        <location filename="../src/Cabinet/App/StartupError.qml" line="47"/>
+        <location filename="../src/Cabinet/App/StartupError.qml" line="50"/>
         <source>Your data was last used with a newer version of Cabinet. Install the latest version, then open Cabinet again.</source>
         <translation>Vos données ont été utilisées avec une version plus récente de Cabinet. Installez la dernière version, puis rouvrez Cabinet.</translation>
     </message>
     <message>
-        <location filename="../src/Cabinet/App/StartupError.qml" line="48"/>
+        <location filename="../src/Cabinet/App/StartupError.qml" line="51"/>
         <source>Your data could not be read. Restart the computer, then open Cabinet again.</source>
         <translation>Vos données n’ont pas pu être lues. Redémarrez l’ordinateur, puis rouvrez Cabinet.</translation>
     </message>
     <message>
-        <location filename="../src/Cabinet/App/StartupError.qml" line="56"/>
-        <source>Cabinet has deleted nothing. If this message comes back, contact the person who gave you Cabinet, with a photo of this window.</source>
-        <translation>Cabinet n’a rien effacé. Si ce message revient, contactez la personne qui vous a fourni Cabinet, avec une photo de cette fenêtre.</translation>
+        <location filename="../src/Cabinet/App/StartupError.qml" line="59"/>
+        <source>Cabinet has deleted nothing. If this message comes back, contact the person who gave you Cabinet, with a report.</source>
+        <translation>Cabinet n’a rien effacé. Si ce message revient, créez un rapport et envoyez-le à la personne qui vous a fourni Cabinet.</translation>
     </message>
     <message>
-        <location filename="../src/Cabinet/App/StartupError.qml" line="72"/>
+        <location filename="../src/Cabinet/App/StartupError.qml" line="81"/>
         <source>Close</source>
         <translation>Fermer</translation>
+    </message>
+</context>
+<context>
+    <name>SupportReportPanel</name>
+    <message>
+        <location filename="../src/Cabinet/App/SupportReportPanel.qml" line="19"/>
+        <source>Create a report</source>
+        <translation>Créer un rapport</translation>
+    </message>
+    <message>
+        <location filename="../src/Cabinet/App/SupportReportPanel.qml" line="27"/>
+        <source>The report is on the desktop: « %1 ».</source>
+        <translation>Le rapport est sur le bureau&#xa0;: «&#xa0;%1&#xa0;».</translation>
+    </message>
+    <message>
+        <location filename="../src/Cabinet/App/SupportReportPanel.qml" line="36"/>
+        <source>Read the report</source>
+        <translation>Lire le rapport</translation>
     </message>
 </context>
 <context>
@@ -1543,6 +1574,150 @@
         <location filename="../src/Cabinet/App/models/RecentConsultationsModel.cpp" line="19"/>
         <source>Yesterday</source>
         <translation>Hier</translation>
+    </message>
+</context>
+<context>
+    <name>cabinet::app::SupportReport</name>
+    <message>
+        <location filename="../src/Cabinet/App/controllers/SupportReport.cpp" line="82"/>
+        <source>The report could not be written to the desktop.</source>
+        <translation>Le rapport n’a pas pu être écrit sur le bureau.</translation>
+    </message>
+    <message>
+        <location filename="../src/Cabinet/App/controllers/SupportReport.cpp" line="90"/>
+        <source>Cabinet report, %1</source>
+        <translation>Rapport Cabinet du %1</translation>
+    </message>
+    <message>
+        <location filename="../src/Cabinet/App/controllers/SupportReport.cpp" line="104"/>
+        <source>Version: %1</source>
+        <translation>Version&#xa0;: %1</translation>
+    </message>
+    <message>
+        <location filename="../src/Cabinet/App/controllers/SupportReport.cpp" line="105"/>
+        <source>System: %1 (%2)</source>
+        <translation>Système&#xa0;: %1 (%2)</translation>
+    </message>
+    <message>
+        <location filename="../src/Cabinet/App/controllers/SupportReport.cpp" line="107"/>
+        <source>Memory: %1</source>
+        <translation>Mémoire&#xa0;: %1</translation>
+    </message>
+    <message>
+        <location filename="../src/Cabinet/App/controllers/SupportReport.cpp" line="111"/>
+        <source>Screen: %1 × %2, scale %3%</source>
+        <translation>Écran&#xa0;: %1 × %2, échelle %3&#xa0;%</translation>
+    </message>
+    <message>
+        <location filename="../src/Cabinet/App/controllers/SupportReport.cpp" line="132"/>
+        <source>valid until %1</source>
+        <translation>valable jusqu’au %1</translation>
+    </message>
+    <message>
+        <location filename="../src/Cabinet/App/controllers/SupportReport.cpp" line="133"/>
+        <source>valid, no end date</source>
+        <translation>valable, sans date de fin</translation>
+    </message>
+    <message>
+        <location filename="../src/Cabinet/App/controllers/SupportReport.cpp" line="135"/>
+        <source>Licence: %1 (%2)</source>
+        <translation>Licence&#xa0;: %1 (%2)</translation>
+    </message>
+    <message>
+        <location filename="../src/Cabinet/App/controllers/SupportReport.cpp" line="136"/>
+        <source>This computer&apos;s code: %1</source>
+        <translation>Code de cet ordinateur&#xa0;: %1</translation>
+    </message>
+    <message>
+        <location filename="../src/Cabinet/App/controllers/SupportReport.cpp" line="143"/>
+        <source>Data folder: %1</source>
+        <translation>Dossier des données&#xa0;: %1</translation>
+    </message>
+    <message>
+        <location filename="../src/Cabinet/App/controllers/SupportReport.cpp" line="144"/>
+        <location filename="../src/Cabinet/App/controllers/SupportReport.cpp" line="168"/>
+        <source>Free space there: %1</source>
+        <translation>Espace libre à cet endroit&#xa0;: %1</translation>
+    </message>
+    <message>
+        <location filename="../src/Cabinet/App/controllers/SupportReport.cpp" line="145"/>
+        <source>Database size: %1</source>
+        <translation>Taille de la base&#xa0;: %1</translation>
+    </message>
+    <message>
+        <location filename="../src/Cabinet/App/controllers/SupportReport.cpp" line="151"/>
+        <source>Database: cannot be opened</source>
+        <translation>Base&#xa0;: impossible à ouvrir</translation>
+    </message>
+    <message>
+        <location filename="../src/Cabinet/App/controllers/SupportReport.cpp" line="155"/>
+        <source>Database: damaged (%1)</source>
+        <translation>Base&#xa0;: endommagée (%1)</translation>
+    </message>
+    <message>
+        <location filename="../src/Cabinet/App/controllers/SupportReport.cpp" line="157"/>
+        <source>Database: intact, version %1</source>
+        <translation>Base&#xa0;: intacte, version %1</translation>
+    </message>
+    <message>
+        <location filename="../src/Cabinet/App/controllers/SupportReport.cpp" line="158"/>
+        <source>Patients: %1</source>
+        <translation>Patients&#xa0;: %1</translation>
+    </message>
+    <message>
+        <location filename="../src/Cabinet/App/controllers/SupportReport.cpp" line="159"/>
+        <source>Consultations: %1</source>
+        <translation>Consultations&#xa0;: %1</translation>
+    </message>
+    <message>
+        <location filename="../src/Cabinet/App/controllers/SupportReport.cpp" line="160"/>
+        <source>Medications: %1</source>
+        <translation>Médicaments&#xa0;: %1</translation>
+    </message>
+    <message>
+        <location filename="../src/Cabinet/App/controllers/SupportReport.cpp" line="166"/>
+        <source>Backup folder: %1</source>
+        <translation>Dossier des sauvegardes&#xa0;: %1</translation>
+    </message>
+    <message>
+        <location filename="../src/Cabinet/App/controllers/SupportReport.cpp" line="169"/>
+        <source>Daily backups there: %1</source>
+        <translation>Sauvegardes dans ce dossier&#xa0;: %1</translation>
+    </message>
+    <message>
+        <location filename="../src/Cabinet/App/controllers/SupportReport.cpp" line="171"/>
+        <source>This folder cannot be found.</source>
+        <translation>Ce dossier est introuvable.</translation>
+    </message>
+    <message>
+        <location filename="../src/Cabinet/App/controllers/SupportReport.cpp" line="186"/>
+        <source>Printers: none</source>
+        <translation>Imprimantes&#xa0;: aucune</translation>
+    </message>
+    <message>
+        <location filename="../src/Cabinet/App/controllers/SupportReport.cpp" line="190"/>
+        <source>Printers: %1</source>
+        <translation>Imprimantes&#xa0;: %1</translation>
+    </message>
+    <message>
+        <location filename="../src/Cabinet/App/controllers/SupportReport.cpp" line="191"/>
+        <source>Default printer: %1</source>
+        <translation>Imprimante par défaut&#xa0;: %1</translation>
+    </message>
+    <message>
+        <location filename="../src/Cabinet/App/controllers/SupportReport.cpp" line="191"/>
+        <source>none</source>
+        <translation>aucune</translation>
+    </message>
+    <message>
+        <location filename="../src/Cabinet/App/controllers/SupportReport.cpp" line="192"/>
+        <source>Prescriptions: %1, on %2 paper</source>
+        <translation>Ordonnances&#xa0;: %1, papier %2</translation>
+    </message>
+    <message>
+        <location filename="../src/Cabinet/App/controllers/SupportReport.cpp" line="198"/>
+        <source>Latest messages:</source>
+        <translation>Derniers messages&#xa0;:</translation>
     </message>
 </context>
 <context>

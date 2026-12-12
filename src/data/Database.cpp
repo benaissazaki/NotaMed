@@ -30,6 +30,25 @@ void Database::restoreFrom(const QString& filePath)
     m_db.backup(filePath.toStdString().c_str(), SQLite::Database::Load);
 }
 
+DatabaseState Database::state()
+{
+    DatabaseState state;
+    try {
+        const std::string check = m_db.execAndGet("PRAGMA quick_check(1)").getString();
+        if (check != "ok") {
+            state.problem = QString::fromStdString(check);
+            return state;
+        }
+        state.version = m_db.execAndGet("PRAGMA user_version").getInt();
+        state.patients = m_db.execAndGet("SELECT count(*) FROM patient").getInt();
+        state.consultations = m_db.execAndGet("SELECT count(*) FROM consultation").getInt();
+        state.medications = m_db.execAndGet("SELECT count(*) FROM medication").getInt();
+    } catch (const SQLite::Exception& e) {
+        state.problem = QString::fromUtf8(e.what());
+    }
+    return state;
+}
+
 QString Database::defaultFilePath()
 {
     const QString dir = QStandardPaths::writableLocation(QStandardPaths::AppDataLocation);

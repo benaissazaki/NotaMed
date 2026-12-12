@@ -3,6 +3,7 @@
 #include <QFile>
 #include <QMutex>
 #include <QString>
+#include <QStringList>
 
 namespace cabinet::app {
 
@@ -18,6 +19,11 @@ public:
 
     explicit LogFile(const QString& filePath);
     ~LogFile();
+
+    // The log of the data in `dataDirectory`.
+    [[nodiscard]] static QString pathIn(const QString& dataDirectory);
+    // The last `count` lines of the log in `filePath`, none if it cannot be read.
+    [[nodiscard]] static QStringList lastLines(const QString& filePath, int count);
 
     LogFile(const LogFile&) = delete;
     LogFile& operator=(const LogFile&) = delete;

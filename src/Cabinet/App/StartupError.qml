@@ -17,14 +17,19 @@ ApplicationWindow {
     required property string details
 
     width: 620
-    height: 360
+    height: 460
     minimumWidth: 620
-    minimumHeight: 360
+    minimumHeight: 460
     visible: true
     title: Theme.brand.name
     color: Theme.color.background
     font: Theme.font.body
     locale: LanguageManager.locale
+
+    palette.button: Theme.color.surface
+    palette.buttonText: Theme.color.ink
+    palette.highlight: Theme.color.primary
+    palette.highlightedText: Theme.color.primaryInk
 
     ColumnLayout {
         anchors.fill: parent
@@ -51,7 +56,7 @@ ApplicationWindow {
 
         Text {
             Layout.fillWidth: true
-            text: qsTr("Cabinet has deleted nothing. If this message comes back, contact the person who gave you Cabinet, with a photo of this window.")
+            text: qsTr("Cabinet has deleted nothing. If this message comes back, contact the person who gave you Cabinet, with a report.")
             font: Theme.font.body
             color: Theme.color.ink
             wrapMode: Text.Wrap
@@ -63,6 +68,10 @@ ApplicationWindow {
             font: Theme.font.labelSmall
             color: Theme.color.inkMuted
             wrapMode: Text.Wrap
+        }
+
+        SupportReportPanel {
+            Layout.fillWidth: true
         }
 
         Item { Layout.fillHeight: true }
