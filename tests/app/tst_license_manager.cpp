@@ -90,7 +90,8 @@ private slots:
         QVERIFY(m->hasFeature(QStringLiteral("agenda")));
         QVERIFY(!m->hasFeature(QStringLiteral("billing")));
         QVERIFY(canWrite());
-#ifndef Q_OS_WIN // there, the user's data folder is already private
+#ifndef Q_OS_WIN
+        // (On Windows, the user's data folder is already private.)
         QVERIFY(!QFile(m_files.filePath("license.key")).permissions().testFlag(QFile::ReadOther));
 #endif
 

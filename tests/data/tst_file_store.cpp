@@ -34,7 +34,8 @@ private slots:
         QVERIFY(name.endsWith(QStringLiteral(".pdf")));
         QVERIFY(QFile::exists(store.pathOf(name)));
         QVERIFY(QFile::exists(source)); // copied, not moved
-#ifndef Q_OS_WIN // there, the user's data folder is already private
+#ifndef Q_OS_WIN
+        // (On Windows, the user's data folder is already private.)
         QVERIFY(QFile(store.directory()).permissions().testFlag(QFile::ExeOwner));
         QVERIFY(!QFile(store.directory()).permissions().testFlag(QFile::ReadOther));
 #endif

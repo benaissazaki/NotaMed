@@ -459,9 +459,9 @@ private slots:
     {
         const QString logo = QDir(m_imagesDir).filePath(QStringLiteral("logo.png"));
         touch(logo, "PNG data");
-        QVERIFY(QFile::setPermissions(logo, QFileDevice::Permissions()));
+        QFile::setPermissions(logo, QFileDevice::Permissions());
         if (QFile(logo).open(QIODevice::ReadOnly)) {
-            QSKIP("Files stay readable here (running as root?)");
+            QSKIP("Files stay readable here (Windows, or running as root)");
         }
         const QString backup = path("unreadable.cabinet");
         QVERIFY_THROWS_EXCEPTION(data::BackupError,
