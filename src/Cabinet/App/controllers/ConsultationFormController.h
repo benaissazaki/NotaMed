@@ -69,6 +69,8 @@ signals:
 
 private:
     void show(const core::Consultation& consultation);
+    // After a save: the fields keep their text and cursor, as the user may go on typing.
+    void showSaved(const core::Consultation& stored);
     void setErrors(const QVariantMap& errors);
     [[nodiscard]] core::Consultation current() const;
 

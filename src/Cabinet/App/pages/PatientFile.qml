@@ -144,13 +144,16 @@ ColumnLayout {
                 }
                 // The one way out, as Esc: from a consultation to the list, else from the file.
                 Button {
+                    objectName: "wayOut"
                     text: root.showingConsultation ? qsTr("Back to consultations") : qsTr("Close")
                     flat: true
                     onClicked: {
-                        if (root.showingConsultation)
+                        if (root.showingConsultation) {
+                            shield.start() // this button closes the file next
                             root.closeConsultation()
-                        else
+                        } else {
                             root.closeRequested()
+                        }
                     }
                     ToolTip.visible: hovered
                     ToolTip.delay: 600
@@ -204,6 +207,11 @@ ColumnLayout {
                     sourceComponent: saveButton
                 }
             }
+        }
+
+        ClickShield {
+            id: shield
+            anchors.fill: parent
         }
 
         Rectangle {

@@ -11,6 +11,7 @@ qt_add_qml_module(cabinet_components
         BrandMark.qml
         Card.qml
         Chip.qml
+        ClickShield.qml
         ConfirmDialog.qml
         CurrencyLabel.qml
         DateField.qml

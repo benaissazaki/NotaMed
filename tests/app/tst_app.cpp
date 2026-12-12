@@ -71,6 +71,14 @@ private:
         return nullptr;
     }
 
+    // Presses twice at once, as a double-click does.
+    void doubleClick(const QPoint& at)
+    {
+        QTest::mouseClick(window(), Qt::LeftButton, {}, at);
+        QTest::mouseClick(window(), Qt::LeftButton, {}, at, 50);
+        QTest::qWait(450); // past the double-click interval: clicks count again
+    }
+
     // Clicks the visible button reading `text`.
     void clickButton(const QString& text)
     {
@@ -124,7 +132,7 @@ private:
     void openSection(const QString& key)
     {
         QVERIFY(QMetaObject::invokeMethod(findPage("AppShell"), "navigate", Q_ARG(QVariant, key)));
-        QTest::qWait(300);
+        QTest::qWait(450); // past the double-click interval: clicks count again
     }
 
     void setLanguage(const QString& code)
@@ -298,14 +306,13 @@ private slots:
         QCOMPARE(findPage("PatientsPage")->property("selectedId").toString(), amine);
         QVERIFY(findPage("PatientConsultations"));
 
-        // A click on the first one.
+        // A click on it. Doubled, it does not reach the patients' list, where another patient
+        // comes under the pointer.
         openSection(QStringLiteral("home"));
-        QQuickItem* row = findItem(QStringLiteral("recentConsultation"));
+        const QQuickItem* row = findItem(QStringLiteral("recentConsultation"));
         QVERIFY(row);
-        QTest::mouseClick(window(), Qt::LeftButton, {},
-                          row->mapToScene(row->boundingRect().center()).toPoint());
-        QTest::qWait(300);
-        QCOMPARE(findPage("PatientsPage")->property("selectedId").toString(), fatima);
+        doubleClick(row->mapToScene(QPointF(30, 1.5 * row->height())).toPoint()); // the second
+        QCOMPARE(findPage("PatientsPage")->property("selectedId").toString(), amine);
 
         // « Nouveau patient » and Ctrl+N.
         openSection(QStringLiteral("home"));
@@ -795,8 +802,37 @@ private slots:
         QVERIFY(!dialog->property("visible").toBool());
         screenshot(QStringLiteral("fr-17-consultation-no-medication"));
 
-        // Left unchanged, the way out goes back to the list without asking.
-        clickButton(QStringLiteral("Retour aux consultations"));
+        // Saved while typing: the text goes on where it was, in the fields and the lines.
+        QVERIFY(QMetaObject::invokeMethod(file, "openConsultation", Q_ARG(QVariant, QString())));
+        QTest::qWait(300);
+        type("fatigue ");
+        QTest::keyClick(window(), Qt::Key_S, Qt::ControlModifier);
+        type("generale");
+        QCOMPARE(consultationForm->property("symptoms").toString(),
+                 QStringLiteral("fatigue generale"));
+        QTest::keyClick(window(), Qt::Key_Tab);
+        QTest::keyClick(window(), Qt::Key_Tab);
+        type("Spasfon");
+        QTest::keyClick(window(), Qt::Key_Return);
+        type("2");
+        QTest::keyClick(window(), Qt::Key_S, Qt::ControlModifier);
+        type(" par jour");
+        QTest::keyClick(window(), Qt::Key_S, Qt::ControlModifier);
+        QTest::qWait(100);
+        QVERIFY(!shell->property("hasUnsavedChanges").toBool());
+        const auto typed = m_env->services->consultations().findById(
+            QUuid::fromString(consultationForm->consultationId()));
+        QVERIFY(typed.has_value());
+        QCOMPARE(typed->symptoms, QStringLiteral("fatigue generale"));
+        QCOMPARE(typed->lines.size(), std::size_t(1));
+        QCOMPARE(typed->lines.front().quantity, QStringLiteral("2 par jour"));
+
+        // Left unchanged, the way out goes back to the list without asking. Doubled, it does
+        // not close the patient's file too.
+        const QQuickItem* wayOut = findItem(QStringLiteral("wayOut"));
+        QVERIFY(wayOut);
+        doubleClick(
+            wayOut->mapToScene(QPointF(wayOut->width() - 30, wayOut->height() / 2)).toPoint());
         QVERIFY(!file->property("consultationOpen").toBool());
         QVERIFY(page->property("showingDetail").toBool());
 

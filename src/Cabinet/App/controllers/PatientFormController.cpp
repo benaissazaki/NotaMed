@@ -60,7 +60,8 @@ bool PatientFormController::modified() const
 {
     // Compares the text as typed, so a half-typed date counts as a change.
     return m_lastName != m_original.lastName || m_firstName != m_original.firstName ||
-           m_birthDate != formDate(m_original.birthDate) || m_address != m_original.address ||
+           m_birthDate != formDate(m_original.birthDate) ||
+           m_address.trimmed() != m_original.address || // as it would be stored
            m_phone != m_original.phone || m_insertionDate != formDate(m_original.insertionDate);
 }
 
@@ -111,7 +112,7 @@ bool PatientFormController::save()
         auto& repository = AppServices::instance()->patients();
         const Patient stored =
             isNew() ? repository.create(current()) : repository.update(current());
-        show(stored);
+        showSaved(stored);
         AppServices::instance()->notifyPatientsChanged();
         emit saved(patientId());
         return true;
@@ -158,12 +159,17 @@ void PatientFormController::clearError(const QString& field)
 
 void PatientFormController::show(const Patient& patient)
 {
+    m_address = patient.address;
+    showSaved(patient);
+}
+
+void PatientFormController::showSaved(const Patient& patient)
+{
     m_original = patient;
     m_id = patient.id;
     m_lastName = patient.lastName;
     m_firstName = patient.firstName;
     m_birthDate = formDate(patient.birthDate);
-    m_address = patient.address;
     m_phone = patient.phone;
     m_insertionDate = formDate(patient.insertionDate);
     setErrors({});

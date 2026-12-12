@@ -76,6 +76,17 @@ private slots:
         QVERIFY(other.age() >= 76);
     }
 
+    void savingKeepsTheAddressBeingTyped()
+    {
+        PatientFormController form;
+        form.setProperty("lastName", QStringLiteral("Benali"));
+        form.setProperty("firstName", QStringLiteral("Fatima"));
+        form.setProperty("address", QStringLiteral("12 rue "));
+        QVERIFY(form.save());
+        QVERIFY(!form.modified());
+        QCOMPARE(form.property("address").toString(), QStringLiteral("12 rue "));
+    }
+
     void reportsErrorsPerField()
     {
         PatientFormController form;

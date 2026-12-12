@@ -38,6 +38,9 @@ public:
     // Some line names a medication that is not in the list yet.
     [[nodiscard]] bool hasNewMedications() const;
     void setLines(const std::vector<core::ConsultationLine>& lines);
+    // After a save that stored `saved`: shows each medication's name as stored. The lines
+    // stay in place, with what is being typed.
+    void markSaved(const std::vector<core::ConsultationLine>& saved);
     void append();
     void remove(int row);
     void setMedicationName(int row, const QString& name);

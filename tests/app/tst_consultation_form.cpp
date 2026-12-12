@@ -85,6 +85,26 @@ private slots:
                  QStringLiteral("Spasfon"));
     }
 
+    // Saving leaves the form open: what is being typed stays as it is.
+    void savingKeepsTheTextAndTheLines()
+    {
+        ConsultationFormController form;
+        form.startNew(m_patientId);
+        form.setProperty("symptoms", QStringLiteral("Fièvre "));
+        form.addLine(); // the first line stays empty
+        form.setMedicationName(1, QStringLiteral("Spasfon"));
+        form.setQuantity(1, QStringLiteral("2 "));
+        QSignalSpy reset(form.lines(), &QAbstractItemModel::modelReset);
+        QVERIFY(form.save());
+        QVERIFY(!form.modified());
+        QCOMPARE(reset.count(), 0);
+        QCOMPARE(form.property("symptoms").toString(), QStringLiteral("Fièvre "));
+        QCOMPARE(form.lines()->rowCount(), 2);
+        QCOMPARE(line(form, 1, ConsultationLinesModel::QuantityRole).toString(),
+                 QStringLiteral("2 "));
+        QVERIFY(line(form, 1, ConsultationLinesModel::KnownRole).toBool());
+    }
+
     void knowsWhetherItHasMedications()
     {
         ConsultationFormController form;

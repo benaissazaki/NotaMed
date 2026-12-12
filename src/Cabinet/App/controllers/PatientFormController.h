@@ -60,6 +60,8 @@ signals:
 
 private:
     void show(const core::Patient& patient);
+    // After a save: the address keeps its text and cursor, as the user may go on typing.
+    void showSaved(const core::Patient& stored);
     void setErrors(const QVariantMap& errors);
     [[nodiscard]] core::Patient current() const;
 

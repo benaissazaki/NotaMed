@@ -103,7 +103,7 @@ bool ConsultationFormController::save()
         auto& repository = AppServices::instance()->consultations();
         const Consultation stored =
             isNew() ? repository.create(current()) : repository.update(current());
-        show(stored);
+        showSaved(stored);
         AppServices::instance()->notifyConsultationsChanged();
         if (addsMedications) {
             AppServices::instance()->notifyMedicationsChanged();
@@ -202,6 +202,16 @@ void ConsultationFormController::show(const Consultation& consultation)
     m_symptoms = consultation.symptoms;
     m_diseases = consultation.diseases;
     m_lines.setLines(consultation.lines);
+    setErrors({});
+    emit loaded();
+    emit changed();
+}
+
+void ConsultationFormController::showSaved(const Consultation& stored)
+{
+    m_original = stored;
+    m_date = formDate(stored.date);
+    m_lines.markSaved(stored.lines);
     setErrors({});
     emit loaded();
     emit changed();

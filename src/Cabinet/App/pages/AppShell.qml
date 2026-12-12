@@ -68,6 +68,8 @@ Page {
         return section === "settings" && currentPage?.tab === tab
     }
 
+    onSectionChanged: shield.start()
+
     background: Rectangle {
         color: Theme.color.background
     }
@@ -115,6 +117,13 @@ Page {
                                : shell.section === "medications" ? medicationsPage
                                : shell.section === "settings" ? settingsPage
                                : homePage
+
+                // A double-click in a section must not reach the one it opens.
+                ClickShield {
+                    id: shield
+                    anchors.fill: parent
+                    z: 1
+                }
             }
         }
     }

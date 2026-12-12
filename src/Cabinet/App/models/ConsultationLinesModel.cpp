@@ -70,6 +70,21 @@ void ConsultationLinesModel::setLines(const std::vector<core::ConsultationLine>&
     endResetModel();
 }
 
+void ConsultationLinesModel::markSaved(const std::vector<core::ConsultationLine>& saved)
+{
+    auto line = saved.begin();
+    for (int row = 0; row < rowCount() && line != saved.end(); ++row) {
+        const QString typed = m_rows[static_cast<std::size_t>(row)].medicationName.simplified();
+        if (typed.isEmpty()) {
+            continue; // empty lines are not stored
+        }
+        if (typed != line->medicationName || !m_rows[static_cast<std::size_t>(row)].known) {
+            setMedicationName(row, line->medicationName);
+        }
+        ++line;
+    }
+}
+
 void ConsultationLinesModel::append()
 {
     const int row = rowCount();

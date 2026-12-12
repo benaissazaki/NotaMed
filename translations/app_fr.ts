@@ -24,17 +24,17 @@
         <translation>Réglages</translation>
     </message>
     <message>
-        <location filename="../src/Cabinet/App/pages/AppShell.qml" line="96"/>
+        <location filename="../src/Cabinet/App/pages/AppShell.qml" line="98"/>
         <source>Read-only: no valid licence. Your data stays available to open, print and export.</source>
         <translation>Lecture seule&#xa0;: aucune licence valide. Vos données restent consultables, imprimables et exportables.</translation>
     </message>
     <message>
-        <location filename="../src/Cabinet/App/pages/AppShell.qml" line="97"/>
+        <location filename="../src/Cabinet/App/pages/AppShell.qml" line="99"/>
         <source>Enter a licence</source>
         <translation>Saisir une licence</translation>
     </message>
     <message>
-        <location filename="../src/Cabinet/App/pages/AppShell.qml" line="106"/>
+        <location filename="../src/Cabinet/App/pages/AppShell.qml" line="108"/>
         <source>View</source>
         <translation>Voir</translation>
     </message>
@@ -753,42 +753,42 @@
         <translation>Nouveau patient</translation>
     </message>
     <message>
-        <location filename="../src/Cabinet/App/pages/PatientFile.qml" line="147"/>
+        <location filename="../src/Cabinet/App/pages/PatientFile.qml" line="148"/>
         <source>Close</source>
         <translation>Fermer</translation>
     </message>
     <message>
-        <location filename="../src/Cabinet/App/pages/PatientFile.qml" line="147"/>
+        <location filename="../src/Cabinet/App/pages/PatientFile.qml" line="148"/>
         <source>Back to consultations</source>
         <translation>Retour aux consultations</translation>
     </message>
     <message>
-        <location filename="../src/Cabinet/App/pages/PatientFile.qml" line="157"/>
+        <location filename="../src/Cabinet/App/pages/PatientFile.qml" line="160"/>
         <source>Shortcut: Esc</source>
         <translation>Raccourci&#xa0;: Échap</translation>
     </message>
     <message>
-        <location filename="../src/Cabinet/App/pages/PatientFile.qml" line="176"/>
+        <location filename="../src/Cabinet/App/pages/PatientFile.qml" line="179"/>
         <source>File</source>
         <translation>Dossier</translation>
     </message>
     <message>
-        <location filename="../src/Cabinet/App/pages/PatientFile.qml" line="178"/>
+        <location filename="../src/Cabinet/App/pages/PatientFile.qml" line="181"/>
         <source>Consultations (%1)</source>
         <translation>Consultations (%1)</translation>
     </message>
     <message>
-        <location filename="../src/Cabinet/App/pages/PatientFile.qml" line="179"/>
+        <location filename="../src/Cabinet/App/pages/PatientFile.qml" line="182"/>
         <source>Consultations</source>
         <translation>Consultations</translation>
     </message>
     <message>
-        <location filename="../src/Cabinet/App/pages/PatientFile.qml" line="185"/>
+        <location filename="../src/Cabinet/App/pages/PatientFile.qml" line="188"/>
         <source>Shortcut: Ctrl+Tab</source>
         <translation>Raccourci&#xa0;: Ctrl+Tab</translation>
     </message>
     <message>
-        <location filename="../src/Cabinet/App/pages/PatientFile.qml" line="196"/>
+        <location filename="../src/Cabinet/App/pages/PatientFile.qml" line="199"/>
         <source>New consultation</source>
         <translation>Nouvelle consultation</translation>
     </message>
@@ -1389,17 +1389,17 @@
         <translation>Chiffres uniquement, au moins 6. Espaces, points et tirets acceptés.</translation>
     </message>
     <message>
-        <location filename="../src/Cabinet/App/controllers/PatientFormController.cpp" line="98"/>
+        <location filename="../src/Cabinet/App/controllers/PatientFormController.cpp" line="99"/>
         <source>Incomplete date: day, month and year (DD/MM/YYYY).</source>
         <translation>Date incomplète&#xa0;: jour, mois et année (JJ/MM/AAAA).</translation>
     </message>
     <message>
-        <location filename="../src/Cabinet/App/controllers/PatientFormController.cpp" line="125"/>
+        <location filename="../src/Cabinet/App/controllers/PatientFormController.cpp" line="126"/>
         <source>The patient could not be saved.</source>
         <translation>Le patient n’a pas pu être enregistré.</translation>
     </message>
     <message>
-        <location filename="../src/Cabinet/App/controllers/PatientFormController.cpp" line="140"/>
+        <location filename="../src/Cabinet/App/controllers/PatientFormController.cpp" line="141"/>
         <source>The patient could not be deleted.</source>
         <translation>Le patient n’a pas pu être supprimé.</translation>
     </message>
