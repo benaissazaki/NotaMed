@@ -114,8 +114,8 @@ private slots:
         static const QRegularExpression shape(
             QStringLiteral("^([0-9A-HJKMNP-TV-Z]{4}-){3}[0-9A-HJKMNP-TV-Z]{4}$"));
         QVERIFY2(shape.match(m_machine).hasMatch(), qPrintable(m_machine));
-        QCOMPARE(machineCode("machine-id-1", QStringLiteral("cabinet")), m_machine);   // stable
-        QVERIFY(machineCode("machine-id-1", QStringLiteral("notes")) != m_machine); // per app
+        QCOMPARE(machineCode("machine-id-1", QStringLiteral("cabinet")), m_machine); // stable
+        QVERIFY(machineCode("machine-id-1", QStringLiteral("notes")) != m_machine);  // per app
         QVERIFY(machineCode("machine-id-2", QStringLiteral("cabinet")) != m_machine);
     }
 };
