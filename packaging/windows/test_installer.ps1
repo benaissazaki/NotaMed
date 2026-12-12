@@ -33,6 +33,12 @@ function Run-Setup { (Start-Process $Setup $silent -Wait -PassThru).ExitCode }
 
 Check ((Run-Setup) -eq 0) "installs"
 Check (Test-Path $desktopIcon) "puts an icon on the desktop"
+$notices = "LISEZ-MOI.txt", "Qt\LGPL-3.0-only.txt", "Qt\third-party.txt", "Mesa\MIT.txt",
+    "DirectXShaderCompiler\LICENSE.txt", "SQLiteCpp\LICENSE.txt", "Monocypher\LICENCE.md",
+    "fonts\amiri\OFL.txt", "fonts\fraunces\OFL.txt", "fonts\ibm-plex-sans-arabic\OFL.txt",
+    "fonts\inter\OFL.txt"
+Check (-not ($notices | Where-Object { -not (Test-Path "$folder\licenses\$_") })) "has the legal notices"
+Check (-not (Test-Path "$folder\bin\Qt6Pdf.dll")) "leaves out what it does not use"
 $notamed = Start-NotaMed
 Check (Test-Path $data) "creates its data"
 

@@ -66,10 +66,21 @@ if(WIN32)
     set_target_properties(notamed PROPERTIES
         QT_QML_IMPORT_SCANNER_EXTRA_ROOT_PATHS "${PROJECT_SOURCE_DIR}/src/NotaMed")
     qt_generate_deploy_qml_app_script(TARGET notamed OUTPUT_SCRIPT notamed_deploy_script
-                                      NO_COMPILER_RUNTIME)
+                                      NO_COMPILER_RUNTIME
+                                      # Reads PDF files as images: not used, and large.
+                                      DEPLOY_TOOL_OPTIONS --exclude-plugins qpdf)
     install(SCRIPT "${notamed_deploy_script}" COMPONENT app)
     set(CMAKE_INSTALL_SYSTEM_RUNTIME_COMPONENT app)
     include(InstallRequiredSystemLibraries)
+    # The legal notices of all this: what is added to it goes in LISEZ-MOI.txt.
+    install(DIRECTORY "${PROJECT_SOURCE_DIR}/packaging/licenses/" DESTINATION licenses
+            COMPONENT app)
+    install(DIRECTORY "${PROJECT_SOURCE_DIR}/resources/fonts" DESTINATION licenses
+            COMPONENT app FILES_MATCHING PATTERN "OFL.txt")
+    install(FILES "${sqlitecpp_SOURCE_DIR}/LICENSE.txt" DESTINATION licenses/SQLiteCpp
+            COMPONENT app)
+    install(FILES "${monocypher_SOURCE_DIR}/LICENCE.md" DESTINATION licenses/Monocypher
+            COMPONENT app)
 endif()
 
 # Linux: the executable, its .desktop entry and icons, so desktops find the icon.

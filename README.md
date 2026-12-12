@@ -36,4 +36,7 @@ GitHub), then installs, updates and uninstalls it. On a Windows PC with Qt, MSVC
     git tag v1.2.0
     git push origin master v1.2.0
 
+A new library, font or Qt version also changes the legal notices in `packaging/licenses` (for
+Qt: `tools/qt_notices.py`).
+
 Once every test has passed, CI creates the GitHub release with its installer.

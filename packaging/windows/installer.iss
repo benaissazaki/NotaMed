@@ -41,6 +41,7 @@ fr.ConfirmUninstall=Voulez-vous vraiment désinstaller %1 ?%n%nVos patients, vo
 [InstallDelete]
 ; What an earlier version had and this one may not.
 Type: filesandordirs; Name: "{app}\bin"
+Type: filesandordirs; Name: "{app}\licenses"
 Type: filesandordirs; Name: "{app}\plugins"
 Type: filesandordirs; Name: "{app}\qml"
 Type: filesandordirs; Name: "{app}\translations"

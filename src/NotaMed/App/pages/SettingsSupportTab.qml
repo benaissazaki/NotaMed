@@ -27,5 +27,13 @@ Card {
         SupportReportPanel {
             Layout.fillWidth: true
         }
+
+        Text {
+            Layout.fillWidth: true
+            text: qsTr("NotaMed uses Qt, under the GNU LGPL licence, and other free software. The legal notices are in the “licenses” folder, where NotaMed is installed.")
+            font: Theme.font.caption
+            color: Theme.color.inkMuted
+            wrapMode: Text.Wrap
+        }
     }
 }

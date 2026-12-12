@@ -595,12 +595,12 @@
 <context>
     <name>OnboardingPage</name>
     <message>
-        <location filename="../src/NotaMed/App/pages/OnboardingPage.qml" line="101"/>
+        <location filename="../src/NotaMed/App/pages/OnboardingPage.qml" line="102"/>
         <source>You can change all of this later in Settings.</source>
         <translation>Vous pourrez tout modifier plus tard dans les Réglages.</translation>
     </message>
     <message>
-        <location filename="../src/NotaMed/App/pages/OnboardingPage.qml" line="133"/>
+        <location filename="../src/NotaMed/App/pages/OnboardingPage.qml" line="134"/>
         <source>Step %1 of %2</source>
         <translation>Étape %1 sur %2</translation>
     </message>
@@ -625,17 +625,17 @@
         <translation>Chaque jour, une copie de toutes vos données est enregistrée dans ce dossier.</translation>
     </message>
     <message>
-        <location filename="../src/NotaMed/App/pages/OnboardingPage.qml" line="184"/>
+        <location filename="../src/NotaMed/App/pages/OnboardingPage.qml" line="185"/>
         <source>Back</source>
         <translation>Retour</translation>
     </message>
     <message>
-        <location filename="../src/NotaMed/App/pages/OnboardingPage.qml" line="190"/>
+        <location filename="../src/NotaMed/App/pages/OnboardingPage.qml" line="191"/>
         <source>Finish</source>
         <translation>Terminer</translation>
     </message>
     <message>
-        <location filename="../src/NotaMed/App/pages/OnboardingPage.qml" line="190"/>
+        <location filename="../src/NotaMed/App/pages/OnboardingPage.qml" line="191"/>
         <source>Continue</source>
         <translation>Continuer</translation>
     </message>
@@ -1208,6 +1208,11 @@
         <source>If something is wrong, create a report and send it to the person who gave you NotaMed. It describes this computer and the latest errors. It holds nothing about your patients.</source>
         <translation>En cas de problème, créez un rapport et envoyez-le à la personne qui vous a fourni NotaMed. Il décrit cet ordinateur et les dernières erreurs. Il ne contient rien sur vos patients.</translation>
     </message>
+    <message>
+        <location filename="../src/NotaMed/App/pages/SettingsSupportTab.qml" line="33"/>
+        <source>NotaMed uses Qt, under the GNU LGPL licence, and other free software. The legal notices are in the “licenses” folder, where NotaMed is installed.</source>
+        <translation>NotaMed utilise Qt, sous licence GNU LGPL, et d’autres logiciels libres. Les mentions légales sont dans le dossier « licenses », là où NotaMed est installé.</translation>
+    </message>
 </context>
 <context>
     <name>StartupError</name>
@@ -1311,22 +1316,22 @@
         <translation>Aucune sauvegarde dans le dossier %1 depuis le %2.</translation>
     </message>
     <message>
-        <location filename="../src/NotaMed/App/controllers/BackupManager.cpp" line="107"/>
+        <location filename="../src/NotaMed/App/controllers/BackupManager.cpp" line="109"/>
         <source>The folder %1 cannot be reached: today&apos;s backup was kept on this computer, in %2.</source>
         <translation>Le dossier %1 est introuvable&#xa0;: la sauvegarde du jour a été gardée sur cet ordinateur, dans %2.</translation>
     </message>
     <message>
-        <location filename="../src/NotaMed/App/controllers/BackupManager.cpp" line="111"/>
+        <location filename="../src/NotaMed/App/controllers/BackupManager.cpp" line="113"/>
         <source>The backup could not be written.</source>
         <translation>La sauvegarde n’a pas pu être enregistrée.</translation>
     </message>
     <message>
-        <location filename="../src/NotaMed/App/controllers/BackupManager.cpp" line="133"/>
+        <location filename="../src/NotaMed/App/controllers/BackupManager.cpp" line="135"/>
         <source>Backup of %1 at %2: %3, %4.</source>
         <translation>Sauvegarde du %1 à %2&#xa0;: %3, %4.</translation>
     </message>
     <message numerus="yes">
-        <location filename="../src/NotaMed/App/controllers/BackupManager.cpp" line="136"/>
+        <location filename="../src/NotaMed/App/controllers/BackupManager.cpp" line="138"/>
         <source>%Ln patient(s)</source>
         <translation>
             <numerusform>%Ln patient</numerusform>
@@ -1334,7 +1339,7 @@
         </translation>
     </message>
     <message numerus="yes">
-        <location filename="../src/NotaMed/App/controllers/BackupManager.cpp" line="137"/>
+        <location filename="../src/NotaMed/App/controllers/BackupManager.cpp" line="139"/>
         <source>%Ln consultation(s)</source>
         <translation>
             <numerusform>%Ln consultation</numerusform>
@@ -1342,17 +1347,17 @@
         </translation>
     </message>
     <message>
-        <location filename="../src/NotaMed/App/controllers/BackupManager.cpp" line="139"/>
+        <location filename="../src/NotaMed/App/controllers/BackupManager.cpp" line="141"/>
         <source>The current data will be replaced. A copy of it is kept first, in the backup folder.</source>
         <translation>Les données actuelles seront remplacées. Une copie en est gardée d’abord, dans le dossier des sauvegardes.</translation>
     </message>
     <message>
-        <location filename="../src/NotaMed/App/controllers/BackupManager.cpp" line="174"/>
+        <location filename="../src/NotaMed/App/controllers/BackupManager.cpp" line="176"/>
         <source>The current data could not be copied first, so nothing was restored.</source>
         <translation>Les données actuelles n’ont pas pu être copiées d’abord, donc rien n’a été restauré.</translation>
     </message>
     <message>
-        <location filename="../src/NotaMed/App/controllers/BackupManager.cpp" line="180"/>
+        <location filename="../src/NotaMed/App/controllers/BackupManager.cpp" line="182"/>
         <source>The backup of %1 at %2 was restored. The data from before is in « %3 ».</source>
         <translation>La sauvegarde du %1 à %2 a été restaurée. Les données d’avant sont dans «&#xa0;%3&#xa0;».</translation>
     </message>

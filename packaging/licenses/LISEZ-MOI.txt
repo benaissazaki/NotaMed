@@ -1,0 +1,42 @@
+MENTIONS LÉGALES DE NOTAMED
+
+NotaMed utilise les logiciels libres et les polices ci-dessous. Merci à leurs auteurs.
+Leurs licences sont dans ce dossier.
+
+
+Qt 6.10.3 - https://www.qt.io
+    Copyright (C) The Qt Company Ltd. et autres contributeurs.
+    Utilisé sans modification, sous la licence GNU LGPL version 3 : voir Qt\LGPL-3.0-only.txt
+    et Qt\GPL-3.0-only.txt. Qt contient lui-même d'autres composants : voir
+    Qt\third-party.txt.
+
+    Code source de Qt :
+    https://download.qt.io/archive/qt/6.10/6.10.3/submodules/
+    (qtbase, qtdeclarative, qtsvg et qttranslations)
+
+    Vous pouvez remplacer Qt par une version modifiée et compatible : ce sont les fichiers
+    Qt6*.dll du dossier « bin », et les dossiers « plugins » et « qml ». Pour mettre au point
+    une telle modification, la rétro-ingénierie de NotaMed est autorisée, comme le prévoit la
+    LGPL.
+
+SQLite - https://www.sqlite.org
+    Domaine public.
+
+SQLiteCpp - https://github.com/SRombauts/SQLiteCpp
+    Licence MIT : voir SQLiteCpp\LICENSE.txt
+
+Monocypher - https://monocypher.org
+    Licence BSD à 2 clauses : voir Monocypher\LICENCE.md
+
+Mesa et LLVM (opengl32sw.dll) - https://www.mesa3d.org et https://llvm.org
+    Licences MIT et LLVM : voir le dossier Mesa.
+
+DirectX Shader Compiler (dxcompiler.dll) - https://github.com/microsoft/DirectXShaderCompiler
+    Voir DirectXShaderCompiler\LICENSE.txt
+
+Composants de Microsoft (d3dcompiler_47.dll, dxil.dll, msvcp140*.dll, vcruntime140*.dll,
+concrt140.dll)
+    Copyright (C) Microsoft Corporation. Redistribués selon les conditions de Microsoft.
+
+Polices Amiri, Fraunces, IBM Plex Sans Arabic et Inter
+    Licence SIL Open Font License 1.1 : voir le dossier fonts.
