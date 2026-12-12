@@ -51,6 +51,13 @@ bool ConsultationFormController::modified() const
            now.diseases != m_original.diseases || !sameLines(now.lines, m_original.lines);
 }
 
+bool ConsultationFormController::hasMedications() const
+{
+    return std::ranges::any_of(m_lines.lines(), [](const ConsultationLine& line) {
+        return !line.medicationName.trimmed().isEmpty();
+    });
+}
+
 void ConsultationFormController::startNew(const QString& patientId)
 {
     Consultation consultation;

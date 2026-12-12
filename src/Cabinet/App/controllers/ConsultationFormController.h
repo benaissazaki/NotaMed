@@ -27,6 +27,8 @@ class ConsultationFormController : public QObject
     Q_PROPERTY(QString patientId READ patientId NOTIFY loaded FINAL)
     Q_PROPERTY(bool isNew READ isNew NOTIFY loaded FINAL)
     Q_PROPERTY(bool modified READ modified NOTIFY changed FINAL)
+    // Some line names a medication: there is something to prescribe.
+    Q_PROPERTY(bool hasMedications READ hasMedications NOTIFY changed FINAL)
     // Field name -> message; "form" for a problem that is not about one field.
     Q_PROPERTY(QVariantMap errors READ errors NOTIFY errorsChanged FINAL)
 
@@ -38,6 +40,7 @@ public:
     [[nodiscard]] QString patientId() const;
     [[nodiscard]] bool isNew() const { return m_original.id.isNull(); }
     [[nodiscard]] bool modified() const;
+    [[nodiscard]] bool hasMedications() const;
     [[nodiscard]] QVariantMap errors() const { return m_errors; }
 
     // A new consultation for the patient, dated today, with one empty medication line.

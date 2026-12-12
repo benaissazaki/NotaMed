@@ -30,6 +30,11 @@ ColumnLayout {
         && (showingConsultation ? consultation.modified
                                 : !showingConsultations && patient.modified)
 
+    // The tab shown is stored as it is: the Save button says so.
+    readonly property bool saved: !readOnly
+        && (showingConsultation ? !consultation.isNew && !consultation.modified
+                                : !patient.isNew && !patient.modified)
+
     signal closeRequested()
 
     // Shows a consultation of the patient; "" for a new one.
@@ -50,22 +55,7 @@ ColumnLayout {
             root.consultationOpen = false
     }
 
-    // Saves the open consultation if needed, then shows its prescription. The consultation
-    // stays open behind it.
-    function printPrescription() {
-        if (root.consultation.modified) {
-            root.savingToPrint = true
-            const saved = root.consultation.save()
-            root.savingToPrint = false
-            if (!saved)
-                return // its errors show in the form
-        }
-        prescriptionDialog.openFor(root.consultation.consultationId)
-    }
-
-    // A save made to print: the consultation stays open.
-    property bool savingToPrint: false
-
+    // What was saved stays open.
     function save() {
         if (root.showingConsultation)
             root.consultation.save()
@@ -84,7 +74,7 @@ ColumnLayout {
     Shortcut {
         sequences: [StandardKey.Print]
         enabled: root.visible && root.showingConsultation && consultationEditor.canPrint
-        onActivated: root.printPrescription()
+        onActivated: prescriptionDialog.openFor(root.consultation.consultationId)
     }
 
     PrescriptionDialog {
@@ -93,11 +83,7 @@ ColumnLayout {
 
     Connections {
         target: root.consultation
-        // Back to the list, where the consultation now shows (or no longer does).
-        function onSaved() {
-            if (!root.savingToPrint)
-                root.consultationOpen = false
-        }
+        // Back to the list, where it no longer shows.
         function onRemoved() { root.consultationOpen = false }
     }
 
@@ -122,7 +108,7 @@ ColumnLayout {
         id: saveButton
 
         Button {
-            text: qsTr("Save")
+            text: root.saved ? qsTr("Saved ✓") : qsTr("Save")
             highlighted: true
             enabled: root.canSave
             onClicked: root.save()
@@ -256,6 +242,6 @@ ColumnLayout {
         visible: root.showingConsultation
         form: root.consultation
         readOnly: root.readOnly
-        onPrintRequested: root.printPrescription()
+        onPrintRequested: prescriptionDialog.openFor(root.consultation.consultationId)
     }
 }

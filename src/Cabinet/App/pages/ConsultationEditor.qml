@@ -17,8 +17,9 @@ ScrollView {
     required property ConsultationFormController form
     property bool readOnly: false
 
-    // « Imprimer l'ordonnance » (Ctrl+P): there is something to print, saved or to save.
-    readonly property bool canPrint: !form.isNew || (form.modified && !readOnly)
+    // « Imprimer l'ordonnance » (Ctrl+P): with medications, and only once saved, so the
+    // paper and the file always agree.
+    readonly property bool canPrint: form.hasMedications && !form.isNew && !form.modified
     signal printRequested()
 
     contentWidth: availableWidth
@@ -200,15 +201,26 @@ ScrollView {
                         }
                     }
                     Item { Layout.fillWidth: true }
-                    // Printing reads only: allowed without a licence too, once saved.
+                    // Printing reads only: allowed without a licence too.
                     Button {
                         text: qsTr("Print the prescription")
                         enabled: root.canPrint
                         onClicked: root.printRequested()
                         ToolTip.visible: hovered
                         ToolTip.delay: 600
-                        ToolTip.text: qsTr("Saves the consultation, then shows the prescription. Shortcut: Ctrl+P")
+                        ToolTip.text: qsTr("Shortcut: Ctrl+P")
                     }
+                }
+
+                // Why printing is disabled.
+                Text {
+                    Layout.fillWidth: true
+                    visible: !root.canPrint && !root.readOnly
+                    text: root.form.hasMedications ? qsTr("Save first to print.")
+                                                   : qsTr("Add a medication to print.")
+                    horizontalAlignment: Text.AlignRight
+                    font: Theme.font.caption
+                    color: Theme.color.inkMuted
                 }
             }
         }

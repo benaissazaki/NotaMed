@@ -85,6 +85,21 @@ private slots:
                  QStringLiteral("Spasfon"));
     }
 
+    void knowsWhetherItHasMedications()
+    {
+        ConsultationFormController form;
+        form.startNew(m_patientId);
+        QVERIFY(!form.hasMedications()); // only the empty line
+        form.setMedicationName(0, QStringLiteral("  "));
+        QVERIFY(!form.hasMedications());
+        form.setMedicationName(0, QStringLiteral("Spasfon"));
+        QVERIFY(form.hasMedications());
+        QVERIFY(form.save());
+        QVERIFY(form.hasMedications());
+        form.removeLine(0);
+        QVERIFY(!form.hasMedications());
+    }
+
     void marksLineWithoutMedication()
     {
         ConsultationFormController form;

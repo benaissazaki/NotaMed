@@ -661,9 +661,37 @@ private slots:
         screenshot(QStringLiteral("fr-17-consultation-filled"));
         QVERIFY(shell->property("hasUnsavedChanges").toBool());
 
+        // Not saved yet: Ctrl+P does nothing, and the button is disabled.
+        QObject* dialog = nullptr;
+        for (QObject* child : file->findChildren<QObject*>()) {
+            if (QString::fromLatin1(child->metaObject()->className())
+                    .startsWith("PrescriptionDialog")) {
+                dialog = child;
+            }
+        }
+        QVERIFY(dialog);
+        QObject* editor = findPage("ConsultationEditor");
+        QVERIFY(!editor->property("canPrint").toBool());
+        auto* flickable = editor->property("contentItem").value<QQuickItem*>();
+        flickable->setProperty("contentY",
+                               flickable->property("contentHeight").toReal() - flickable->height());
+        QTest::qWait(200);
+        screenshot(QStringLiteral("fr-17-consultation-print-disabled"));
+        QTest::keyClick(window(), Qt::Key_P, Qt::ControlModifier);
+        QTest::qWait(200);
+        QVERIFY(!dialog->property("visible").toBool());
+
+        // Saved: the consultation stays open and can be printed.
         QTest::keyClick(window(), Qt::Key_S, Qt::ControlModifier);
         QTest::qWait(300);
-        // Back to the list of consultations.
+        QVERIFY(file->property("consultationOpen").toBool());
+        QVERIFY(file->property("saved").toBool());
+        QVERIFY(editor->property("canPrint").toBool());
+        screenshot(QStringLiteral("fr-17-consultation-saved"));
+
+        // Esc: back to the list of consultations.
+        QTest::keyClick(window(), Qt::Key_Escape);
+        QTest::qWait(200);
         QVERIFY(!file->property("consultationOpen").toBool());
         QVERIFY(file->property("showingConsultations").toBool());
         QVERIFY(!shell->property("hasUnsavedChanges").toBool());
@@ -710,14 +738,6 @@ private slots:
         QVERIFY(QMetaObject::invokeMethod(file, "openConsultation",
                                           Q_ARG(QVariant, c.id.toString(QUuid::WithoutBraces))));
         QTest::qWait(300);
-        QObject* dialog = nullptr;
-        for (QObject* child : file->findChildren<QObject*>()) {
-            if (QString::fromLatin1(child->metaObject()->className())
-                    .startsWith("PrescriptionDialog")) {
-                dialog = child;
-            }
-        }
-        QVERIFY(dialog);
         QTest::keyClick(window(), Qt::Key_P, Qt::ControlModifier);
         QTRY_VERIFY(dialog->property("opened").toBool());
         QTest::qWait(300);
@@ -730,14 +750,18 @@ private slots:
         QVERIFY(printer->pages().isEmpty());                  // the preview's files are gone
         QVERIFY(file->property("consultationOpen").toBool()); // Esc closed the dialog only
 
-        // Changed, then Ctrl+P: saved, and the consultation stays open behind the dialog.
+        // Changed: it prints again only once saved, and stays open behind the dialog.
         auto* consultationForm = page->findChild<cabinet::app::ConsultationFormController*>();
         QVERIFY(consultationForm);
         consultationForm->setProperty("symptoms", QStringLiteral("fievre, toux persistante"));
         QVERIFY(shell->property("hasUnsavedChanges").toBool());
         QTest::keyClick(window(), Qt::Key_P, Qt::ControlModifier);
-        QTRY_VERIFY(dialog->property("opened").toBool());
+        QTest::qWait(200);
+        QVERIFY(!dialog->property("visible").toBool());
+        QTest::keyClick(window(), Qt::Key_S, Qt::ControlModifier);
         QVERIFY(!shell->property("hasUnsavedChanges").toBool());
+        QTest::keyClick(window(), Qt::Key_P, Qt::ControlModifier);
+        QTRY_VERIFY(dialog->property("opened").toBool());
         QVERIFY(file->property("consultationOpen").toBool());
         QVERIFY(m_env->services->consultations().findById(c.id)->symptoms.endsWith(u"persistante"));
 
@@ -755,6 +779,21 @@ private slots:
         QTRY_VERIFY(!dialog->property("visible").toBool());
         QVERIFY(printer->error().isEmpty()); // no attempt to print
         QVERIFY(file->property("consultationOpen").toBool());
+
+        // Saved, but without medications: nothing to print.
+        cabinet::core::Consultation advice;
+        advice.patientId = patientId;
+        advice.date = QDate::currentDate();
+        advice.symptoms = QStringLiteral("Fatigue");
+        const QUuid adviceId = m_env->services->consultations().create(advice).id;
+        QVERIFY(QMetaObject::invokeMethod(
+            file, "openConsultation", Q_ARG(QVariant, adviceId.toString(QUuid::WithoutBraces))));
+        QTest::qWait(300);
+        QVERIFY(!editor->property("canPrint").toBool());
+        QTest::keyClick(window(), Qt::Key_P, Qt::ControlModifier);
+        QTest::qWait(200);
+        QVERIFY(!dialog->property("visible").toBool());
+        screenshot(QStringLiteral("fr-17-consultation-no-medication"));
 
         // Left unchanged, Esc goes back to the list without asking, then closes the file.
         QTest::keyClick(window(), Qt::Key_Escape);
