@@ -58,6 +58,16 @@ if(WIN32)
     target_sources(cabinet PRIVATE "${CMAKE_CURRENT_BINARY_DIR}/app.rc")
 endif()
 
+# Windows: the executable with the Qt and compiler libraries it needs, as a folder that runs
+# without installing anything.
+if(WIN32)
+    install(TARGETS cabinet RUNTIME DESTINATION bin)
+    qt_generate_deploy_qml_app_script(TARGET cabinet OUTPUT_SCRIPT cabinet_deploy_script
+                                      NO_COMPILER_RUNTIME)
+    install(SCRIPT "${cabinet_deploy_script}")
+    include(InstallRequiredSystemLibraries)
+endif()
+
 # Linux: the executable, its .desktop entry and icons, so desktops find the icon.
 if(UNIX AND NOT APPLE)
     include(GNUInstallDirs)

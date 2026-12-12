@@ -4,7 +4,45 @@ on:
   push:
   pull_request:
 
+env:
+  QT_VERSION: "6.12.1" # Qt 6.12 is the last to support Windows 10
+
 jobs:
+  # Tests the release build, then uploads Cabinet with the Qt files it needs: a folder that
+  # runs on any 64-bit Windows 10 or later.
+  windows:
+    runs-on: windows-2022
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Qt
+        uses: jurplel/install-qt-action@v4
+        with:
+          version: ${{ env.QT_VERSION }}
+          modules: qtpdf
+          cache: true
+
+      - name: Find the compiler
+        uses: ilammy/msvc-dev-cmd@v1
+
+      - name: Configure
+        run: cmake --preset release
+
+      - name: Build
+        run: cmake --build --preset release
+
+      - name: Test
+        run: ctest --preset release
+
+      - name: Gather the application
+        run: cmake --install build/release --prefix dist
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Cabinet-windows
+          path: dist/
+          if-no-files-found: error
+
   linux:
     runs-on: ubuntu-24.04
     strategy:
@@ -16,7 +54,7 @@ jobs:
       - name: Install Qt
         uses: jurplel/install-qt-action@v4
         with:
-          version: "6.8.*"
+          version: ${{ env.QT_VERSION }}
           modules: qtpdf
           cache: true
 

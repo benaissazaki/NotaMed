@@ -14,7 +14,7 @@ option(CABINET_BUILD_TESTS "Build unit tests" ON)
 option(CABINET_ENABLE_LICENSING "Require a licence key (tools/license); unlicensed apps are read-only" ON)
 option(CABINET_ENABLE_SANITIZERS "Build with AddressSanitizer and UndefinedBehaviorSanitizer" OFF)
 
-find_package(Qt6 6.8 REQUIRED COMPONENTS
+find_package(Qt6 6.9 REQUIRED COMPONENTS
     Core
     Gui
     Qml
@@ -28,7 +28,7 @@ find_package(Qt6 6.8 REQUIRED COMPONENTS
 set(QT_QML_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/qml")
 
 qt_standard_project_setup(
-    REQUIRES 6.8
+    REQUIRES 6.9
     I18N_SOURCE_LANGUAGE en
     I18N_TRANSLATED_LANGUAGES fr
 )
