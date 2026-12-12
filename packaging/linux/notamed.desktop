@@ -1,7 +1,7 @@
 [Desktop Entry]
 Type=Application
 Name=NotaMed
-Comment=A calm place for your work
+Comment=Patients, consultations and prescriptions
 Exec=notamed
 Icon=notamed
 Terminal=false

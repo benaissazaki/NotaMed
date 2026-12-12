@@ -80,7 +80,7 @@ Page {
             id: tagline
             Layout.fillWidth: true
             Layout.topMargin: Theme.spacing.xl
-            text: qsTr("A calm place for your work. Everything stays on this computer.")
+            text: qsTr("Your consultations, without the paperwork.")
             font.family: Theme.family.body
             font.pixelSize: 18
             lineHeight: Theme.lineHeight.body

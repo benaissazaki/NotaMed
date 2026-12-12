@@ -1256,8 +1256,8 @@
     <name>WelcomePage</name>
     <message>
         <location filename="../src/NotaMed/App/pages/WelcomePage.qml" line="83"/>
-        <source>A calm place for your work. Everything stays on this computer.</source>
-        <translation>Un espace calme pour votre travail. Tout reste sur cet ordinateur.</translation>
+        <source>Your consultations, without the paperwork.</source>
+        <translation>Vos consultations, sans la paperasse.</translation>
     </message>
     <message>
         <location filename="../src/NotaMed/App/pages/WelcomePage.qml" line="101"/>
