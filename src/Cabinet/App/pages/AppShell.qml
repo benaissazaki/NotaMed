@@ -95,7 +95,17 @@ Page {
             Banner {
                 Layout.fillWidth: true
                 visible: AppServices.license.readOnly
-                text: qsTr("Read-only: no valid licence. Your data stays available to open, print and export.")
+                text: AppServices.license.readOnlyText
+                actionText: shell.showsSettings("licence") ? "" : qsTr("Enter a licence")
+                onActionClicked: shell.openSettings("licence")
+            }
+
+            // The licence ends soon: said on the home page, then everywhere in the last days.
+            Banner {
+                Layout.fillWidth: true
+                visible: AppServices.license.endingVerySoon
+                         || (AppServices.license.endingSoon && shell.section === "home")
+                text: AppServices.license.endingText
                 actionText: shell.showsSettings("licence") ? "" : qsTr("Enter a licence")
                 onActionClicked: shell.openSettings("licence")
             }

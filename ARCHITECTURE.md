@@ -116,6 +116,8 @@ Dependencies only point left.
 - Without a valid licence the app is read-only, enforced in the database with
   `PRAGMA query_only`: no feature can forget the check, and users never lose access to
   their data. QML greys out actions with `AppServices.license.readOnly`.
+- A licence about to end is announced on the home page, then on every screen in its last 7
+  days. How many days before is a setting of the computer (Settings → Licence, 30 at first).
 - The key is stored in the data folder (`license.key`); Settings → Licence shows the status,
   takes a key and shows the machine code (a hash of the system's machine id and the app's
   technical name).

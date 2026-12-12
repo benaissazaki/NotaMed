@@ -919,6 +919,38 @@ private slots:
         QVERIFY(!license->readOnly());
         QTest::qWait(300);
         screenshot(language + QStringLiteral("-9-licence-active"));
+        QVERIFY(!findPage("Banner"));
+
+        // 20 days before the end: said on the home page only.
+        license->setToday(QDate(2027, 12, 11));
+        QVERIFY(!findPage("Banner"));
+        openSection(QStringLiteral("home"));
+        QVERIFY(findPage("Banner"));
+        screenshot(language + QStringLiteral("-9-licence-ending-home"));
+        clickBannerLink();
+        settings = findPage("SettingsPage");
+        QCOMPARE(settings->property("tab").toString(), QStringLiteral("licence"));
+        screenshot(language + QStringLiteral("-9-licence-ending-settings"));
+
+        // Warned 10 days before instead: not yet.
+        QQuickItem* warnDays = findItem(QStringLiteral("warnDays"));
+        QVERIFY(warnDays);
+        warnDays->forceActiveFocus();
+        QTest::keyClick(window(), Qt::Key_A, Qt::ControlModifier);
+        type("10");
+        QCOMPARE(license->warnDays(), 10);
+        openSection(QStringLiteral("home"));
+        QVERIFY(!findPage("Banner"));
+
+        // The last week: on every screen. Then it has ended.
+        license->setToday(QDate(2027, 12, 25));
+        openSection(QStringLiteral("patients"));
+        QVERIFY(findPage("Banner"));
+        screenshot(language + QStringLiteral("-9-licence-last-week"));
+        license->setToday(QDate(2028, 1, 1));
+        QVERIFY(license->readOnly());
+        QTest::qWait(200);
+        screenshot(language + QStringLiteral("-9-licence-ended"));
     }
 
     void frenchOnly()

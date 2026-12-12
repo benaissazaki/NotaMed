@@ -1,14 +1,24 @@
 #include "LicenseManager.h"
 
+#include "FormDates.h"
 #include "data/Database.h"
 
 #include <QDir>
 #include <QFile>
 #include <QSaveFile>
+#include <QSettings>
 
+#include <algorithm>
 #include <utility>
 
 namespace cabinet::app {
+
+namespace {
+
+constexpr QLatin1StringView kWarnDaysKey("license/warnDays");
+constexpr int kDefaultWarnDays = 30;
+
+} // namespace
 
 LicenseManager::LicenseManager(data::Database& db, QString filesDirectory, QString product,
                                QByteArray publicKey, QByteArray machineId, QObject* parent)
@@ -34,8 +44,12 @@ QString LicenseManager::keyPath() const
 
 core::LicenseCheck LicenseManager::check(const QString& key) const
 {
-    return core::checkLicense(key, m_publicKey, m_product, m_machineCode,
-                              m_today.isValid() ? m_today : QDate::currentDate());
+    return core::checkLicense(key, m_publicKey, m_product, m_machineCode, today());
+}
+
+QDate LicenseManager::today() const
+{
+    return m_today.isValid() ? m_today : QDate::currentDate();
 }
 
 QString LicenseManager::statusName(core::LicenseStatus status)
@@ -68,6 +82,55 @@ QString LicenseManager::status() const
 bool LicenseManager::readOnly() const
 {
     return enabled() && m_check.status != core::LicenseStatus::Valid;
+}
+
+QString LicenseManager::readOnlyText() const
+{
+    if (!readOnly()) {
+        return {};
+    }
+    if (m_check.status == core::LicenseStatus::Expired) {
+        return tr("Read-only: your licence ended on %1. Your data stays available to open, "
+                  "print and export.")
+            .arg(formDate(expires()));
+    }
+    return tr("Read-only: no valid licence. Your data stays available to open, print and "
+              "export.");
+}
+
+bool LicenseManager::endsWithin(int days) const
+{
+    return enabled() && !readOnly() && expires().isValid() && today().daysTo(expires()) <= days;
+}
+
+QString LicenseManager::endingText() const
+{
+    if (!endingSoon()) {
+        return {};
+    }
+    const int days = static_cast<int>(today().daysTo(expires()));
+    if (days == 0) {
+        return tr("Your licence ends today.");
+    }
+    if (days == 1) {
+        return tr("Your licence ends tomorrow.");
+    }
+    return tr("Your licence ends on %1, in %2 days.").arg(formDate(expires())).arg(days);
+}
+
+int LicenseManager::warnDays() const
+{
+    return std::clamp(QSettings().value(kWarnDaysKey, kDefaultWarnDays).toInt(), kMinWarnDays,
+                      kMaxWarnDays);
+}
+
+void LicenseManager::setWarnDays(int days)
+{
+    days = std::clamp(days, kMinWarnDays, kMaxWarnDays);
+    if (days != warnDays()) {
+        QSettings().setValue(kWarnDaysKey, days);
+        emit changed();
+    }
 }
 
 bool LicenseManager::hasFeature(const QString& feature) const

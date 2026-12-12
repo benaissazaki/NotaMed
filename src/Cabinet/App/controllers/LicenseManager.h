@@ -36,10 +36,23 @@ class LicenseManager : public QObject
     Q_PROPERTY(QString licensee READ licensee NOTIFY changed FINAL)
     Q_PROPERTY(QString edition READ edition NOTIFY changed FINAL)
     Q_PROPERTY(QDate expires READ expires NOTIFY changed FINAL) // invalid: never
+    // Why the app is read-only; "" when it is not.
+    Q_PROPERTY(QString readOnlyText READ readOnlyText NOTIFY changed FINAL)
+    // The licence ends within `warnDays` days (a setting of this computer, from kMinWarnDays
+    // to kMaxWarnDays), and the sentence saying when. `endingVerySoon`: within kMinWarnDays.
+    Q_PROPERTY(bool endingSoon READ endingSoon NOTIFY changed FINAL)
+    Q_PROPERTY(bool endingVerySoon READ endingVerySoon NOTIFY changed FINAL)
+    Q_PROPERTY(QString endingText READ endingText NOTIFY changed FINAL)
+    Q_PROPERTY(int warnDays READ warnDays WRITE setWarnDays NOTIFY changed FINAL)
+    Q_PROPERTY(int minWarnDays MEMBER kMinWarnDays CONSTANT FINAL)
+    Q_PROPERTY(int maxWarnDays MEMBER kMaxWarnDays CONSTANT FINAL)
     // This computer's code, to send to the vendor for a key tied to it.
     Q_PROPERTY(QString machineCode READ machineCode CONSTANT FINAL)
 
 public:
+    static constexpr int kMinWarnDays = 7;
+    static constexpr int kMaxWarnDays = 90;
+
     // An empty `publicKey` means no licence is required. `product` is the app's technical
     // name; `machineId` identifies this computer (QSysInfo::machineUniqueId()).
     LicenseManager(data::Database& db, QString filesDirectory, QString product,
@@ -51,6 +64,12 @@ public:
     [[nodiscard]] QString licensee() const { return m_check.license.licensee; }
     [[nodiscard]] QString edition() const { return m_check.license.edition; }
     [[nodiscard]] QDate expires() const { return m_check.license.expires; }
+    [[nodiscard]] QString readOnlyText() const;
+    [[nodiscard]] bool endingSoon() const { return endsWithin(warnDays()); }
+    [[nodiscard]] bool endingVerySoon() const { return endsWithin(kMinWarnDays); }
+    [[nodiscard]] QString endingText() const;
+    [[nodiscard]] int warnDays() const;
+    void setWarnDays(int days);
     [[nodiscard]] QString machineCode() const { return m_machineCode; }
 
     // Whether the licence enables `feature` (always true when no licence is required).
@@ -71,6 +90,9 @@ signals:
     void changed();
 
 private:
+    [[nodiscard]] QDate today() const;
+    // The licence is valid, and its last day is at most `days` away.
+    [[nodiscard]] bool endsWithin(int days) const;
     [[nodiscard]] QString keyPath() const;
     [[nodiscard]] core::LicenseCheck check(const QString& key) const;
     void apply(const core::LicenseCheck& check);

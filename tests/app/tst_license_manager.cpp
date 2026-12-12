@@ -134,6 +134,62 @@ private slots:
         QVERIFY(!canWrite());
     }
 
+    void announcesTheEnd()
+    {
+        const auto m = manager();
+        m->setToday(QDate(2026, 12, 12));
+        QVERIFY(m->activate(key(QDate(2027, 1, 31))));
+        const auto on = [&m](const QDate& day) {
+            m->setToday(day);
+            return m->endingText();
+        };
+        QCOMPARE(on(QDate(2026, 12, 31)), QString()); // 31 days
+        QVERIFY(!m->endingSoon());
+        QCOMPARE(on(QDate(2027, 1, 1)),
+                 QStringLiteral("Your licence ends on 31/01/2027, in 30 days."));
+        QVERIFY(m->endingSoon());
+        QVERIFY(!m->endingVerySoon());
+        on(QDate(2027, 1, 23));
+        QVERIFY(!m->endingVerySoon());
+        on(QDate(2027, 1, 24)); // 7 days
+        QVERIFY(m->endingVerySoon());
+        QCOMPARE(on(QDate(2027, 1, 30)), QStringLiteral("Your licence ends tomorrow."));
+        QCOMPARE(on(QDate(2027, 1, 31)), QStringLiteral("Your licence ends today."));
+        QCOMPARE(m->readOnlyText(), QString());
+
+        // Ended: said so, rather than "no licence".
+        QCOMPARE(on(QDate(2027, 2, 1)), QString());
+        QVERIFY(!m->endingSoon());
+        QVERIFY(m->readOnlyText().contains(QStringLiteral("your licence ended on 31/01/2027")));
+        m->remove();
+        QVERIFY(m->readOnlyText().contains(QStringLiteral("no valid licence")));
+    }
+
+    void warnsAsManyDaysBeforeAsSet()
+    {
+        auto m = manager();
+        QCOMPARE(m->warnDays(), 30);
+        m->setToday(QDate(2026, 12, 12));
+        QVERIFY(m->activate(key(QDate(2027, 1, 31)))); // in 50 days
+        QVERIFY(!m->endingSoon());
+        QSignalSpy changed(m.get(), &LicenseManager::changed);
+        m->setWarnDays(60);
+        QCOMPARE(changed.count(), 1);
+        QVERIFY(m->endingSoon());
+
+        m = manager(); // remembered
+        QCOMPARE(m->warnDays(), 60);
+        m->setWarnDays(0); // never switched off
+        QCOMPARE(m->warnDays(), LicenseManager::kMinWarnDays);
+        m->setWarnDays(1000);
+        QCOMPARE(m->warnDays(), LicenseManager::kMaxWarnDays);
+
+        // No end date, or no licence required: nothing to announce.
+        QVERIFY(m->activate(key()));
+        QVERIFY(!m->endingSoon());
+        QVERIFY(!manager(false)->endingSoon());
+    }
+
     void activatesFromAFile()
     {
         const auto m = manager();

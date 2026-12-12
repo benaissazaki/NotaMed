@@ -65,8 +65,9 @@ ColumnLayout {
     RowLayout {
         spacing: Theme.spacing.md
         StatusBadge {
-            tone: root.valid ? "success" : "warning"
-            text: root.describe(root.license.status)
+            tone: root.valid && !root.license.endingSoon ? "success" : "warning"
+            text: root.license.endingSoon ? root.license.endingText
+                                          : root.describe(root.license.status)
         }
     }
 
@@ -88,6 +89,25 @@ ColumnLayout {
                   : root.license.expires.toLocaleDateString(LanguageManager.locale, Locale.LongFormat)
             font: Theme.font.body
             color: Theme.color.ink
+        }
+    }
+
+    // Saved as changed, like the other settings.
+    FormField {
+        Layout.fillWidth: true
+        visible: root.valid && !isNaN(root.license.expires.getTime())
+        label: qsTr("Warn me before it ends (days)")
+        error: warnDays.acceptableInput ? ""
+               : qsTr("Between %1 and %2.").arg(root.license.minWarnDays).arg(root.license.maxWarnDays)
+        stretchContent: false
+
+        NumberField {
+            id: warnDays
+            objectName: "warnDays"
+            value: root.license.warnDays
+            from: root.license.minWarnDays
+            to: root.license.maxWarnDays
+            onEdited: (number) => root.license.warnDays = number
         }
     }
 

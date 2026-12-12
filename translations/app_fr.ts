@@ -24,17 +24,13 @@
         <translation>Réglages</translation>
     </message>
     <message>
-        <location filename="../src/Cabinet/App/pages/AppShell.qml" line="98"/>
-        <source>Read-only: no valid licence. Your data stays available to open, print and export.</source>
-        <translation>Lecture seule&#xa0;: aucune licence valide. Vos données restent consultables, imprimables et exportables.</translation>
-    </message>
-    <message>
         <location filename="../src/Cabinet/App/pages/AppShell.qml" line="99"/>
+        <location filename="../src/Cabinet/App/pages/AppShell.qml" line="109"/>
         <source>Enter a licence</source>
         <translation>Saisir une licence</translation>
     </message>
     <message>
-        <location filename="../src/Cabinet/App/pages/AppShell.qml" line="108"/>
+        <location filename="../src/Cabinet/App/pages/AppShell.qml" line="118"/>
         <source>View</source>
         <translation>Voir</translation>
     </message>
@@ -352,72 +348,82 @@
         <translation>Tous les fichiers (*)</translation>
     </message>
     <message>
-        <location filename="../src/Cabinet/App/pages/LicenseSection.qml" line="81"/>
+        <location filename="../src/Cabinet/App/pages/LicenseSection.qml" line="82"/>
         <source>Licensed to</source>
         <translation>Licence accordée à</translation>
     </message>
     <message>
-        <location filename="../src/Cabinet/App/pages/LicenseSection.qml" line="83"/>
+        <location filename="../src/Cabinet/App/pages/LicenseSection.qml" line="84"/>
         <source>Edition</source>
         <translation>Édition</translation>
     </message>
     <message>
-        <location filename="../src/Cabinet/App/pages/LicenseSection.qml" line="85"/>
+        <location filename="../src/Cabinet/App/pages/LicenseSection.qml" line="86"/>
         <source>Valid until</source>
         <translation>Valable jusqu’au</translation>
     </message>
     <message>
-        <location filename="../src/Cabinet/App/pages/LicenseSection.qml" line="87"/>
+        <location filename="../src/Cabinet/App/pages/LicenseSection.qml" line="88"/>
         <source>No end date</source>
         <translation>Sans date de fin</translation>
     </message>
     <message>
-        <location filename="../src/Cabinet/App/pages/LicenseSection.qml" line="96"/>
+        <location filename="../src/Cabinet/App/pages/LicenseSection.qml" line="99"/>
+        <source>Warn me before it ends (days)</source>
+        <translation>Me prévenir avant la fin (jours)</translation>
+    </message>
+    <message>
+        <location filename="../src/Cabinet/App/pages/LicenseSection.qml" line="101"/>
+        <source>Between %1 and %2.</source>
+        <translation>Entre %1 et %2.</translation>
+    </message>
+    <message>
+        <location filename="../src/Cabinet/App/pages/LicenseSection.qml" line="116"/>
         <source>Replace the key</source>
         <translation>Remplacer la clé</translation>
     </message>
     <message>
-        <location filename="../src/Cabinet/App/pages/LicenseSection.qml" line="96"/>
+        <location filename="../src/Cabinet/App/pages/LicenseSection.qml" line="116"/>
         <source>Licence key</source>
         <translation>Clé de licence</translation>
     </message>
     <message>
-        <location filename="../src/Cabinet/App/pages/LicenseSection.qml" line="101"/>
+        <location filename="../src/Cabinet/App/pages/LicenseSection.qml" line="121"/>
         <source>Paste the key you received (it starts with LIC1.)</source>
         <translation>Collez la clé reçue (elle commence par LIC1.)</translation>
     </message>
     <message>
-        <location filename="../src/Cabinet/App/pages/LicenseSection.qml" line="110"/>
+        <location filename="../src/Cabinet/App/pages/LicenseSection.qml" line="130"/>
         <source>Activate</source>
         <translation>Activer</translation>
     </message>
     <message>
-        <location filename="../src/Cabinet/App/pages/LicenseSection.qml" line="116"/>
+        <location filename="../src/Cabinet/App/pages/LicenseSection.qml" line="136"/>
         <source>Open a key file…</source>
         <translation>Ouvrir un fichier de clé…</translation>
     </message>
     <message>
-        <location filename="../src/Cabinet/App/pages/LicenseSection.qml" line="122"/>
+        <location filename="../src/Cabinet/App/pages/LicenseSection.qml" line="142"/>
         <source>Remove the licence</source>
         <translation>Retirer la licence</translation>
     </message>
     <message>
-        <location filename="../src/Cabinet/App/pages/LicenseSection.qml" line="130"/>
+        <location filename="../src/Cabinet/App/pages/LicenseSection.qml" line="150"/>
         <source>This computer&apos;s code</source>
         <translation>Code de cet ordinateur</translation>
     </message>
     <message>
-        <location filename="../src/Cabinet/App/pages/LicenseSection.qml" line="131"/>
+        <location filename="../src/Cabinet/App/pages/LicenseSection.qml" line="151"/>
         <source>For a key tied to this computer, send this code to the vendor.</source>
         <translation>Pour une clé liée à cet ordinateur, envoyez ce code au vendeur.</translation>
     </message>
     <message>
-        <location filename="../src/Cabinet/App/pages/LicenseSection.qml" line="144"/>
+        <location filename="../src/Cabinet/App/pages/LicenseSection.qml" line="164"/>
         <source>Copy</source>
         <translation>Copier</translation>
     </message>
     <message>
-        <location filename="../src/Cabinet/App/pages/LicenseSection.qml" line="149"/>
+        <location filename="../src/Cabinet/App/pages/LicenseSection.qml" line="169"/>
         <source>Copied</source>
         <translation>Copié</translation>
     </message>
@@ -1325,6 +1331,34 @@
         <location filename="../src/Cabinet/App/controllers/ConsultationFormController.cpp" line="153"/>
         <source>The consultation could not be deleted.</source>
         <translation>La consultation n’a pas pu être supprimée.</translation>
+    </message>
+</context>
+<context>
+    <name>cabinet::app::LicenseManager</name>
+    <message>
+        <location filename="../src/Cabinet/App/controllers/LicenseManager.cpp" line="93"/>
+        <source>Read-only: your licence ended on %1. Your data stays available to open, print and export.</source>
+        <translation>Lecture seule&#xa0;: votre licence s’est terminée le %1. Vos données restent consultables, imprimables et exportables.</translation>
+    </message>
+    <message>
+        <location filename="../src/Cabinet/App/controllers/LicenseManager.cpp" line="97"/>
+        <source>Read-only: no valid licence. Your data stays available to open, print and export.</source>
+        <translation>Lecture seule&#xa0;: aucune licence valide. Vos données restent consultables, imprimables et exportables.</translation>
+    </message>
+    <message>
+        <location filename="../src/Cabinet/App/controllers/LicenseManager.cpp" line="113"/>
+        <source>Your licence ends today.</source>
+        <translation>Votre licence se termine aujourd’hui.</translation>
+    </message>
+    <message>
+        <location filename="../src/Cabinet/App/controllers/LicenseManager.cpp" line="116"/>
+        <source>Your licence ends tomorrow.</source>
+        <translation>Votre licence se termine demain.</translation>
+    </message>
+    <message>
+        <location filename="../src/Cabinet/App/controllers/LicenseManager.cpp" line="118"/>
+        <source>Your licence ends on %1, in %2 days.</source>
+        <translation>Votre licence se termine le %1, dans %2 jours.</translation>
     </message>
 </context>
 <context>
