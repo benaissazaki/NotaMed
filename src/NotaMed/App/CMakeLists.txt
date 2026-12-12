@@ -8,6 +8,7 @@ qt_add_qml_module(notamed_appmodule
         StartupError.qml
         SupportReportPanel.qml
         pages/AppShell.qml
+        pages/BackupFolderField.qml
         pages/ConsultationEditor.qml
         pages/ConsultationLine.qml
         pages/HomePage.qml

@@ -7,9 +7,9 @@ import NotaMed.Theme
 import NotaMed.Components
 import NotaMed.App
 
-// First run, in steps, with a blue hero panel showing the progress. Each step is an item
-// in the StackLayout below, with its title in `steps`; a step can expose `valid()` to
-// stop the user going on. Ask only what the app needs to start.
+// First run, in steps, with a blue hero panel showing the progress: the licence, when
+// licensing is on, and the backup folder. Both can wait. A step's content can expose
+// `canLeave()` to stop the user going on.
 Page {
     id: page
 
@@ -19,13 +19,16 @@ Page {
     property int step: 0
     readonly property bool lastStep: step === steps.length - 1
 
-    readonly property var steps: [
-        { title: qsTr("Getting started"), subtitle: qsTr("A few things before you begin") }
-    ]
+    readonly property var steps: (AppServices.license.enabled
+        ? [{ title: qsTr("Your licence"), content: licenceStep,
+             subtitle: qsTr("The key you received. You can also enter it later.") }] : []).concat(
+        [{ title: qsTr("Your backups"), content: backupsStep,
+           subtitle: qsTr("Every day, a copy of all your data is saved in this folder.") }])
+
+    readonly property var content: stepLoader.item
 
     function next() {
-        const current = stepStack.children[step]
-        if (current && typeof current.valid === "function" && !current.valid())
+        if (content.canLeave && !content.canLeave())
             return
         if (lastStep)
             page.finished()
@@ -149,28 +152,10 @@ Page {
                         }
                     }
 
-                    StackLayout {
-                        id: stepStack
+                    Loader {
+                        id: stepLoader
                         Layout.fillWidth: true
-                        currentIndex: page.step
-
-                        // Step 1: replace with the app's own first question(s).
-                        ColumnLayout {
-                            spacing: Theme.spacing.lg
-
-                            FormField {
-                                Layout.fillWidth: true
-                                label: qsTr("Your data")
-                                helper: qsTr("Everything stays on this computer, in this folder.")
-
-                                Text {
-                                    text: AppServices.filesDirectory
-                                    font: Theme.font.body
-                                    color: Theme.color.ink
-                                    wrapMode: Text.WrapAnywhere
-                                }
-                            }
-                        }
+                        sourceComponent: page.steps[page.step].content
                     }
 
                     Item { Layout.preferredHeight: Theme.spacing.xl }
@@ -209,6 +194,21 @@ Page {
                     }
                 }
             }
+        }
+    }
+
+    Component {
+        id: licenceStep
+        LicenseSection {
+            // A key typed but not activated is not lost on going on.
+            function canLeave() { return activateTyped() }
+        }
+    }
+
+    Component {
+        id: backupsStep
+        BackupFolderField {
+            settings: BackupSettings {}
         }
     }
 }

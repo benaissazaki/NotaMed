@@ -45,6 +45,12 @@ ColumnLayout {
         root.message = ok ? "" : root.refusal(root.license.lastStatus())
         if (ok)
             keyField.value = ""
+        return ok
+    }
+
+    // Activates the key typed, if any. False when it is refused.
+    function activateTyped() {
+        return keyField.text.trim().length === 0 || activated(license.activate(keyField.text))
     }
 
     FileDialog {
@@ -118,6 +124,7 @@ ColumnLayout {
 
         TextAreaField {
             id: keyField
+            objectName: "licenceKey"
             placeholderText: qsTr("Paste the key you received (it starts with LIC1.)")
             error: root.message.length > 0
             onEdited: (text) => { keyField.value = text; root.message = "" }
@@ -130,7 +137,7 @@ ColumnLayout {
             text: qsTr("Activate")
             highlighted: true
             enabled: keyField.text.trim().length > 0
-            onClicked: root.activated(root.license.activate(keyField.text))
+            onClicked: root.activateTyped()
         }
         Button {
             text: qsTr("Open a key file…")

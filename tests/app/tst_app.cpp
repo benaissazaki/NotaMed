@@ -224,6 +224,60 @@ private slots:
         screenshot(language + QStringLiteral("-3-home-empty"));
     }
 
+    // The first steps of a build that requires a licence: the key, then the backup folder.
+    void firstSteps()
+    {
+        const auto keys = notamed::core::licenseKeyPair(QByteArray(32, '\x03'));
+        m_env.reset();
+        m_env = std::make_unique<TestEnvironment>(keys.publicKey);
+        start();
+        setLanguage(QStringLiteral("fr"));
+        QVERIFY(QMetaObject::invokeMethod(findPage("WelcomePage"), "started"));
+        QTest::qWait(500);
+        QObject* onboarding = findPage("OnboardingPage");
+        QVERIFY(onboarding);
+        screenshot(QStringLiteral("fr-2-first-steps-licence"));
+
+        // A wrong key keeps the doctor there; « Continuer » activates a good one.
+        QQuickItem* key = findItem(QStringLiteral("licenceKey"));
+        QVERIFY(key);
+        key->forceActiveFocus();
+        type("LIC1.wrong");
+        clickButton(QStringLiteral("Continuer"));
+        QCOMPARE(onboarding->property("step").toInt(), 0);
+        screenshot(QStringLiteral("fr-2-first-steps-refused"));
+        notamed::core::License l;
+        l.product = QCoreApplication::applicationName();
+        l.licensee = QStringLiteral("Cabinet Dr Benali");
+        l.issued = QDate(2026, 1, 1);
+        key->forceActiveFocus();
+        QTest::keyClick(window(), Qt::Key_A, Qt::ControlModifier);
+        type(notamed::core::signLicense(notamed::core::licensePayload(l), keys.secretKey)
+                 .toLatin1()
+                 .constData());
+        clickButton(QStringLiteral("Continuer"));
+        QVERIFY(!m_env->services->license()->readOnly());
+        QCOMPARE(onboarding->property("step").toInt(), 1);
+
+        // Choosing the folder makes a backup there at once.
+        const QString folder = m_env->filesDir.filePath(QStringLiteral("stick"));
+        QVERIFY(QDir().mkpath(folder));
+        QVERIFY(QMetaObject::invokeMethod(findPage("BackupFolderField"), "choose",
+                                          Q_ARG(QVariant, QUrl::fromLocalFile(folder))));
+        QTest::qWait(300);
+        QCOMPARE(QDir(folder).entryList({QStringLiteral("*.notamed")}).size(), 1);
+        screenshot(QStringLiteral("fr-2-first-steps-backups"));
+
+        // Back shows the licence, now active.
+        clickButton(QStringLiteral("Retour"));
+        screenshot(QStringLiteral("fr-2-first-steps-licence-active"));
+        clickButton(QStringLiteral("Continuer"));
+        clickButton(QStringLiteral("Terminer"));
+        QTest::qWait(500);
+        QVERIFY(m_env->services->onboarded());
+        QVERIFY(findPage("HomePage"));
+    }
+
     void shell_data() { languages(); }
 
     void shell()

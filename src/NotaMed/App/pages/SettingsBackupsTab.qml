@@ -17,17 +17,7 @@ ColumnLayout {
     spacing: Theme.spacing.xl
 
     BackupSettings {
-        id: settings
-    }
-
-    FolderDialog {
-        id: folderDialog
-        title: qsTr("Choose the backup folder")
-        currentFolder: settings.folderUrl
-        onAccepted: {
-            settings.chooseFolder(selectedFolder)
-            AppServices.backups.backUpNow() // at once: does the new folder work?
-        }
+        id: backupSettings
     }
 
     // Restoring: choose a file, see what it holds, confirm.
@@ -35,7 +25,7 @@ ColumnLayout {
         id: restoreFileDialog
         objectName: "restoreFileDialog"
         title: qsTr("Choose the backup to restore")
-        currentFolder: settings.folderUrl
+        currentFolder: backupSettings.folderUrl
         nameFilters: [qsTr("NotaMed backups (*.notamed)")]
         onAccepted: {
             const preview = AppServices.backups.preview(selectedFile)
@@ -82,35 +72,9 @@ ColumnLayout {
                 wrapMode: Text.Wrap
             }
 
-            FormField {
+            BackupFolderField {
                 Layout.fillWidth: true
-                label: qsTr("Backup folder")
-                helper: qsTr("A USB stick or another disk is safer: a copy on this computer is lost with it.")
-
-                RowLayout {
-                    spacing: Theme.spacing.md
-
-                    Text {
-                        Layout.fillWidth: true
-                        text: settings.folder
-                        font: Theme.font.body
-                        color: Theme.color.ink
-                        wrapMode: Text.WrapAnywhere
-                    }
-                    Button {
-                        text: qsTr("Change…")
-                        onClicked: folderDialog.open()
-                    }
-                }
-            }
-
-            Text {
-                Layout.fillWidth: true
-                readonly property bool failed: AppServices.backups.error.length > 0
-                text: failed ? AppServices.backups.error : AppServices.backups.lastBackupText
-                font: Theme.font.body
-                color: failed ? Theme.color.danger : Theme.color.ink
-                wrapMode: Text.Wrap
+                settings: backupSettings
             }
 
             RowLayout {
@@ -159,15 +123,15 @@ ColumnLayout {
                     Layout.alignment: Qt.AlignTop
                     label: qsTr("Latest backups kept")
                     error: daily.acceptableInput ? ""
-                           : qsTr("Between 1 and %1.").arg(settings.maxDaily)
+                           : qsTr("Between 1 and %1.").arg(backupSettings.maxDaily)
                     stretchContent: false
 
                     NumberField {
                         id: daily
-                        value: settings.daily
+                        value: backupSettings.daily
                         from: 1
-                        to: settings.maxDaily
-                        onEdited: (number) => settings.daily = number
+                        to: backupSettings.maxDaily
+                        onEdited: (number) => backupSettings.daily = number
                     }
                 }
                 FormField {
@@ -175,14 +139,14 @@ ColumnLayout {
                     Layout.alignment: Qt.AlignTop
                     label: qsTr("Then one a month, for (months)")
                     error: months.acceptableInput ? ""
-                           : qsTr("Between 0 and %1 months.").arg(settings.maxMonths)
+                           : qsTr("Between 0 and %1 months.").arg(backupSettings.maxMonths)
                     stretchContent: false
 
                     NumberField {
                         id: months
-                        value: settings.months
-                        to: settings.maxMonths
-                        onEdited: (number) => settings.months = number
+                        value: backupSettings.months
+                        to: backupSettings.maxMonths
+                        onEdited: (number) => backupSettings.months = number
                     }
                 }
             }

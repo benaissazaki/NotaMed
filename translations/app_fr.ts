@@ -36,6 +36,29 @@
     </message>
 </context>
 <context>
+    <name>BackupFolderField</name>
+    <message>
+        <location filename="../src/NotaMed/App/pages/BackupFolderField.qml" line="24"/>
+        <source>Choose the backup folder</source>
+        <translation>Choisir le dossier des sauvegardes</translation>
+    </message>
+    <message>
+        <location filename="../src/NotaMed/App/pages/BackupFolderField.qml" line="31"/>
+        <source>Backup folder</source>
+        <translation>Dossier des sauvegardes</translation>
+    </message>
+    <message>
+        <location filename="../src/NotaMed/App/pages/BackupFolderField.qml" line="32"/>
+        <source>A USB stick or another disk is safer: a copy on this computer is lost with it.</source>
+        <translation>Une clé USB ou un autre disque est plus sûr&#xa0;: une copie sur cet ordinateur disparaît avec lui.</translation>
+    </message>
+    <message>
+        <location filename="../src/NotaMed/App/pages/BackupFolderField.qml" line="45"/>
+        <source>Change…</source>
+        <translation>Changer…</translation>
+    </message>
+</context>
+<context>
     <name>Chip</name>
     <message>
         <location filename="../src/NotaMed/Components/Chip.qml" line="10"/>
@@ -333,97 +356,97 @@
         <translation>Ce n’est pas une clé de licence valide. Vérifiez qu’elle a été copiée en entier.</translation>
     </message>
     <message>
-        <location filename="../src/NotaMed/App/pages/LicenseSection.qml" line="52"/>
+        <location filename="../src/NotaMed/App/pages/LicenseSection.qml" line="58"/>
         <source>Open a licence key</source>
         <translation>Ouvrir une clé de licence</translation>
     </message>
     <message>
-        <location filename="../src/NotaMed/App/pages/LicenseSection.qml" line="54"/>
+        <location filename="../src/NotaMed/App/pages/LicenseSection.qml" line="60"/>
         <source>Licence keys (*.lic *.key *.txt)</source>
         <translation>Clés de licence (*.lic *.key *.txt)</translation>
     </message>
     <message>
-        <location filename="../src/NotaMed/App/pages/LicenseSection.qml" line="54"/>
+        <location filename="../src/NotaMed/App/pages/LicenseSection.qml" line="60"/>
         <source>All files (*)</source>
         <translation>Tous les fichiers (*)</translation>
     </message>
     <message>
-        <location filename="../src/NotaMed/App/pages/LicenseSection.qml" line="82"/>
+        <location filename="../src/NotaMed/App/pages/LicenseSection.qml" line="88"/>
         <source>Licensed to</source>
         <translation>Licence accordée à</translation>
     </message>
     <message>
-        <location filename="../src/NotaMed/App/pages/LicenseSection.qml" line="84"/>
+        <location filename="../src/NotaMed/App/pages/LicenseSection.qml" line="90"/>
         <source>Edition</source>
         <translation>Édition</translation>
     </message>
     <message>
-        <location filename="../src/NotaMed/App/pages/LicenseSection.qml" line="86"/>
+        <location filename="../src/NotaMed/App/pages/LicenseSection.qml" line="92"/>
         <source>Valid until</source>
         <translation>Valable jusqu’au</translation>
     </message>
     <message>
-        <location filename="../src/NotaMed/App/pages/LicenseSection.qml" line="88"/>
+        <location filename="../src/NotaMed/App/pages/LicenseSection.qml" line="94"/>
         <source>No end date</source>
         <translation>Sans date de fin</translation>
     </message>
     <message>
-        <location filename="../src/NotaMed/App/pages/LicenseSection.qml" line="99"/>
+        <location filename="../src/NotaMed/App/pages/LicenseSection.qml" line="105"/>
         <source>Warn me before it ends (days)</source>
         <translation>Me prévenir avant la fin (jours)</translation>
     </message>
     <message>
-        <location filename="../src/NotaMed/App/pages/LicenseSection.qml" line="101"/>
+        <location filename="../src/NotaMed/App/pages/LicenseSection.qml" line="107"/>
         <source>Between %1 and %2.</source>
         <translation>Entre %1 et %2.</translation>
     </message>
     <message>
-        <location filename="../src/NotaMed/App/pages/LicenseSection.qml" line="116"/>
+        <location filename="../src/NotaMed/App/pages/LicenseSection.qml" line="122"/>
         <source>Replace the key</source>
         <translation>Remplacer la clé</translation>
     </message>
     <message>
-        <location filename="../src/NotaMed/App/pages/LicenseSection.qml" line="116"/>
+        <location filename="../src/NotaMed/App/pages/LicenseSection.qml" line="122"/>
         <source>Licence key</source>
         <translation>Clé de licence</translation>
     </message>
     <message>
-        <location filename="../src/NotaMed/App/pages/LicenseSection.qml" line="121"/>
+        <location filename="../src/NotaMed/App/pages/LicenseSection.qml" line="128"/>
         <source>Paste the key you received (it starts with LIC1.)</source>
         <translation>Collez la clé reçue (elle commence par LIC1.)</translation>
     </message>
     <message>
-        <location filename="../src/NotaMed/App/pages/LicenseSection.qml" line="130"/>
+        <location filename="../src/NotaMed/App/pages/LicenseSection.qml" line="137"/>
         <source>Activate</source>
         <translation>Activer</translation>
     </message>
     <message>
-        <location filename="../src/NotaMed/App/pages/LicenseSection.qml" line="136"/>
+        <location filename="../src/NotaMed/App/pages/LicenseSection.qml" line="143"/>
         <source>Open a key file…</source>
         <translation>Ouvrir un fichier de clé…</translation>
     </message>
     <message>
-        <location filename="../src/NotaMed/App/pages/LicenseSection.qml" line="142"/>
+        <location filename="../src/NotaMed/App/pages/LicenseSection.qml" line="149"/>
         <source>Remove the licence</source>
         <translation>Retirer la licence</translation>
     </message>
     <message>
-        <location filename="../src/NotaMed/App/pages/LicenseSection.qml" line="150"/>
+        <location filename="../src/NotaMed/App/pages/LicenseSection.qml" line="157"/>
         <source>This computer&apos;s code</source>
         <translation>Code de cet ordinateur</translation>
     </message>
     <message>
-        <location filename="../src/NotaMed/App/pages/LicenseSection.qml" line="151"/>
+        <location filename="../src/NotaMed/App/pages/LicenseSection.qml" line="158"/>
         <source>For a key tied to this computer, send this code to the vendor.</source>
         <translation>Pour une clé liée à cet ordinateur, envoyez ce code au vendeur.</translation>
     </message>
     <message>
-        <location filename="../src/NotaMed/App/pages/LicenseSection.qml" line="164"/>
+        <location filename="../src/NotaMed/App/pages/LicenseSection.qml" line="171"/>
         <source>Copy</source>
         <translation>Copier</translation>
     </message>
     <message>
-        <location filename="../src/NotaMed/App/pages/LicenseSection.qml" line="169"/>
+        <location filename="../src/NotaMed/App/pages/LicenseSection.qml" line="176"/>
         <source>Copied</source>
         <translation>Copié</translation>
     </message>
@@ -572,47 +595,47 @@
 <context>
     <name>OnboardingPage</name>
     <message>
-        <location filename="../src/NotaMed/App/pages/OnboardingPage.qml" line="23"/>
-        <source>Getting started</source>
-        <translation>Premiers pas</translation>
-    </message>
-    <message>
-        <location filename="../src/NotaMed/App/pages/OnboardingPage.qml" line="23"/>
-        <source>A few things before you begin</source>
-        <translation>Quelques réglages avant de commencer</translation>
-    </message>
-    <message>
-        <location filename="../src/NotaMed/App/pages/OnboardingPage.qml" line="99"/>
+        <location filename="../src/NotaMed/App/pages/OnboardingPage.qml" line="101"/>
         <source>You can change all of this later in Settings.</source>
         <translation>Vous pourrez tout modifier plus tard dans les Réglages.</translation>
     </message>
     <message>
-        <location filename="../src/NotaMed/App/pages/OnboardingPage.qml" line="131"/>
+        <location filename="../src/NotaMed/App/pages/OnboardingPage.qml" line="133"/>
         <source>Step %1 of %2</source>
         <translation>Étape %1 sur %2</translation>
     </message>
     <message>
-        <location filename="../src/NotaMed/App/pages/OnboardingPage.qml" line="163"/>
-        <source>Your data</source>
-        <translation>Vos données</translation>
+        <location filename="../src/NotaMed/App/pages/OnboardingPage.qml" line="23"/>
+        <source>Your licence</source>
+        <translation>Votre licence</translation>
     </message>
     <message>
-        <location filename="../src/NotaMed/App/pages/OnboardingPage.qml" line="164"/>
-        <source>Everything stays on this computer, in this folder.</source>
-        <translation>Tout reste sur cet ordinateur, dans ce dossier.</translation>
+        <location filename="../src/NotaMed/App/pages/OnboardingPage.qml" line="24"/>
+        <source>The key you received. You can also enter it later.</source>
+        <translation>La clé que vous avez reçue. Vous pourrez aussi la saisir plus tard.</translation>
     </message>
     <message>
-        <location filename="../src/NotaMed/App/pages/OnboardingPage.qml" line="200"/>
+        <location filename="../src/NotaMed/App/pages/OnboardingPage.qml" line="25"/>
+        <source>Your backups</source>
+        <translation>Vos sauvegardes</translation>
+    </message>
+    <message>
+        <location filename="../src/NotaMed/App/pages/OnboardingPage.qml" line="26"/>
+        <source>Every day, a copy of all your data is saved in this folder.</source>
+        <translation>Chaque jour, une copie de toutes vos données est enregistrée dans ce dossier.</translation>
+    </message>
+    <message>
+        <location filename="../src/NotaMed/App/pages/OnboardingPage.qml" line="184"/>
         <source>Back</source>
         <translation>Retour</translation>
     </message>
     <message>
-        <location filename="../src/NotaMed/App/pages/OnboardingPage.qml" line="206"/>
+        <location filename="../src/NotaMed/App/pages/OnboardingPage.qml" line="190"/>
         <source>Finish</source>
         <translation>Terminer</translation>
     </message>
     <message>
-        <location filename="../src/NotaMed/App/pages/OnboardingPage.qml" line="206"/>
+        <location filename="../src/NotaMed/App/pages/OnboardingPage.qml" line="190"/>
         <source>Continue</source>
         <translation>Continuer</translation>
     </message>
@@ -962,107 +985,87 @@
 <context>
     <name>SettingsBackupsTab</name>
     <message>
-        <location filename="../src/NotaMed/App/pages/SettingsBackupsTab.qml" line="25"/>
-        <source>Choose the backup folder</source>
-        <translation>Choisir le dossier des sauvegardes</translation>
-    </message>
-    <message>
-        <location filename="../src/NotaMed/App/pages/SettingsBackupsTab.qml" line="37"/>
+        <location filename="../src/NotaMed/App/pages/SettingsBackupsTab.qml" line="27"/>
         <source>Choose the backup to restore</source>
         <translation>Choisir la sauvegarde à restaurer</translation>
     </message>
     <message>
-        <location filename="../src/NotaMed/App/pages/SettingsBackupsTab.qml" line="39"/>
+        <location filename="../src/NotaMed/App/pages/SettingsBackupsTab.qml" line="29"/>
         <source>NotaMed backups (*.notamed)</source>
         <translation>Sauvegardes NotaMed (*.notamed)</translation>
     </message>
     <message>
-        <location filename="../src/NotaMed/App/pages/SettingsBackupsTab.qml" line="57"/>
+        <location filename="../src/NotaMed/App/pages/SettingsBackupsTab.qml" line="47"/>
         <source>Restore this backup?</source>
         <translation>Restaurer cette sauvegarde&#xa0;?</translation>
     </message>
     <message>
-        <location filename="../src/NotaMed/App/pages/SettingsBackupsTab.qml" line="58"/>
+        <location filename="../src/NotaMed/App/pages/SettingsBackupsTab.qml" line="48"/>
         <source>Restore</source>
         <translation>Restaurer</translation>
     </message>
     <message>
-        <location filename="../src/NotaMed/App/pages/SettingsBackupsTab.qml" line="65"/>
+        <location filename="../src/NotaMed/App/pages/SettingsBackupsTab.qml" line="55"/>
         <source>This file cannot be restored</source>
         <translation>Ce fichier ne peut pas être restauré</translation>
     </message>
     <message>
-        <location filename="../src/NotaMed/App/pages/SettingsBackupsTab.qml" line="66"/>
+        <location filename="../src/NotaMed/App/pages/SettingsBackupsTab.qml" line="56"/>
         <source>OK</source>
         <translation>OK</translation>
     </message>
     <message>
-        <location filename="../src/NotaMed/App/pages/SettingsBackupsTab.qml" line="79"/>
+        <location filename="../src/NotaMed/App/pages/SettingsBackupsTab.qml" line="69"/>
         <source>Every day, a copy of all your data is saved in this folder.</source>
         <translation>Chaque jour, une copie de toutes vos données est enregistrée dans ce dossier.</translation>
     </message>
     <message>
-        <location filename="../src/NotaMed/App/pages/SettingsBackupsTab.qml" line="87"/>
-        <source>Backup folder</source>
-        <translation>Dossier des sauvegardes</translation>
-    </message>
-    <message>
         <location filename="../src/NotaMed/App/pages/SettingsBackupsTab.qml" line="88"/>
-        <source>A USB stick or another disk is safer: a copy on this computer is lost with it.</source>
-        <translation>Une clé USB ou un autre disque est plus sûr&#xa0;: une copie sur cet ordinateur disparaît avec lui.</translation>
-    </message>
-    <message>
-        <location filename="../src/NotaMed/App/pages/SettingsBackupsTab.qml" line="101"/>
-        <source>Change…</source>
-        <translation>Changer…</translation>
-    </message>
-    <message>
-        <location filename="../src/NotaMed/App/pages/SettingsBackupsTab.qml" line="124"/>
         <source>Backed up ✓</source>
         <translation>Sauvegardé ✓</translation>
     </message>
     <message>
-        <location filename="../src/NotaMed/App/pages/SettingsBackupsTab.qml" line="124"/>
+        <location filename="../src/NotaMed/App/pages/SettingsBackupsTab.qml" line="88"/>
         <source>Back up now</source>
         <translation>Sauvegarder maintenant</translation>
     </message>
     <message>
-        <location filename="../src/NotaMed/App/pages/SettingsBackupsTab.qml" line="136"/>
+        <location filename="../src/NotaMed/App/pages/SettingsBackupsTab.qml" line="100"/>
         <source>Restore a backup…</source>
         <translation>Restaurer une sauvegarde…</translation>
     </message>
     <message>
-        <location filename="../src/NotaMed/App/pages/SettingsBackupsTab.qml" line="160"/>
+        <location filename="../src/NotaMed/App/pages/SettingsBackupsTab.qml" line="124"/>
         <source>Latest backups kept</source>
         <translation>Dernières sauvegardes gardées</translation>
     </message>
     <message>
-        <location filename="../src/NotaMed/App/pages/SettingsBackupsTab.qml" line="162"/>
+        <location filename="../src/NotaMed/App/pages/SettingsBackupsTab.qml" line="126"/>
         <source>Between 1 and %1.</source>
         <translation>Entre 1 et %1.</translation>
     </message>
     <message>
-        <location filename="../src/NotaMed/App/pages/SettingsBackupsTab.qml" line="176"/>
+        <location filename="../src/NotaMed/App/pages/SettingsBackupsTab.qml" line="140"/>
         <source>Then one a month, for (months)</source>
         <translation>Puis une par mois, pendant (mois)</translation>
     </message>
     <message>
-        <location filename="../src/NotaMed/App/pages/SettingsBackupsTab.qml" line="178"/>
+        <location filename="../src/NotaMed/App/pages/SettingsBackupsTab.qml" line="142"/>
         <source>Between 0 and %1 months.</source>
         <translation>Entre 0 et %1 mois.</translation>
     </message>
     <message>
-        <location filename="../src/NotaMed/App/pages/SettingsBackupsTab.qml" line="192"/>
+        <location filename="../src/NotaMed/App/pages/SettingsBackupsTab.qml" line="156"/>
         <source>Older backups are deleted automatically. Saved automatically.</source>
         <translation>Les sauvegardes plus anciennes sont effacées automatiquement. Enregistré automatiquement.</translation>
     </message>
     <message>
-        <location filename="../src/NotaMed/App/pages/SettingsBackupsTab.qml" line="205"/>
+        <location filename="../src/NotaMed/App/pages/SettingsBackupsTab.qml" line="169"/>
         <source>Your data</source>
         <translation>Vos données</translation>
     </message>
     <message>
-        <location filename="../src/NotaMed/App/pages/SettingsBackupsTab.qml" line="206"/>
+        <location filename="../src/NotaMed/App/pages/SettingsBackupsTab.qml" line="170"/>
         <source>Everything stays on this computer, in this folder.</source>
         <translation>Tout reste sur cet ordinateur, dans ce dossier.</translation>
     </message>
