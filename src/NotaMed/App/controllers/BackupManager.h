@@ -51,8 +51,8 @@ public:
     [[nodiscard]] QString error() const { return m_error; }
     [[nodiscard]] QString fallbackFolder() const { return m_fallbackFolder; }
 
-    // Today's backup, made now: it replaces an earlier one of today. True when it reached
-    // the chosen folder.
+    // Today's backup, made now: it replaces an earlier one of today, kept under another name
+    // if it holds more patients. True when it reached the chosen folder.
     Q_INVOKABLE bool backUpNow();
     // At startup: today's backup, unless the chosen folder has it already.
     void backUpIfDue();

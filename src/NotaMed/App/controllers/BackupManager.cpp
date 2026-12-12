@@ -86,7 +86,9 @@ QString BackupManager::overdueText() const
 bool BackupManager::backUpTo(const QString& folder, const QDateTime& now)
 {
     try {
-        data::writeBackup(m_db, m_imagesDirectory, data::dailyBackupPath(folder, now.date()), now);
+        const QString path = data::dailyBackupPath(folder, now.date());
+        data::keepFullerBackup(m_db, path);
+        data::writeBackup(m_db, m_imagesDirectory, path, now);
         data::pruneBackups(folder, now.date(), m_settings.retention());
         return true;
     } catch (const data::BackupError& e) {

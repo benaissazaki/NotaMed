@@ -231,6 +231,26 @@ QString dailyBackupPath(const QString& folder, const QDate& day)
         QStringLiteral("Sauvegarde %1.notamed").arg(day.toString(Qt::ISODate)));
 }
 
+void keepFullerBackup(Database& db, const QString& filePath)
+{
+    BackupInfo info;
+    try {
+        info = inspectBackup(filePath);
+    } catch (const BackupError&) {
+        return; // none yet, or nothing that could be restored
+    }
+    if (info.patients <= db.connection().execAndGet("SELECT count(*) FROM patient").getInt()) {
+        return;
+    }
+    const QString kept = QFileInfo(filePath).dir().filePath(
+        QStringLiteral("Sauvegarde %1.notamed")
+            .arg(info.createdAt.toString(QStringLiteral("yyyy-MM-dd HH-mm"))));
+    if (!QFile::rename(filePath, kept)) {
+        throw BackupError(BackupError::Reason::CannotWrite,
+                          "Cannot rename " + filePath.toStdString());
+    }
+}
+
 std::vector<DailyBackup> dailyBackups(const QString& folder)
 {
     std::vector<DailyBackup> backups;

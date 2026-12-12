@@ -56,6 +56,11 @@ struct DailyBackup
 // Where the daily backup of `day` goes in `folder`.
 [[nodiscard]] QString dailyBackupPath(const QString& folder, const QDate& day);
 
+// Before today's backup `filePath` is replaced: when it holds more patients than `db` (that of
+// another computer, on a USB stick chosen on a new one), renames it with its time,
+// "Sauvegarde 2026-12-11 09-12.notamed", so that it is kept. Throws BackupError.
+void keepFullerBackup(Database& db, const QString& filePath);
+
 // The daily backups in `folder`, newest first. Files with any other name are left out.
 [[nodiscard]] std::vector<DailyBackup> dailyBackups(const QString& folder);
 

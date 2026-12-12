@@ -118,6 +118,34 @@ private slots:
         QCOMPARE(data::dailyBackups(folder()).size(), std::size_t(1));
     }
 
+    // A new computer is given the USB stick that holds today's backup of the old one.
+    void keepsTheBackupOfAnotherComputer()
+    {
+        addPatient();
+        addPatient();
+        QVERIFY(backups().backUpNow());
+        const QTemporaryDir stick;
+        QVERIFY(QFile::copy(today(folder()), today(stick.path())));
+
+        start(); // the new computer, with one patient added to try it
+        addPatient();
+        m_now = m_now.addSecs(3600);
+        BackupSettings().chooseFolder(url(stick.path()));
+        QVERIFY(backups().backUpNow());
+        QVERIFY(backups().backUpNow()); // on quitting
+
+        const QString old = stick.filePath(QStringLiteral("Sauvegarde 2026-12-11 09-12.notamed"));
+        QCOMPARE(patientsIn(old), 2);
+        QCOMPARE(patientsIn(today(stick.path())), 1);
+
+        // It can be restored, and the next backup holds it all.
+        QVERIFY(backups().restore(url(old)).value(QStringLiteral("ok")).toBool());
+        QCOMPARE(patients(), 2);
+        QVERIFY(backups().backUpNow());
+        QCOMPARE(patientsIn(today(stick.path())), 2);
+        QCOMPARE(patientsIn(old), 2);
+    }
+
     void keepsBackupsHereWhenTheFolderIsMissing()
     {
         QVERIFY(backups().backUpNow());
