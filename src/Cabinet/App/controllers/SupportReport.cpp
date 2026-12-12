@@ -118,11 +118,11 @@ QStringList SupportReport::computer()
 
 QStringList SupportReport::licence()
 {
-    const AppServices* services = AppServices::instance();
+    AppServices* services = AppServices::instance();
     if (services == nullptr) {
         return {};
     }
-    const LicenseManager* license = AppServices::instance()->license();
+    const LicenseManager* license = services->license();
     if (!license->enabled()) {
         return {};
     }

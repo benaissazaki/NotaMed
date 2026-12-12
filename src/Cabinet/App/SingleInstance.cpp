@@ -38,7 +38,8 @@ SingleInstance::SingleInstance(const QString& dataDirectory, QObject* parent)
 
 bool SingleInstance::start()
 {
-    if (!m_lock.tryLock(0)) {
+    // Without a lock file (a full disk, say), open all the same.
+    if (!m_lock.tryLock(0) && m_lock.error() == QLockFile::LockFailedError) {
         if (tellRunningCopy()) {
             return false;
         }

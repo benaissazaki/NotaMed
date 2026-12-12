@@ -58,6 +58,15 @@ private slots:
         QVERIFY(closing->wait());
     }
 
+    void opensWithoutALockFile()
+    {
+        const QTemporaryDir dir;
+        QFile blocker(dir.filePath(QStringLiteral("blocker")));
+        QVERIFY(blocker.open(QIODevice::WriteOnly));
+        SingleInstance first(dir.filePath(QStringLiteral("blocker/folder"))); // cannot exist
+        QVERIFY(first.start());
+    }
+
     void createsTheDataFolder()
     {
         const QTemporaryDir dir;
