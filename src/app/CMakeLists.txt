@@ -62,6 +62,9 @@ endif()
 # without installing anything. Only the "app" component: SQLite would add its headers.
 if(WIN32)
     install(TARGETS cabinet RUNTIME DESTINATION bin COMPONENT app)
+    # Where the QML files are: Qt copies the modules they import.
+    set_target_properties(cabinet PROPERTIES
+        QT_QML_IMPORT_SCANNER_EXTRA_ROOT_PATHS "${PROJECT_SOURCE_DIR}/src/Cabinet")
     qt_generate_deploy_qml_app_script(TARGET cabinet OUTPUT_SCRIPT cabinet_deploy_script
                                       NO_COMPILER_RUNTIME)
     install(SCRIPT "${cabinet_deploy_script}" COMPONENT app)
