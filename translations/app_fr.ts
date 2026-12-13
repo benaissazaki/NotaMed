@@ -122,27 +122,32 @@
         <translation>Maladies</translation>
     </message>
     <message>
-        <location filename="../src/NotaMed/App/pages/ConsultationEditor.qml" line="133"/>
+        <location filename="../src/NotaMed/App/pages/ConsultationEditor.qml" line="137"/>
         <source>Medications</source>
         <translation>Médicaments</translation>
     </message>
     <message>
-        <location filename="../src/NotaMed/App/pages/ConsultationEditor.qml" line="146"/>
+        <location filename="../src/NotaMed/App/pages/ConsultationEditor.qml" line="159"/>
         <source>Medication</source>
         <translation>Médicament</translation>
     </message>
     <message>
-        <location filename="../src/NotaMed/App/pages/ConsultationEditor.qml" line="152"/>
+        <location filename="../src/NotaMed/App/pages/ConsultationEditor.qml" line="165"/>
         <source>Quantity</source>
         <translation>Quantité</translation>
     </message>
     <message>
-        <location filename="../src/NotaMed/App/pages/ConsultationEditor.qml" line="186"/>
+        <location filename="../src/NotaMed/App/pages/ConsultationEditor.qml" line="199"/>
         <source>Add a medication</source>
         <translation>Ajouter un médicament</translation>
     </message>
     <message>
-        <location filename="../src/NotaMed/App/pages/ConsultationEditor.qml" line="204"/>
+        <location filename="../src/NotaMed/App/pages/ConsultationEditor.qml" line="144"/>
+        <source>Same medications as on %1</source>
+        <translation>Mêmes médicaments que le %1</translation>
+    </message>
+    <message>
+        <location filename="../src/NotaMed/App/pages/ConsultationEditor.qml" line="217"/>
         <source>Delete this consultation…</source>
         <translation>Supprimer cette consultation…</translation>
     </message>
@@ -1211,7 +1216,7 @@
     <message>
         <location filename="../src/NotaMed/App/pages/SettingsSupportTab.qml" line="33"/>
         <source>NotaMed uses Qt, under the GNU LGPL licence, and other free software. The legal notices are in the “licenses” folder, where NotaMed is installed.</source>
-        <translation>NotaMed utilise Qt, sous licence GNU LGPL, et d’autres logiciels libres. Les mentions légales sont dans le dossier « licenses », là où NotaMed est installé.</translation>
+        <translation>NotaMed utilise Qt, sous licence GNU LGPL, et d’autres logiciels libres. Les mentions légales sont dans le dossier «&#xa0;licenses&#xa0;», là où NotaMed est installé.</translation>
     </message>
 </context>
 <context>
@@ -1365,37 +1370,37 @@
 <context>
     <name>notamed::app::ConsultationFormController</name>
     <message>
-        <location filename="../src/NotaMed/App/controllers/ConsultationFormController.cpp" line="97"/>
+        <location filename="../src/NotaMed/App/controllers/ConsultationFormController.cpp" line="117"/>
         <source>Incomplete date: day, month and year (DD/MM/YYYY).</source>
         <translation>Date incomplète&#xa0;: jour, mois et année (JJ/MM/AAAA).</translation>
     </message>
     <message>
-        <location filename="../src/NotaMed/App/controllers/ConsultationFormController.cpp" line="117"/>
+        <location filename="../src/NotaMed/App/controllers/ConsultationFormController.cpp" line="137"/>
         <source>Enter the date.</source>
         <translation>Saisissez la date.</translation>
     </message>
     <message>
-        <location filename="../src/NotaMed/App/controllers/ConsultationFormController.cpp" line="120"/>
+        <location filename="../src/NotaMed/App/controllers/ConsultationFormController.cpp" line="140"/>
         <source>This date is in the future.</source>
         <translation>Cette date est dans le futur.</translation>
     </message>
     <message>
-        <location filename="../src/NotaMed/App/controllers/ConsultationFormController.cpp" line="127"/>
+        <location filename="../src/NotaMed/App/controllers/ConsultationFormController.cpp" line="147"/>
         <source>Enter the medication, or clear the quantity.</source>
         <translation>Saisissez le médicament, ou effacez la quantité.</translation>
     </message>
     <message>
-        <location filename="../src/NotaMed/App/controllers/ConsultationFormController.cpp" line="131"/>
+        <location filename="../src/NotaMed/App/controllers/ConsultationFormController.cpp" line="151"/>
         <source>A medication is missing.</source>
         <translation>Il manque un médicament.</translation>
     </message>
     <message>
-        <location filename="../src/NotaMed/App/controllers/ConsultationFormController.cpp" line="138"/>
+        <location filename="../src/NotaMed/App/controllers/ConsultationFormController.cpp" line="158"/>
         <source>The consultation could not be saved.</source>
         <translation>La consultation n’a pas pu être enregistrée.</translation>
     </message>
     <message>
-        <location filename="../src/NotaMed/App/controllers/ConsultationFormController.cpp" line="153"/>
+        <location filename="../src/NotaMed/App/controllers/ConsultationFormController.cpp" line="173"/>
         <source>The consultation could not be deleted.</source>
         <translation>La consultation n’a pas pu être supprimée.</translation>
     </message>

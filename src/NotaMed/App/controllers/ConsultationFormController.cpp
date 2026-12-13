@@ -58,11 +58,31 @@ bool ConsultationFormController::hasMedications() const
     });
 }
 
+QString ConsultationFormController::renewableDate() const
+{
+    return isNew() ? formDate(m_renewableDate) : QString();
+}
+
 void ConsultationFormController::startNew(const QString& patientId)
 {
     Consultation consultation;
     consultation.patientId = QUuid::fromString(patientId);
     consultation.date = QDate::currentDate();
+    m_renewable.clear();
+    m_renewableDate = {};
+    try {
+        // Newest first.
+        for (const Consultation& earlier :
+             AppServices::instance()->consultations().listForPatient(consultation.patientId)) {
+            if (!earlier.lines.empty()) {
+                m_renewable = earlier.lines;
+                m_renewableDate = earlier.date;
+                break;
+            }
+        }
+    } catch (const data::DataError& e) {
+        qWarning("Cannot read the earlier consultations: %s", e.what());
+    }
     show(consultation);
     m_lines.append(); // ready for the first medication
 }
@@ -166,6 +186,13 @@ void ConsultationFormController::clearError(const QString& field)
         m_errors.remove(QStringLiteral("form"));
         emit errorsChanged();
     }
+}
+
+void ConsultationFormController::renew()
+{
+    m_lines.setLines(m_renewable);
+    clearError(QStringLiteral("lines"));
+    emit changed();
 }
 
 void ConsultationFormController::addLine()

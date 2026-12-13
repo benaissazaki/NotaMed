@@ -29,6 +29,9 @@ class ConsultationFormController : public QObject
     Q_PROPERTY(bool modified READ modified NOTIFY changed FINAL)
     // Some line names a medication: there is something to prescribe.
     Q_PROPERTY(bool hasMedications READ hasMedications NOTIFY changed FINAL)
+    // The date (DD/MM/YYYY) of the patient's latest consultation with medications, which
+    // renew() copies; "" when there is none, or once the consultation is saved.
+    Q_PROPERTY(QString renewableDate READ renewableDate NOTIFY loaded FINAL)
     // Field name -> message; "form" for a problem that is not about one field.
     Q_PROPERTY(QVariantMap errors READ errors NOTIFY errorsChanged FINAL)
 
@@ -41,6 +44,7 @@ public:
     [[nodiscard]] bool isNew() const { return m_original.id.isNull(); }
     [[nodiscard]] bool modified() const;
     [[nodiscard]] bool hasMedications() const;
+    [[nodiscard]] QString renewableDate() const;
     [[nodiscard]] QVariantMap errors() const { return m_errors; }
 
     // A new consultation for the patient, dated today, with one empty medication line.
@@ -55,6 +59,9 @@ public:
     Q_INVOKABLE bool remove();
     Q_INVOKABLE void clearError(const QString& field);
 
+    // Replaces the lines with the medications and quantities of the `renewableDate`
+    // consultation.
+    Q_INVOKABLE void renew();
     Q_INVOKABLE void addLine();
     Q_INVOKABLE void removeLine(int row);
     Q_INVOKABLE void setMedicationName(int row, const QString& name);
@@ -78,6 +85,8 @@ private:
     QString m_symptoms;
     QString m_diseases;
     ConsultationLinesModel m_lines;
+    std::vector<core::ConsultationLine> m_renewable; // what renew() copies
+    QDate m_renewableDate;
     core::Consultation m_original; // as loaded or saved, to tell whether the form is modified
     QVariantMap m_errors;
 };

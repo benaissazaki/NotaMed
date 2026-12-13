@@ -129,10 +129,23 @@ ScrollView {
                 width: parent.width
                 spacing: Theme.spacing.md
 
-                Text {
-                    text: qsTr("Medications")
-                    font: Theme.font.sectionTitle
-                    color: Theme.color.ink
+                RowLayout {
+                    Layout.fillWidth: true
+
+                    Text {
+                        Layout.fillWidth: true
+                        text: qsTr("Medications")
+                        font: Theme.font.sectionTitle
+                        color: Theme.color.ink
+                    }
+
+                    // Offered until a medication is entered: it replaces the lines.
+                    LinkButton {
+                        text: qsTr("Same medications as on %1").arg(root.form.renewableDate)
+                        visible: root.form.renewableDate.length > 0 && !root.form.hasMedications
+                        enabled: !root.readOnly
+                        onClicked: root.form.renew()
+                    }
                 }
 
                 // Column headings

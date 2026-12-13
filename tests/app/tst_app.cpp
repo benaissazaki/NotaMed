@@ -801,6 +801,22 @@ private slots:
         QCOMPARE(c.lines[1].quantity, QStringLiteral("3 sachets"));
         QCOMPARE(m_env->services->medications().list().size(), std::size_t(4)); // Smecta added
 
+        // The next consultation can take the same medications in one click.
+        QVERIFY(QMetaObject::invokeMethod(file, "openConsultation", Q_ARG(QVariant, QString())));
+        QTest::qWait(300);
+        screenshot(QStringLiteral("fr-18-renew"));
+        clickButton(QStringLiteral("Mêmes médicaments que le %1")
+                        .arg(QDate::currentDate().toString(u"dd/MM/yyyy")));
+        screenshot(QStringLiteral("fr-18-renewed"));
+        auto* renewed = page->findChild<notamed::app::ConsultationFormController*>();
+        QVERIFY(renewed);
+        QCOMPARE(renewed->lines()->rowCount(), 2);
+        QVERIFY(renewed->hasMedications());
+        renewed->discard();
+        QTest::keyClick(window(), Qt::Key_Escape);
+        QTest::qWait(200);
+        QVERIFY(!file->property("consultationOpen").toBool());
+
         // Reopened, Ctrl+P shows its prescription, ready to print; Esc closes it.
         notamed::core::Practice practice;
         practice.doctorName = QStringLiteral("Dr Karim Haddad");

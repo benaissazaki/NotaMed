@@ -47,7 +47,11 @@
       [*Cliquez sur Enregistrer.*],
     )
   },
-  shot("consultation", 84mm, marks: ((2, 0.895, 0.375), (3, 0.405, 0.76), (4, 0.8, 0.76), (5, 0.935, 0.104))),
+  {
+    shot("consultation", 84mm, marks: ((2, 0.895, 0.375), (3, 0.405, 0.76), (4, 0.8, 0.76), (5, 0.935, 0.104)))
+    v(2mm)
+    block(width: 84mm)[*Même ordonnance que la dernière fois~?* Cliquez sur *Mêmes médicaments que le…*, à droite du titre *Médicaments*~: ils sont repris avec leurs quantités.]
+  },
 )
 
 = Imprimer l’ordonnance

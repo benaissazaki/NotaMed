@@ -189,6 +189,47 @@ private slots:
         QCOMPARE(medicationsChanged.count(), 1); // nothing new
     }
 
+    void renewsTheLatestPrescription()
+    {
+        ConsultationFormController form;
+        form.startNew(m_patientId);
+        QVERIFY(form.renewableDate().isEmpty()); // the first consultation
+
+        form.setProperty("date", QStringLiteral("03/02/2020"));
+        form.setMedicationName(0, QStringLiteral("Glucophage 850 mg"));
+        form.setQuantity(0, QStringLiteral("1 matin et soir"));
+        form.addLine();
+        form.setMedicationName(1, QStringLiteral("Amlor 5 mg"));
+        QVERIFY(form.save());
+        QVERIFY(form.renewableDate().isEmpty()); // saved: nothing to renew into
+
+        // A later consultation without medications is passed over.
+        form.startNew(m_patientId);
+        form.setProperty("date", QStringLiteral("04/02/2020"));
+        form.setProperty("symptoms", QStringLiteral("Contrôle"));
+        QVERIFY(form.save());
+
+        form.startNew(m_patientId);
+        QCOMPARE(form.renewableDate(), QStringLiteral("03/02/2020"));
+        QVERIFY(!form.modified());
+        form.renew();
+        QVERIFY(form.modified());
+        QCOMPARE(form.lines()->rowCount(), 2);
+        QCOMPARE(line(form, 0, ConsultationLinesModel::MedicationNameRole).toString(),
+                 QStringLiteral("Glucophage 850 mg"));
+        QCOMPARE(line(form, 0, ConsultationLinesModel::QuantityRole).toString(),
+                 QStringLiteral("1 matin et soir"));
+        QVERIFY(line(form, 1, ConsultationLinesModel::KnownRole).toBool());
+        QVERIFY(form.save());
+
+        // The earlier consultation is not changed by it.
+        const auto all =
+            m_env->services->consultations().listForPatient(QUuid::fromString(m_patientId));
+        QCOMPARE(all.size(), std::size_t(3));
+        QCOMPARE(all.front().lines, all.back().lines);
+        QVERIFY(all.front().id != all.back().id);
+    }
+
     void removes()
     {
         ConsultationFormController form;
