@@ -33,7 +33,7 @@
 
 #let display(size, body) = text(font: "Fraunces", size: size, weight: 600, body)
 
-#let guide(title: "", subtitle: "", size: 10.5pt, body) = {
+#let guide(title: "", subtitle: "", size: 10.5pt, url: none, body) = {
   set document(title: "NotaMed - " + title)
   set page(
     paper: "a4",
@@ -42,7 +42,7 @@
       set text(size: 8.5pt)
       line(length: 100%, stroke: 0.4pt)
       v(-6pt)
-      grid(columns: (1fr, auto), [NotaMed · #title],
+      grid(columns: (1fr, auto), [NotaMed · #title#if url != none [ · #link(url)]],
         [Page #counter(page).display() sur #counter(page).final().first()])
     },
   )
