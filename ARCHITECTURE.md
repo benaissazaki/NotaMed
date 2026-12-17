@@ -1,6 +1,6 @@
 # Architecture
 
-A fully local desktop application (mobile possible later) in C++20 and Qt 6, storing its
+A fully local desktop application in C++20 and Qt 6, storing its
 data in SQLite. Nothing leaves the user's computer.
 
 ## Project structure
