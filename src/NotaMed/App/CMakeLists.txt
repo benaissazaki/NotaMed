@@ -12,7 +12,6 @@ qt_add_qml_module(notamed_appmodule
         pages/ConsultationEditor.qml
         pages/ConsultationLine.qml
         pages/HomePage.qml
-        pages/LicenseSection.qml
         pages/MedicationField.qml
         pages/MedicationDialog.qml
         pages/MedicationsPage.qml
@@ -42,8 +41,6 @@ qt_add_qml_module(notamed_appmodule
         controllers/FormDates.h
         controllers/LanguageManager.h
         controllers/LanguageManager.cpp
-        controllers/LicenseManager.h
-        controllers/LicenseManager.cpp
         controllers/PreviewFiles.h
         controllers/PatientFormController.h
         controllers/PatientFormController.cpp

@@ -32,7 +32,6 @@ ColumnLayout {
         ColumnLayout {
             width: parent.width
             spacing: Theme.spacing.lg
-            enabled: !AppServices.license.readOnly
 
             Text {
                 Layout.fillWidth: true

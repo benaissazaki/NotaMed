@@ -5,10 +5,6 @@ notamed_add_test(tst_app
     SOURCES tst_app.cpp TestEnvironment.h
     LIBS notamed_appmodule Qt6::QuickControls2 ${notamed_qml_plugins})
 
-notamed_add_test(tst_license_manager
-    SOURCES tst_license_manager.cpp TestEnvironment.h
-    LIBS notamed_appmodule ${notamed_qml_plugins})
-
 notamed_add_test(tst_patient_form
     SOURCES tst_patient_form.cpp TestEnvironment.h
     LIBS notamed_appmodule ${notamed_qml_plugins})

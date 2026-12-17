@@ -91,25 +91,6 @@ Page {
             Layout.fillHeight: true
             spacing: 0
 
-            // Without a valid licence: everything can be read, nothing changed.
-            Banner {
-                Layout.fillWidth: true
-                visible: AppServices.license.readOnly
-                text: AppServices.license.readOnlyText
-                actionText: shell.showsSettings("licence") ? "" : qsTr("Enter a licence")
-                onActionClicked: shell.openSettings("licence")
-            }
-
-            // The licence ends soon: said on the home page, then everywhere in the last days.
-            Banner {
-                Layout.fillWidth: true
-                visible: AppServices.license.endingVerySoon
-                         || (AppServices.license.endingSoon && shell.section === "home")
-                text: AppServices.license.endingText
-                actionText: shell.showsSettings("licence") ? "" : qsTr("Enter a licence")
-                onActionClicked: shell.openSettings("licence")
-            }
-
             // Backups have not reached their folder for a week.
             Banner {
                 Layout.fillWidth: true

@@ -89,8 +89,7 @@ QString SupportReport::text()
     QStringList lines{
         tr("NotaMed report, %1")
             .arg(QDateTime::currentDateTime().toString(QStringLiteral("dd/MM/yyyy HH:mm")))};
-    for (const QStringList& section :
-         {computer(), licence(), data(), backups(), printers(), log()}) {
+    for (const QStringList& section : {computer(), data(), backups(), printers(), log()}) {
         if (!section.isEmpty()) {
             lines << QString() << section;
         }
@@ -114,26 +113,6 @@ QStringList SupportReport::computer()
                      .arg(qRound(screen->devicePixelRatio() * 100));
     }
     return lines;
-}
-
-QStringList SupportReport::licence()
-{
-    AppServices* services = AppServices::instance();
-    if (services == nullptr) {
-        return {};
-    }
-    const LicenseManager* license = services->license();
-    if (!license->enabled()) {
-        return {};
-    }
-    QString state = license->readOnlyText();
-    if (!license->readOnly()) {
-        state = license->expires().isValid()
-                    ? tr("valid until %1").arg(formDate(license->expires()))
-                    : tr("valid, no end date");
-    }
-    return {tr("Licence: %1 (%2)").arg(state, license->status()),
-            tr("This computer's code: %1").arg(license->machineCode())};
 }
 
 QStringList SupportReport::data()

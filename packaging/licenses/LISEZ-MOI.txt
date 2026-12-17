@@ -25,9 +25,6 @@ SQLite - https://www.sqlite.org
 SQLiteCpp - https://github.com/SRombauts/SQLiteCpp
     Licence MIT : voir SQLiteCpp\LICENSE.txt
 
-Monocypher - https://monocypher.org
-    Licence BSD à 2 clauses : voir Monocypher\LICENCE.md
-
 Mesa et LLVM (opengl32sw.dll) - https://www.mesa3d.org et https://llvm.org
     Licences MIT et LLVM : voir le dossier Mesa.
 

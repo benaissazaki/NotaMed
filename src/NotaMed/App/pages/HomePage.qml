@@ -75,7 +75,6 @@ Page {
                 id: newPatient
                 text: qsTr("New patient")
                 highlighted: true
-                enabled: !AppServices.license.readOnly
                 onClicked: page.newPatientRequested()
                 ToolTip.visible: hovered
                 ToolTip.delay: 600

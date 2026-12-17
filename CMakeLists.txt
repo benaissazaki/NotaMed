@@ -11,7 +11,6 @@ set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_EXTENSIONS OFF)
 
 option(NOTAMED_BUILD_TESTS "Build unit tests" ON)
-option(NOTAMED_ENABLE_LICENSING "Require a licence key (tools/license); unlicensed apps are read-only" ON)
 option(NOTAMED_ENABLE_SANITIZERS "Build with AddressSanitizer and UndefinedBehaviorSanitizer" OFF)
 
 find_package(Qt6 6.9 REQUIRED COMPONENTS
@@ -41,7 +40,6 @@ include(Dependencies)
 
 add_subdirectory(resources)
 add_subdirectory(src)
-add_subdirectory(tools/license)
 
 if(NOTAMED_BUILD_TESTS)
     find_package(Qt6 REQUIRED COMPONENTS Test QuickTest)

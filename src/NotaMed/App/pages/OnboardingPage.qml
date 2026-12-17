@@ -7,9 +7,8 @@ import NotaMed.Theme
 import NotaMed.Components
 import NotaMed.App
 
-// First run, in steps, with a blue hero panel showing the progress: the licence, when
-// licensing is on, and the backup folder. Both can wait. A step's content can expose
-// `canLeave()` to stop the user going on.
+// First run, in steps, with a blue hero panel showing the progress: for now, the backup
+// folder, which can wait. A step's content can expose `canLeave()` to stop the user going on.
 Page {
     id: page
 
@@ -19,11 +18,10 @@ Page {
     property int step: 0
     readonly property bool lastStep: step === steps.length - 1
 
-    readonly property var steps: (AppServices.license.enabled
-        ? [{ title: qsTr("Your licence"), content: licenceStep,
-             subtitle: qsTr("The key you received. You can also enter it later.") }] : []).concat(
-        [{ title: qsTr("Your backups"), content: backupsStep,
-           subtitle: qsTr("Every day, a copy of all your data is saved in this folder.") }])
+    readonly property var steps: [
+        { title: qsTr("Your backups"), content: backupsStep,
+          subtitle: qsTr("Every day, a copy of all your data is saved in this folder.") }
+    ]
 
     readonly property var content: stepLoader.item
 
@@ -194,14 +192,6 @@ Page {
                     }
                 }
             }
-        }
-    }
-
-    Component {
-        id: licenceStep
-        LicenseSection {
-            // A key typed but not activated is not lost on going on.
-            function canLeave() { return activateTyped() }
         }
     }
 

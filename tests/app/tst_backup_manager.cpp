@@ -2,7 +2,6 @@
 #include "TestEnvironment.h"
 #include "controllers/BackupManager.h"
 #include "controllers/BackupSettings.h"
-#include "core/licensing/License.h"
 #include "data/Backups.h"
 
 #include <QDir>
@@ -23,10 +22,10 @@ class TestBackupManager : public QObject
     std::unique_ptr<TestEnvironment> m_env;
     QDateTime m_now;
 
-    void start(const QByteArray& licenseKey = {})
+    void start()
     {
         m_env.reset(); // its destructor unregisters the services: before the new ones
-        m_env = std::make_unique<TestEnvironment>(licenseKey);
+        m_env = std::make_unique<TestEnvironment>();
         backups().setClock([this] { return m_now; });
     }
 
@@ -337,14 +336,6 @@ private slots:
         }
         QCOMPARE(
             QDir(folder()).entryList({QStringLiteral("Sauvegarde avant*")}, QDir::Files).size(), 1);
-    }
-
-    void backsUpWithoutALicence()
-    {
-        start(notamed::core::licenseKeyPair(QByteArray(32, '\x03')).publicKey);
-        QVERIFY(m_env->services->license()->readOnly());
-        QVERIFY(backups().backUpNow());
-        QVERIFY(QFile::exists(today(folder())));
     }
 };
 

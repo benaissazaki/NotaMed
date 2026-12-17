@@ -25,12 +25,6 @@
     </message>
     <message>
         <location filename="../src/NotaMed/App/pages/AppShell.qml" line="99"/>
-        <location filename="../src/NotaMed/App/pages/AppShell.qml" line="109"/>
-        <source>Enter a licence</source>
-        <translation>Saisir une licence</translation>
-    </message>
-    <message>
-        <location filename="../src/NotaMed/App/pages/AppShell.qml" line="118"/>
         <source>View</source>
         <translation>Voir</translation>
     </message>
@@ -82,72 +76,72 @@
 <context>
     <name>ConsultationEditor</name>
     <message>
-        <location filename="../src/NotaMed/App/pages/ConsultationEditor.qml" line="43"/>
+        <location filename="../src/NotaMed/App/pages/ConsultationEditor.qml" line="42"/>
         <source>Delete this consultation?</source>
         <translation>Supprimer cette consultation&#xa0;?</translation>
     </message>
     <message>
-        <location filename="../src/NotaMed/App/pages/ConsultationEditor.qml" line="44"/>
+        <location filename="../src/NotaMed/App/pages/ConsultationEditor.qml" line="43"/>
         <source>The consultation of %1 will be deleted for good. This cannot be undone.</source>
         <translation>La consultation du %1 sera supprimée définitivement. Cette action est irréversible.</translation>
     </message>
     <message>
-        <location filename="../src/NotaMed/App/pages/ConsultationEditor.qml" line="46"/>
+        <location filename="../src/NotaMed/App/pages/ConsultationEditor.qml" line="45"/>
         <source>Delete</source>
         <translation>Supprimer</translation>
     </message>
     <message>
-        <location filename="../src/NotaMed/App/pages/ConsultationEditor.qml" line="59"/>
+        <location filename="../src/NotaMed/App/pages/ConsultationEditor.qml" line="58"/>
         <source>New consultation</source>
         <translation>Nouvelle consultation</translation>
     </message>
     <message>
-        <location filename="../src/NotaMed/App/pages/ConsultationEditor.qml" line="60"/>
+        <location filename="../src/NotaMed/App/pages/ConsultationEditor.qml" line="59"/>
         <source>Consultation of %1</source>
         <translation>Consultation du %1</translation>
     </message>
     <message>
-        <location filename="../src/NotaMed/App/pages/ConsultationEditor.qml" line="86"/>
+        <location filename="../src/NotaMed/App/pages/ConsultationEditor.qml" line="84"/>
         <source>Date</source>
         <translation>Date</translation>
     </message>
     <message>
-        <location filename="../src/NotaMed/App/pages/ConsultationEditor.qml" line="101"/>
+        <location filename="../src/NotaMed/App/pages/ConsultationEditor.qml" line="99"/>
         <source>Symptoms</source>
         <translation>Symptômes</translation>
     </message>
     <message>
-        <location filename="../src/NotaMed/App/pages/ConsultationEditor.qml" line="113"/>
+        <location filename="../src/NotaMed/App/pages/ConsultationEditor.qml" line="111"/>
         <source>Diseases</source>
         <translation>Maladies</translation>
     </message>
     <message>
-        <location filename="../src/NotaMed/App/pages/ConsultationEditor.qml" line="137"/>
+        <location filename="../src/NotaMed/App/pages/ConsultationEditor.qml" line="135"/>
         <source>Medications</source>
         <translation>Médicaments</translation>
     </message>
     <message>
-        <location filename="../src/NotaMed/App/pages/ConsultationEditor.qml" line="159"/>
+        <location filename="../src/NotaMed/App/pages/ConsultationEditor.qml" line="156"/>
         <source>Medication</source>
         <translation>Médicament</translation>
     </message>
     <message>
-        <location filename="../src/NotaMed/App/pages/ConsultationEditor.qml" line="165"/>
+        <location filename="../src/NotaMed/App/pages/ConsultationEditor.qml" line="162"/>
         <source>Quantity</source>
         <translation>Quantité</translation>
     </message>
     <message>
-        <location filename="../src/NotaMed/App/pages/ConsultationEditor.qml" line="199"/>
+        <location filename="../src/NotaMed/App/pages/ConsultationEditor.qml" line="195"/>
         <source>Add a medication</source>
         <translation>Ajouter un médicament</translation>
     </message>
     <message>
-        <location filename="../src/NotaMed/App/pages/ConsultationEditor.qml" line="144"/>
+        <location filename="../src/NotaMed/App/pages/ConsultationEditor.qml" line="142"/>
         <source>Same medications as on %1</source>
         <translation>Mêmes médicaments que le %1</translation>
     </message>
     <message>
-        <location filename="../src/NotaMed/App/pages/ConsultationEditor.qml" line="217"/>
+        <location filename="../src/NotaMed/App/pages/ConsultationEditor.qml" line="212"/>
         <source>Delete this consultation…</source>
         <translation>Supprimer cette consultation…</translation>
     </message>
@@ -268,192 +262,39 @@
         <translation>Nouveau patient</translation>
     </message>
     <message>
-        <location filename="../src/NotaMed/App/pages/HomePage.qml" line="82"/>
+        <location filename="../src/NotaMed/App/pages/HomePage.qml" line="81"/>
         <source>Shortcut: Ctrl+N</source>
         <translation>Raccourci&#xa0;: Ctrl+N</translation>
     </message>
     <message>
-        <location filename="../src/NotaMed/App/pages/HomePage.qml" line="85"/>
+        <location filename="../src/NotaMed/App/pages/HomePage.qml" line="84"/>
         <source>Find a patient</source>
         <translation>Chercher un patient</translation>
     </message>
     <message>
-        <location filename="../src/NotaMed/App/pages/HomePage.qml" line="89"/>
+        <location filename="../src/NotaMed/App/pages/HomePage.qml" line="88"/>
         <source>Shortcut: Ctrl+F</source>
         <translation>Raccourci&#xa0;: Ctrl+F</translation>
     </message>
     <message>
-        <location filename="../src/NotaMed/App/pages/HomePage.qml" line="95"/>
+        <location filename="../src/NotaMed/App/pages/HomePage.qml" line="94"/>
         <source>Recent consultations</source>
         <translation>Consultations récentes</translation>
     </message>
     <message>
-        <location filename="../src/NotaMed/App/pages/HomePage.qml" line="114"/>
+        <location filename="../src/NotaMed/App/pages/HomePage.qml" line="113"/>
         <source>No consultations yet</source>
         <translation>Aucune consultation pour l’instant</translation>
     </message>
     <message>
-        <location filename="../src/NotaMed/App/pages/HomePage.qml" line="115"/>
+        <location filename="../src/NotaMed/App/pages/HomePage.qml" line="114"/>
         <source>The latest ones will show here.</source>
         <translation>Les dernières s’afficheront ici.</translation>
     </message>
     <message>
-        <location filename="../src/NotaMed/App/pages/HomePage.qml" line="184"/>
+        <location filename="../src/NotaMed/App/pages/HomePage.qml" line="183"/>
         <source>No diagnosis written</source>
         <translation>Aucun diagnostic noté</translation>
-    </message>
-</context>
-<context>
-    <name>LicenseSection</name>
-    <message>
-        <location filename="../src/NotaMed/App/pages/LicenseSection.qml" line="25"/>
-        <source>Active</source>
-        <translation>Active</translation>
-    </message>
-    <message>
-        <location filename="../src/NotaMed/App/pages/LicenseSection.qml" line="26"/>
-        <source>No licence: read-only</source>
-        <translation>Pas de licence&#xa0;: lecture seule</translation>
-    </message>
-    <message>
-        <location filename="../src/NotaMed/App/pages/LicenseSection.qml" line="27"/>
-        <source>Expired: read-only</source>
-        <translation>Expirée&#xa0;: lecture seule</translation>
-    </message>
-    <message>
-        <location filename="../src/NotaMed/App/pages/LicenseSection.qml" line="28"/>
-        <source>For another computer: read-only</source>
-        <translation>Pour un autre ordinateur&#xa0;: lecture seule</translation>
-    </message>
-    <message>
-        <location filename="../src/NotaMed/App/pages/LicenseSection.qml" line="29"/>
-        <source>For another application: read-only</source>
-        <translation>Pour une autre application&#xa0;: lecture seule</translation>
-    </message>
-    <message>
-        <location filename="../src/NotaMed/App/pages/LicenseSection.qml" line="30"/>
-        <source>Not valid: read-only</source>
-        <translation>Non valide&#xa0;: lecture seule</translation>
-    </message>
-    <message>
-        <location filename="../src/NotaMed/App/pages/LicenseSection.qml" line="36"/>
-        <source>This key has expired.</source>
-        <translation>Cette clé a expiré.</translation>
-    </message>
-    <message>
-        <location filename="../src/NotaMed/App/pages/LicenseSection.qml" line="37"/>
-        <source>This key is for another computer. Send the vendor the code below.</source>
-        <translation>Cette clé est destinée à un autre ordinateur. Envoyez au vendeur le code ci-dessous.</translation>
-    </message>
-    <message>
-        <location filename="../src/NotaMed/App/pages/LicenseSection.qml" line="38"/>
-        <source>This key is for another application.</source>
-        <translation>Cette clé est destinée à une autre application.</translation>
-    </message>
-    <message>
-        <location filename="../src/NotaMed/App/pages/LicenseSection.qml" line="39"/>
-        <source>The key could not be saved in the data folder.</source>
-        <translation>La clé n’a pas pu être enregistrée dans le dossier des données.</translation>
-    </message>
-    <message>
-        <location filename="../src/NotaMed/App/pages/LicenseSection.qml" line="40"/>
-        <source>This is not a valid licence key. Check it was copied whole.</source>
-        <translation>Ce n’est pas une clé de licence valide. Vérifiez qu’elle a été copiée en entier.</translation>
-    </message>
-    <message>
-        <location filename="../src/NotaMed/App/pages/LicenseSection.qml" line="58"/>
-        <source>Open a licence key</source>
-        <translation>Ouvrir une clé de licence</translation>
-    </message>
-    <message>
-        <location filename="../src/NotaMed/App/pages/LicenseSection.qml" line="60"/>
-        <source>Licence keys (*.lic *.key *.txt)</source>
-        <translation>Clés de licence (*.lic *.key *.txt)</translation>
-    </message>
-    <message>
-        <location filename="../src/NotaMed/App/pages/LicenseSection.qml" line="60"/>
-        <source>All files (*)</source>
-        <translation>Tous les fichiers (*)</translation>
-    </message>
-    <message>
-        <location filename="../src/NotaMed/App/pages/LicenseSection.qml" line="88"/>
-        <source>Licensed to</source>
-        <translation>Licence accordée à</translation>
-    </message>
-    <message>
-        <location filename="../src/NotaMed/App/pages/LicenseSection.qml" line="90"/>
-        <source>Edition</source>
-        <translation>Édition</translation>
-    </message>
-    <message>
-        <location filename="../src/NotaMed/App/pages/LicenseSection.qml" line="92"/>
-        <source>Valid until</source>
-        <translation>Valable jusqu’au</translation>
-    </message>
-    <message>
-        <location filename="../src/NotaMed/App/pages/LicenseSection.qml" line="94"/>
-        <source>No end date</source>
-        <translation>Sans date de fin</translation>
-    </message>
-    <message>
-        <location filename="../src/NotaMed/App/pages/LicenseSection.qml" line="105"/>
-        <source>Warn me before it ends (days)</source>
-        <translation>Me prévenir avant la fin (jours)</translation>
-    </message>
-    <message>
-        <location filename="../src/NotaMed/App/pages/LicenseSection.qml" line="107"/>
-        <source>Between %1 and %2.</source>
-        <translation>Entre %1 et %2.</translation>
-    </message>
-    <message>
-        <location filename="../src/NotaMed/App/pages/LicenseSection.qml" line="122"/>
-        <source>Replace the key</source>
-        <translation>Remplacer la clé</translation>
-    </message>
-    <message>
-        <location filename="../src/NotaMed/App/pages/LicenseSection.qml" line="122"/>
-        <source>Licence key</source>
-        <translation>Clé de licence</translation>
-    </message>
-    <message>
-        <location filename="../src/NotaMed/App/pages/LicenseSection.qml" line="128"/>
-        <source>Paste the key you received (it starts with LIC1.)</source>
-        <translation>Collez la clé reçue (elle commence par LIC1.)</translation>
-    </message>
-    <message>
-        <location filename="../src/NotaMed/App/pages/LicenseSection.qml" line="137"/>
-        <source>Activate</source>
-        <translation>Activer</translation>
-    </message>
-    <message>
-        <location filename="../src/NotaMed/App/pages/LicenseSection.qml" line="143"/>
-        <source>Open a key file…</source>
-        <translation>Ouvrir un fichier de clé…</translation>
-    </message>
-    <message>
-        <location filename="../src/NotaMed/App/pages/LicenseSection.qml" line="149"/>
-        <source>Remove the licence</source>
-        <translation>Retirer la licence</translation>
-    </message>
-    <message>
-        <location filename="../src/NotaMed/App/pages/LicenseSection.qml" line="157"/>
-        <source>This computer&apos;s code</source>
-        <translation>Code de cet ordinateur</translation>
-    </message>
-    <message>
-        <location filename="../src/NotaMed/App/pages/LicenseSection.qml" line="158"/>
-        <source>For a key tied to this computer, send this code to the vendor.</source>
-        <translation>Pour une clé liée à cet ordinateur, envoyez ce code au vendeur.</translation>
-    </message>
-    <message>
-        <location filename="../src/NotaMed/App/pages/LicenseSection.qml" line="171"/>
-        <source>Copy</source>
-        <translation>Copier</translation>
-    </message>
-    <message>
-        <location filename="../src/NotaMed/App/pages/LicenseSection.qml" line="176"/>
-        <source>Copied</source>
-        <translation>Copié</translation>
     </message>
 </context>
 <context>
@@ -477,52 +318,52 @@
 <context>
     <name>MedicationDialog</name>
     <message>
-        <location filename="../src/NotaMed/App/pages/MedicationDialog.qml" line="47"/>
+        <location filename="../src/NotaMed/App/pages/MedicationDialog.qml" line="46"/>
         <source>New medication</source>
         <translation>Nouveau médicament</translation>
     </message>
     <message>
-        <location filename="../src/NotaMed/App/pages/MedicationDialog.qml" line="47"/>
+        <location filename="../src/NotaMed/App/pages/MedicationDialog.qml" line="46"/>
         <source>Edit the medication</source>
         <translation>Modifier le médicament</translation>
     </message>
     <message>
-        <location filename="../src/NotaMed/App/pages/MedicationDialog.qml" line="55"/>
+        <location filename="../src/NotaMed/App/pages/MedicationDialog.qml" line="54"/>
         <source>Name</source>
         <translation>Nom</translation>
     </message>
     <message>
-        <location filename="../src/NotaMed/App/pages/MedicationDialog.qml" line="56"/>
+        <location filename="../src/NotaMed/App/pages/MedicationDialog.qml" line="55"/>
         <source>For example: Doliprane 1000 mg</source>
         <translation>Par exemple&#xa0;: Doliprane 1000 mg</translation>
     </message>
     <message>
-        <location filename="../src/NotaMed/App/pages/MedicationDialog.qml" line="97"/>
+        <location filename="../src/NotaMed/App/pages/MedicationDialog.qml" line="95"/>
         <source>Delete…</source>
         <translation>Supprimer…</translation>
     </message>
     <message>
-        <location filename="../src/NotaMed/App/pages/MedicationDialog.qml" line="102"/>
+        <location filename="../src/NotaMed/App/pages/MedicationDialog.qml" line="100"/>
         <source>Cancel</source>
         <translation>Annuler</translation>
     </message>
     <message>
-        <location filename="../src/NotaMed/App/pages/MedicationDialog.qml" line="106"/>
+        <location filename="../src/NotaMed/App/pages/MedicationDialog.qml" line="104"/>
         <source>Save</source>
         <translation>Enregistrer</translation>
     </message>
     <message>
-        <location filename="../src/NotaMed/App/pages/MedicationDialog.qml" line="122"/>
+        <location filename="../src/NotaMed/App/pages/MedicationDialog.qml" line="120"/>
         <source>Delete “%1” from the list?</source>
         <translation>Supprimer «&#xa0;%1&#xa0;» de la liste&#xa0;?</translation>
     </message>
     <message>
-        <location filename="../src/NotaMed/App/pages/MedicationDialog.qml" line="133"/>
+        <location filename="../src/NotaMed/App/pages/MedicationDialog.qml" line="131"/>
         <source>Keep it</source>
         <translation>Le garder</translation>
     </message>
     <message>
-        <location filename="../src/NotaMed/App/pages/MedicationDialog.qml" line="137"/>
+        <location filename="../src/NotaMed/App/pages/MedicationDialog.qml" line="135"/>
         <source>Delete</source>
         <translation>Supprimer</translation>
     </message>
@@ -530,33 +371,33 @@
 <context>
     <name>MedicationsPage</name>
     <message>
-        <location filename="../src/NotaMed/App/pages/MedicationsPage.qml" line="77"/>
+        <location filename="../src/NotaMed/App/pages/MedicationsPage.qml" line="74"/>
         <source>Medications</source>
         <translation>Médicaments</translation>
     </message>
     <message>
-        <location filename="../src/NotaMed/App/pages/MedicationsPage.qml" line="82"/>
-        <location filename="../src/NotaMed/App/pages/MedicationsPage.qml" line="251"/>
+        <location filename="../src/NotaMed/App/pages/MedicationsPage.qml" line="79"/>
+        <location filename="../src/NotaMed/App/pages/MedicationsPage.qml" line="246"/>
         <source>New medication</source>
         <translation>Nouveau médicament</translation>
     </message>
     <message>
-        <location filename="../src/NotaMed/App/pages/MedicationsPage.qml" line="88"/>
+        <location filename="../src/NotaMed/App/pages/MedicationsPage.qml" line="84"/>
         <source>Shortcut: Ctrl+N</source>
         <translation>Raccourci&#xa0;: Ctrl+N</translation>
     </message>
     <message>
-        <location filename="../src/NotaMed/App/pages/MedicationsPage.qml" line="95"/>
+        <location filename="../src/NotaMed/App/pages/MedicationsPage.qml" line="91"/>
         <source>Search a medication</source>
         <translation>Rechercher un médicament</translation>
     </message>
     <message>
-        <location filename="../src/NotaMed/App/pages/MedicationsPage.qml" line="108"/>
+        <location filename="../src/NotaMed/App/pages/MedicationsPage.qml" line="104"/>
         <source>Shortcut: Ctrl+F</source>
         <translation>Raccourci&#xa0;: Ctrl+F</translation>
     </message>
     <message numerus="yes">
-        <location filename="../src/NotaMed/App/pages/MedicationsPage.qml" line="115"/>
+        <location filename="../src/NotaMed/App/pages/MedicationsPage.qml" line="111"/>
         <source>%n medication(s) found</source>
         <translation>
             <numerusform>%n médicament trouvé</numerusform>
@@ -564,7 +405,7 @@
         </translation>
     </message>
     <message numerus="yes">
-        <location filename="../src/NotaMed/App/pages/MedicationsPage.qml" line="116"/>
+        <location filename="../src/NotaMed/App/pages/MedicationsPage.qml" line="112"/>
         <source>%n medication(s)</source>
         <translation>
             <numerusform>%n médicament</numerusform>
@@ -572,27 +413,27 @@
         </translation>
     </message>
     <message>
-        <location filename="../src/NotaMed/App/pages/MedicationsPage.qml" line="245"/>
+        <location filename="../src/NotaMed/App/pages/MedicationsPage.qml" line="241"/>
         <source>No medication found</source>
         <translation>Aucun médicament trouvé</translation>
     </message>
     <message>
-        <location filename="../src/NotaMed/App/pages/MedicationsPage.qml" line="246"/>
+        <location filename="../src/NotaMed/App/pages/MedicationsPage.qml" line="242"/>
         <source>No medications yet</source>
         <translation>Aucun médicament pour l’instant</translation>
     </message>
     <message>
-        <location filename="../src/NotaMed/App/pages/MedicationsPage.qml" line="247"/>
+        <location filename="../src/NotaMed/App/pages/MedicationsPage.qml" line="243"/>
         <source>Check the spelling, or add it to the list.</source>
         <translation>Vérifiez l’orthographe, ou ajoutez-le à la liste.</translation>
     </message>
     <message>
-        <location filename="../src/NotaMed/App/pages/MedicationsPage.qml" line="248"/>
+        <location filename="../src/NotaMed/App/pages/MedicationsPage.qml" line="244"/>
         <source>Add the medications you prescribe.</source>
         <translation>Ajoutez les médicaments que vous prescrivez.</translation>
     </message>
     <message>
-        <location filename="../src/NotaMed/App/pages/MedicationsPage.qml" line="250"/>
+        <location filename="../src/NotaMed/App/pages/MedicationsPage.qml" line="245"/>
         <source>Add “%1”</source>
         <translation>Ajouter «&#xa0;%1&#xa0;»</translation>
     </message>
@@ -600,47 +441,37 @@
 <context>
     <name>OnboardingPage</name>
     <message>
-        <location filename="../src/NotaMed/App/pages/OnboardingPage.qml" line="102"/>
+        <location filename="../src/NotaMed/App/pages/OnboardingPage.qml" line="100"/>
         <source>You can change all of this later in Settings.</source>
         <translation>Vous pourrez tout modifier plus tard dans les Réglages.</translation>
     </message>
     <message>
-        <location filename="../src/NotaMed/App/pages/OnboardingPage.qml" line="134"/>
+        <location filename="../src/NotaMed/App/pages/OnboardingPage.qml" line="132"/>
         <source>Step %1 of %2</source>
         <translation>Étape %1 sur %2</translation>
     </message>
     <message>
-        <location filename="../src/NotaMed/App/pages/OnboardingPage.qml" line="23"/>
-        <source>Your licence</source>
-        <translation>Votre licence</translation>
-    </message>
-    <message>
-        <location filename="../src/NotaMed/App/pages/OnboardingPage.qml" line="24"/>
-        <source>The key you received. You can also enter it later.</source>
-        <translation>La clé que vous avez reçue. Vous pourrez aussi la saisir plus tard.</translation>
-    </message>
-    <message>
-        <location filename="../src/NotaMed/App/pages/OnboardingPage.qml" line="25"/>
+        <location filename="../src/NotaMed/App/pages/OnboardingPage.qml" line="22"/>
         <source>Your backups</source>
         <translation>Vos sauvegardes</translation>
     </message>
     <message>
-        <location filename="../src/NotaMed/App/pages/OnboardingPage.qml" line="26"/>
+        <location filename="../src/NotaMed/App/pages/OnboardingPage.qml" line="23"/>
         <source>Every day, a copy of all your data is saved in this folder.</source>
         <translation>Chaque jour, une copie de toutes vos données est enregistrée dans ce dossier.</translation>
     </message>
     <message>
-        <location filename="../src/NotaMed/App/pages/OnboardingPage.qml" line="185"/>
+        <location filename="../src/NotaMed/App/pages/OnboardingPage.qml" line="183"/>
         <source>Back</source>
         <translation>Retour</translation>
     </message>
     <message>
-        <location filename="../src/NotaMed/App/pages/OnboardingPage.qml" line="191"/>
+        <location filename="../src/NotaMed/App/pages/OnboardingPage.qml" line="189"/>
         <source>Finish</source>
         <translation>Terminer</translation>
     </message>
     <message>
-        <location filename="../src/NotaMed/App/pages/OnboardingPage.qml" line="191"/>
+        <location filename="../src/NotaMed/App/pages/OnboardingPage.qml" line="189"/>
         <source>Continue</source>
         <translation>Continuer</translation>
     </message>
@@ -661,37 +492,37 @@
 <context>
     <name>PatientDetail</name>
     <message>
-        <location filename="../src/NotaMed/App/pages/PatientDetail.qml" line="33"/>
+        <location filename="../src/NotaMed/App/pages/PatientDetail.qml" line="32"/>
         <source>Delete this patient?</source>
         <translation>Supprimer ce patient&#xa0;?</translation>
     </message>
     <message>
-        <location filename="../src/NotaMed/App/pages/PatientDetail.qml" line="34"/>
+        <location filename="../src/NotaMed/App/pages/PatientDetail.qml" line="33"/>
         <source>The file of %1 and their consultations will be deleted for good. This cannot be undone.</source>
         <translation>Le dossier de %1 et ses consultations seront supprimés définitivement. Cette action est irréversible.</translation>
     </message>
     <message>
-        <location filename="../src/NotaMed/App/pages/PatientDetail.qml" line="36"/>
+        <location filename="../src/NotaMed/App/pages/PatientDetail.qml" line="35"/>
         <source>Delete</source>
         <translation>Supprimer</translation>
     </message>
     <message>
-        <location filename="../src/NotaMed/App/pages/PatientDetail.qml" line="70"/>
+        <location filename="../src/NotaMed/App/pages/PatientDetail.qml" line="68"/>
         <source>Last name</source>
         <translation>Nom</translation>
     </message>
     <message>
-        <location filename="../src/NotaMed/App/pages/PatientDetail.qml" line="88"/>
+        <location filename="../src/NotaMed/App/pages/PatientDetail.qml" line="86"/>
         <source>First name</source>
         <translation>Prénom</translation>
     </message>
     <message>
-        <location filename="../src/NotaMed/App/pages/PatientDetail.qml" line="105"/>
+        <location filename="../src/NotaMed/App/pages/PatientDetail.qml" line="103"/>
         <source>Birth date</source>
         <translation>Date de naissance</translation>
     </message>
     <message numerus="yes">
-        <location filename="../src/NotaMed/App/pages/PatientDetail.qml" line="108"/>
+        <location filename="../src/NotaMed/App/pages/PatientDetail.qml" line="106"/>
         <source>%n year(s) old</source>
         <translation>
             <numerusform>%n an</numerusform>
@@ -699,27 +530,27 @@
         </translation>
     </message>
     <message>
-        <location filename="../src/NotaMed/App/pages/PatientDetail.qml" line="124"/>
+        <location filename="../src/NotaMed/App/pages/PatientDetail.qml" line="122"/>
         <source>Phone</source>
         <translation>Téléphone</translation>
     </message>
     <message>
-        <location filename="../src/NotaMed/App/pages/PatientDetail.qml" line="143"/>
+        <location filename="../src/NotaMed/App/pages/PatientDetail.qml" line="141"/>
         <source>Address</source>
         <translation>Adresse</translation>
     </message>
     <message>
-        <location filename="../src/NotaMed/App/pages/PatientDetail.qml" line="156"/>
+        <location filename="../src/NotaMed/App/pages/PatientDetail.qml" line="154"/>
         <source>Registered on</source>
         <translation>Date d’inscription</translation>
     </message>
     <message>
-        <location filename="../src/NotaMed/App/pages/PatientDetail.qml" line="157"/>
+        <location filename="../src/NotaMed/App/pages/PatientDetail.qml" line="155"/>
         <source>The day the patient joined the practice.</source>
         <translation>Le jour où le patient a rejoint le cabinet.</translation>
     </message>
     <message>
-        <location filename="../src/NotaMed/App/pages/PatientDetail.qml" line="181"/>
+        <location filename="../src/NotaMed/App/pages/PatientDetail.qml" line="179"/>
         <source>Delete this patient…</source>
         <translation>Supprimer ce patient…</translation>
     </message>
@@ -727,102 +558,102 @@
 <context>
     <name>PatientFile</name>
     <message>
-        <location filename="../src/NotaMed/App/pages/PatientFile.qml" line="101"/>
+        <location filename="../src/NotaMed/App/pages/PatientFile.qml" line="98"/>
         <source>Discard unsaved changes?</source>
         <translation>Abandonner les modifications non enregistrées&#xa0;?</translation>
     </message>
     <message>
-        <location filename="../src/NotaMed/App/pages/PatientFile.qml" line="102"/>
+        <location filename="../src/NotaMed/App/pages/PatientFile.qml" line="99"/>
         <source>The changes made to this consultation have not been saved.</source>
         <translation>Les modifications apportées à cette consultation n’ont pas été enregistrées.</translation>
     </message>
     <message>
-        <location filename="../src/NotaMed/App/pages/PatientFile.qml" line="103"/>
+        <location filename="../src/NotaMed/App/pages/PatientFile.qml" line="100"/>
         <source>Discard</source>
         <translation>Abandonner</translation>
     </message>
     <message>
-        <location filename="../src/NotaMed/App/pages/PatientFile.qml" line="104"/>
+        <location filename="../src/NotaMed/App/pages/PatientFile.qml" line="101"/>
         <source>Keep editing</source>
         <translation>Continuer la saisie</translation>
     </message>
     <message>
-        <location filename="../src/NotaMed/App/pages/PatientFile.qml" line="121"/>
+        <location filename="../src/NotaMed/App/pages/PatientFile.qml" line="118"/>
         <source>Save</source>
         <translation>Enregistrer</translation>
     </message>
     <message>
-        <location filename="../src/NotaMed/App/pages/PatientFile.qml" line="121"/>
+        <location filename="../src/NotaMed/App/pages/PatientFile.qml" line="118"/>
         <source>Saved ✓</source>
         <translation>Enregistré ✓</translation>
     </message>
     <message>
-        <location filename="../src/NotaMed/App/pages/PatientFile.qml" line="127"/>
+        <location filename="../src/NotaMed/App/pages/PatientFile.qml" line="124"/>
         <source>Shortcut: Ctrl+S</source>
         <translation>Raccourci&#xa0;: Ctrl+S</translation>
     </message>
     <message>
-        <location filename="../src/NotaMed/App/pages/PatientFile.qml" line="149"/>
+        <location filename="../src/NotaMed/App/pages/PatientFile.qml" line="146"/>
         <source>New patient</source>
         <translation>Nouveau patient</translation>
     </message>
     <message>
-        <location filename="../src/NotaMed/App/pages/PatientFile.qml" line="158"/>
+        <location filename="../src/NotaMed/App/pages/PatientFile.qml" line="155"/>
         <source>Close</source>
         <translation>Fermer</translation>
     </message>
     <message>
-        <location filename="../src/NotaMed/App/pages/PatientFile.qml" line="158"/>
+        <location filename="../src/NotaMed/App/pages/PatientFile.qml" line="155"/>
         <source>Back to consultations</source>
         <translation>Retour aux consultations</translation>
     </message>
     <message>
-        <location filename="../src/NotaMed/App/pages/PatientFile.qml" line="170"/>
+        <location filename="../src/NotaMed/App/pages/PatientFile.qml" line="167"/>
         <source>Shortcut: Esc</source>
         <translation>Raccourci&#xa0;: Échap</translation>
     </message>
     <message>
-        <location filename="../src/NotaMed/App/pages/PatientFile.qml" line="190"/>
+        <location filename="../src/NotaMed/App/pages/PatientFile.qml" line="187"/>
         <source>File</source>
         <translation>Dossier</translation>
     </message>
     <message>
-        <location filename="../src/NotaMed/App/pages/PatientFile.qml" line="193"/>
+        <location filename="../src/NotaMed/App/pages/PatientFile.qml" line="190"/>
         <source>Consultations (%1)</source>
         <translation>Consultations (%1)</translation>
     </message>
     <message>
-        <location filename="../src/NotaMed/App/pages/PatientFile.qml" line="194"/>
+        <location filename="../src/NotaMed/App/pages/PatientFile.qml" line="191"/>
         <source>Consultations</source>
         <translation>Consultations</translation>
     </message>
     <message>
-        <location filename="../src/NotaMed/App/pages/PatientFile.qml" line="200"/>
+        <location filename="../src/NotaMed/App/pages/PatientFile.qml" line="197"/>
         <source>Shortcut: Ctrl+Tab</source>
         <translation>Raccourci&#xa0;: Ctrl+Tab</translation>
     </message>
     <message>
-        <location filename="../src/NotaMed/App/pages/PatientFile.qml" line="211"/>
+        <location filename="../src/NotaMed/App/pages/PatientFile.qml" line="208"/>
         <source>New consultation</source>
         <translation>Nouvelle consultation</translation>
     </message>
     <message>
-        <location filename="../src/NotaMed/App/pages/PatientFile.qml" line="225"/>
+        <location filename="../src/NotaMed/App/pages/PatientFile.qml" line="221"/>
         <source>Print the prescription. Shortcut: Ctrl+P</source>
         <translation>Imprimer l’ordonnance. Raccourci&#xa0;: Ctrl+P</translation>
     </message>
     <message>
-        <location filename="../src/NotaMed/App/pages/PatientFile.qml" line="226"/>
+        <location filename="../src/NotaMed/App/pages/PatientFile.qml" line="222"/>
         <source>Save first to print.</source>
         <translation>Enregistrez d’abord pour imprimer.</translation>
     </message>
     <message>
-        <location filename="../src/NotaMed/App/pages/PatientFile.qml" line="227"/>
+        <location filename="../src/NotaMed/App/pages/PatientFile.qml" line="223"/>
         <source>Add a medication to print.</source>
         <translation>Ajoutez un médicament pour imprimer.</translation>
     </message>
     <message>
-        <location filename="../src/NotaMed/App/pages/PatientFile.qml" line="234"/>
+        <location filename="../src/NotaMed/App/pages/PatientFile.qml" line="230"/>
         <source>Print</source>
         <translation>Imprimer</translation>
     </message>
@@ -830,52 +661,52 @@
 <context>
     <name>PatientsPage</name>
     <message>
-        <location filename="../src/NotaMed/App/pages/PatientsPage.qml" line="24"/>
+        <location filename="../src/NotaMed/App/pages/PatientsPage.qml" line="23"/>
         <source>The changes made to this consultation have not been saved.</source>
         <translation>Les modifications apportées à cette consultation n’ont pas été enregistrées.</translation>
     </message>
     <message>
-        <location filename="../src/NotaMed/App/pages/PatientsPage.qml" line="23"/>
+        <location filename="../src/NotaMed/App/pages/PatientsPage.qml" line="22"/>
         <source>The changes made to this patient have not been saved.</source>
         <translation>Les modifications apportées à ce patient n’ont pas été enregistrées.</translation>
     </message>
     <message>
-        <location filename="../src/NotaMed/App/pages/PatientsPage.qml" line="25"/>
+        <location filename="../src/NotaMed/App/pages/PatientsPage.qml" line="24"/>
         <source>The changes made to this patient and to this consultation have not been saved.</source>
         <translation>Les modifications apportées à ce patient et à cette consultation n’ont pas été enregistrées.</translation>
     </message>
     <message>
-        <location filename="../src/NotaMed/App/pages/PatientsPage.qml" line="27"/>
+        <location filename="../src/NotaMed/App/pages/PatientsPage.qml" line="26"/>
         <source>Select a patient</source>
         <translation>Choisissez un patient</translation>
     </message>
     <message>
-        <location filename="../src/NotaMed/App/pages/PatientsPage.qml" line="28"/>
+        <location filename="../src/NotaMed/App/pages/PatientsPage.qml" line="27"/>
         <source>Or create a new one with the “New patient” button.</source>
         <translation>Ou créez-en un avec le bouton «&#xa0;Nouveau patient&#xa0;».</translation>
     </message>
     <message>
-        <location filename="../src/NotaMed/App/pages/PatientsPage.qml" line="113"/>
+        <location filename="../src/NotaMed/App/pages/PatientsPage.qml" line="111"/>
         <source>New patient</source>
         <translation>Nouveau patient</translation>
     </message>
     <message>
-        <location filename="../src/NotaMed/App/pages/PatientsPage.qml" line="119"/>
+        <location filename="../src/NotaMed/App/pages/PatientsPage.qml" line="116"/>
         <source>Shortcut: Ctrl+N</source>
         <translation>Raccourci&#xa0;: Ctrl+N</translation>
     </message>
     <message>
-        <location filename="../src/NotaMed/App/pages/PatientsPage.qml" line="125"/>
+        <location filename="../src/NotaMed/App/pages/PatientsPage.qml" line="122"/>
         <source>Name, birth date or phone</source>
         <translation>Nom, date ou téléphone</translation>
     </message>
     <message>
-        <location filename="../src/NotaMed/App/pages/PatientsPage.qml" line="134"/>
+        <location filename="../src/NotaMed/App/pages/PatientsPage.qml" line="131"/>
         <source>Shortcut: Ctrl+F</source>
         <translation>Raccourci&#xa0;: Ctrl+F</translation>
     </message>
     <message numerus="yes">
-        <location filename="../src/NotaMed/App/pages/PatientsPage.qml" line="141"/>
+        <location filename="../src/NotaMed/App/pages/PatientsPage.qml" line="138"/>
         <source>%n patient(s) found</source>
         <translation>
             <numerusform>%n patient trouvé</numerusform>
@@ -883,7 +714,7 @@
         </translation>
     </message>
     <message numerus="yes">
-        <location filename="../src/NotaMed/App/pages/PatientsPage.qml" line="142"/>
+        <location filename="../src/NotaMed/App/pages/PatientsPage.qml" line="139"/>
         <source>%n patient(s)</source>
         <translation>
             <numerusform>%n patient</numerusform>
@@ -891,12 +722,12 @@
         </translation>
     </message>
     <message>
-        <location filename="../src/NotaMed/App/pages/PatientsPage.qml" line="234"/>
+        <location filename="../src/NotaMed/App/pages/PatientsPage.qml" line="231"/>
         <source>Birth date unknown</source>
         <translation>Date de naissance inconnue</translation>
     </message>
     <message numerus="yes">
-        <location filename="../src/NotaMed/App/pages/PatientsPage.qml" line="235"/>
+        <location filename="../src/NotaMed/App/pages/PatientsPage.qml" line="232"/>
         <source>%1 · %n year(s)</source>
         <translation>
             <numerusform>%1 · %n an</numerusform>
@@ -904,22 +735,22 @@
         </translation>
     </message>
     <message>
-        <location filename="../src/NotaMed/App/pages/PatientsPage.qml" line="291"/>
+        <location filename="../src/NotaMed/App/pages/PatientsPage.qml" line="288"/>
         <source>No patient found</source>
         <translation>Aucun patient trouvé</translation>
     </message>
     <message>
-        <location filename="../src/NotaMed/App/pages/PatientsPage.qml" line="292"/>
+        <location filename="../src/NotaMed/App/pages/PatientsPage.qml" line="289"/>
         <source>No patients yet</source>
         <translation>Aucun patient pour l’instant</translation>
     </message>
     <message>
-        <location filename="../src/NotaMed/App/pages/PatientsPage.qml" line="293"/>
+        <location filename="../src/NotaMed/App/pages/PatientsPage.qml" line="290"/>
         <source>Check the spelling, or search by birth date or phone.</source>
         <translation>Vérifiez l’orthographe, ou cherchez par date de naissance ou téléphone.</translation>
     </message>
     <message>
-        <location filename="../src/NotaMed/App/pages/PatientsPage.qml" line="294"/>
+        <location filename="../src/NotaMed/App/pages/PatientsPage.qml" line="291"/>
         <source>Add the first one with “New patient”.</source>
         <translation>Ajoutez le premier avec «&#xa0;Nouveau patient&#xa0;».</translation>
     </message>
@@ -1040,37 +871,37 @@
         <translation>Restaurer une sauvegarde…</translation>
     </message>
     <message>
-        <location filename="../src/NotaMed/App/pages/SettingsBackupsTab.qml" line="124"/>
+        <location filename="../src/NotaMed/App/pages/SettingsBackupsTab.qml" line="123"/>
         <source>Latest backups kept</source>
         <translation>Dernières sauvegardes gardées</translation>
     </message>
     <message>
-        <location filename="../src/NotaMed/App/pages/SettingsBackupsTab.qml" line="126"/>
+        <location filename="../src/NotaMed/App/pages/SettingsBackupsTab.qml" line="125"/>
         <source>Between 1 and %1.</source>
         <translation>Entre 1 et %1.</translation>
     </message>
     <message>
-        <location filename="../src/NotaMed/App/pages/SettingsBackupsTab.qml" line="140"/>
+        <location filename="../src/NotaMed/App/pages/SettingsBackupsTab.qml" line="139"/>
         <source>Then one a month, for (months)</source>
         <translation>Puis une par mois, pendant (mois)</translation>
     </message>
     <message>
-        <location filename="../src/NotaMed/App/pages/SettingsBackupsTab.qml" line="142"/>
+        <location filename="../src/NotaMed/App/pages/SettingsBackupsTab.qml" line="141"/>
         <source>Between 0 and %1 months.</source>
         <translation>Entre 0 et %1 mois.</translation>
     </message>
     <message>
-        <location filename="../src/NotaMed/App/pages/SettingsBackupsTab.qml" line="156"/>
+        <location filename="../src/NotaMed/App/pages/SettingsBackupsTab.qml" line="155"/>
         <source>Older backups are deleted automatically. Saved automatically.</source>
         <translation>Les sauvegardes plus anciennes sont effacées automatiquement. Enregistré automatiquement.</translation>
     </message>
     <message>
-        <location filename="../src/NotaMed/App/pages/SettingsBackupsTab.qml" line="169"/>
+        <location filename="../src/NotaMed/App/pages/SettingsBackupsTab.qml" line="168"/>
         <source>Your data</source>
         <translation>Vos données</translation>
     </message>
     <message>
-        <location filename="../src/NotaMed/App/pages/SettingsBackupsTab.qml" line="170"/>
+        <location filename="../src/NotaMed/App/pages/SettingsBackupsTab.qml" line="169"/>
         <source>Everything stays on this computer, in this folder.</source>
         <translation>Tout reste sur cet ordinateur, dans ce dossier.</translation>
     </message>
@@ -1078,34 +909,29 @@
 <context>
     <name>SettingsPage</name>
     <message>
-        <location filename="../src/NotaMed/App/pages/SettingsPage.qml" line="18"/>
+        <location filename="../src/NotaMed/App/pages/SettingsPage.qml" line="17"/>
         <source>Backups</source>
         <translation>Sauvegardes</translation>
     </message>
     <message>
-        <location filename="../src/NotaMed/App/pages/SettingsPage.qml" line="21"/>
+        <location filename="../src/NotaMed/App/pages/SettingsPage.qml" line="18"/>
         <source>Support</source>
         <translation>Assistance</translation>
     </message>
     <message>
-        <location filename="../src/NotaMed/App/pages/SettingsPage.qml" line="59"/>
+        <location filename="../src/NotaMed/App/pages/SettingsPage.qml" line="57"/>
         <source>Settings</source>
         <translation>Réglages</translation>
     </message>
     <message>
-        <location filename="../src/NotaMed/App/pages/SettingsPage.qml" line="70"/>
+        <location filename="../src/NotaMed/App/pages/SettingsPage.qml" line="68"/>
         <source>Shortcut: Ctrl+Tab</source>
         <translation>Raccourci&#xa0;: Ctrl+Tab</translation>
     </message>
     <message>
-        <location filename="../src/NotaMed/App/pages/SettingsPage.qml" line="17"/>
+        <location filename="../src/NotaMed/App/pages/SettingsPage.qml" line="16"/>
         <source>Prescriptions</source>
         <translation>Ordonnances</translation>
-    </message>
-    <message>
-        <location filename="../src/NotaMed/App/pages/SettingsPage.qml" line="20"/>
-        <source>Licence</source>
-        <translation>Licence</translation>
     </message>
 </context>
 <context>
@@ -1121,87 +947,87 @@
         <translation>Images (*.png *.jpg *.jpeg)</translation>
     </message>
     <message>
-        <location filename="../src/NotaMed/App/pages/SettingsPrescriptionsTab.qml" line="39"/>
+        <location filename="../src/NotaMed/App/pages/SettingsPrescriptionsTab.qml" line="38"/>
         <source>Printed at the top of each prescription.</source>
         <translation>Imprimé en haut de chaque ordonnance.</translation>
     </message>
     <message>
-        <location filename="../src/NotaMed/App/pages/SettingsPrescriptionsTab.qml" line="55"/>
+        <location filename="../src/NotaMed/App/pages/SettingsPrescriptionsTab.qml" line="54"/>
         <source>Doctor’s name</source>
         <translation>Nom du médecin</translation>
     </message>
     <message>
-        <location filename="../src/NotaMed/App/pages/SettingsPrescriptionsTab.qml" line="58"/>
+        <location filename="../src/NotaMed/App/pages/SettingsPrescriptionsTab.qml" line="57"/>
         <source>e.g. Dr Karim Haddad</source>
         <translation>ex.&#xa0;: Dr Karim Haddad</translation>
     </message>
     <message>
-        <location filename="../src/NotaMed/App/pages/SettingsPrescriptionsTab.qml" line="68"/>
+        <location filename="../src/NotaMed/App/pages/SettingsPrescriptionsTab.qml" line="67"/>
         <source>Specialty</source>
         <translation>Spécialité</translation>
     </message>
     <message>
-        <location filename="../src/NotaMed/App/pages/SettingsPrescriptionsTab.qml" line="72"/>
+        <location filename="../src/NotaMed/App/pages/SettingsPrescriptionsTab.qml" line="71"/>
         <source>e.g. General medicine</source>
         <translation>ex.&#xa0;: Médecine générale</translation>
     </message>
     <message>
-        <location filename="../src/NotaMed/App/pages/SettingsPrescriptionsTab.qml" line="81"/>
+        <location filename="../src/NotaMed/App/pages/SettingsPrescriptionsTab.qml" line="80"/>
         <source>Address</source>
         <translation>Adresse</translation>
     </message>
     <message>
-        <location filename="../src/NotaMed/App/pages/SettingsPrescriptionsTab.qml" line="94"/>
+        <location filename="../src/NotaMed/App/pages/SettingsPrescriptionsTab.qml" line="93"/>
         <source>Phone</source>
         <translation>Téléphone</translation>
     </message>
     <message>
-        <location filename="../src/NotaMed/App/pages/SettingsPrescriptionsTab.qml" line="108"/>
+        <location filename="../src/NotaMed/App/pages/SettingsPrescriptionsTab.qml" line="107"/>
         <source>Logo</source>
         <translation>Logo</translation>
     </message>
     <message>
-        <location filename="../src/NotaMed/App/pages/SettingsPrescriptionsTab.qml" line="111"/>
+        <location filename="../src/NotaMed/App/pages/SettingsPrescriptionsTab.qml" line="110"/>
         <source>Printed at the top right.</source>
         <translation>Imprimé en haut à droite.</translation>
     </message>
     <message>
-        <location filename="../src/NotaMed/App/pages/SettingsPrescriptionsTab.qml" line="137"/>
+        <location filename="../src/NotaMed/App/pages/SettingsPrescriptionsTab.qml" line="136"/>
         <source>Change…</source>
         <translation>Changer…</translation>
     </message>
     <message>
-        <location filename="../src/NotaMed/App/pages/SettingsPrescriptionsTab.qml" line="137"/>
+        <location filename="../src/NotaMed/App/pages/SettingsPrescriptionsTab.qml" line="136"/>
         <source>Choose an image…</source>
         <translation>Choisir une image…</translation>
     </message>
     <message>
-        <location filename="../src/NotaMed/App/pages/SettingsPrescriptionsTab.qml" line="142"/>
+        <location filename="../src/NotaMed/App/pages/SettingsPrescriptionsTab.qml" line="141"/>
         <source>Remove</source>
         <translation>Retirer</translation>
     </message>
     <message>
-        <location filename="../src/NotaMed/App/pages/SettingsPrescriptionsTab.qml" line="150"/>
+        <location filename="../src/NotaMed/App/pages/SettingsPrescriptionsTab.qml" line="149"/>
         <source>My paper already has the letterhead printed on it</source>
         <translation>Mon papier a déjà l’en-tête imprimé</translation>
     </message>
     <message>
-        <location filename="../src/NotaMed/App/pages/SettingsPrescriptionsTab.qml" line="158"/>
+        <location filename="../src/NotaMed/App/pages/SettingsPrescriptionsTab.qml" line="157"/>
         <source>Space to leave at the top</source>
         <translation>Espace à laisser en haut</translation>
     </message>
     <message>
-        <location filename="../src/NotaMed/App/pages/SettingsPrescriptionsTab.qml" line="160"/>
+        <location filename="../src/NotaMed/App/pages/SettingsPrescriptionsTab.qml" line="159"/>
         <source>In millimetres, measured on the paper: the prescription starts below.</source>
         <translation>En millimètres, mesuré sur le papier&#xa0;: l’ordonnance commence en dessous.</translation>
     </message>
     <message>
-        <location filename="../src/NotaMed/App/pages/SettingsPrescriptionsTab.qml" line="163"/>
+        <location filename="../src/NotaMed/App/pages/SettingsPrescriptionsTab.qml" line="162"/>
         <source>Between 0 and %1 mm.</source>
         <translation>Entre 0 et %1&#xa0;mm.</translation>
     </message>
     <message>
-        <location filename="../src/NotaMed/App/pages/SettingsPrescriptionsTab.qml" line="177"/>
+        <location filename="../src/NotaMed/App/pages/SettingsPrescriptionsTab.qml" line="176"/>
         <source>Saved automatically.</source>
         <translation>Enregistré automatiquement.</translation>
     </message>
@@ -1406,34 +1232,6 @@
     </message>
 </context>
 <context>
-    <name>notamed::app::LicenseManager</name>
-    <message>
-        <location filename="../src/NotaMed/App/controllers/LicenseManager.cpp" line="93"/>
-        <source>Read-only: your licence ended on %1. Your data stays available to open, print and export.</source>
-        <translation>Lecture seule&#xa0;: votre licence s’est terminée le %1. Vos données restent consultables, imprimables et exportables.</translation>
-    </message>
-    <message>
-        <location filename="../src/NotaMed/App/controllers/LicenseManager.cpp" line="97"/>
-        <source>Read-only: no valid licence. Your data stays available to open, print and export.</source>
-        <translation>Lecture seule&#xa0;: aucune licence valide. Vos données restent consultables, imprimables et exportables.</translation>
-    </message>
-    <message>
-        <location filename="../src/NotaMed/App/controllers/LicenseManager.cpp" line="113"/>
-        <source>Your licence ends today.</source>
-        <translation>Votre licence se termine aujourd’hui.</translation>
-    </message>
-    <message>
-        <location filename="../src/NotaMed/App/controllers/LicenseManager.cpp" line="116"/>
-        <source>Your licence ends tomorrow.</source>
-        <translation>Votre licence se termine demain.</translation>
-    </message>
-    <message>
-        <location filename="../src/NotaMed/App/controllers/LicenseManager.cpp" line="118"/>
-        <source>Your licence ends on %1, in %2 days.</source>
-        <translation>Votre licence se termine le %1, dans %2 jours.</translation>
-    </message>
-</context>
-<context>
     <name>notamed::app::MedicationFormController</name>
     <message>
         <location filename="../src/NotaMed/App/controllers/MedicationFormController.cpp" line="54"/>
@@ -1602,133 +1400,113 @@
         <translation>Rapport NotaMed du %1</translation>
     </message>
     <message>
-        <location filename="../src/NotaMed/App/controllers/SupportReport.cpp" line="104"/>
+        <location filename="../src/NotaMed/App/controllers/SupportReport.cpp" line="103"/>
         <source>Version: %1</source>
         <translation>Version&#xa0;: %1</translation>
     </message>
     <message>
-        <location filename="../src/NotaMed/App/controllers/SupportReport.cpp" line="105"/>
+        <location filename="../src/NotaMed/App/controllers/SupportReport.cpp" line="104"/>
         <source>System: %1 (%2)</source>
         <translation>Système&#xa0;: %1 (%2)</translation>
     </message>
     <message>
-        <location filename="../src/NotaMed/App/controllers/SupportReport.cpp" line="107"/>
+        <location filename="../src/NotaMed/App/controllers/SupportReport.cpp" line="106"/>
         <source>Memory: %1</source>
         <translation>Mémoire&#xa0;: %1</translation>
     </message>
     <message>
-        <location filename="../src/NotaMed/App/controllers/SupportReport.cpp" line="111"/>
+        <location filename="../src/NotaMed/App/controllers/SupportReport.cpp" line="110"/>
         <source>Screen: %1 × %2, scale %3%</source>
         <translation>Écran&#xa0;: %1 × %2, échelle %3&#xa0;%</translation>
     </message>
     <message>
-        <location filename="../src/NotaMed/App/controllers/SupportReport.cpp" line="132"/>
-        <source>valid until %1</source>
-        <translation>valable jusqu’au %1</translation>
-    </message>
-    <message>
-        <location filename="../src/NotaMed/App/controllers/SupportReport.cpp" line="133"/>
-        <source>valid, no end date</source>
-        <translation>valable, sans date de fin</translation>
-    </message>
-    <message>
-        <location filename="../src/NotaMed/App/controllers/SupportReport.cpp" line="135"/>
-        <source>Licence: %1 (%2)</source>
-        <translation>Licence&#xa0;: %1 (%2)</translation>
-    </message>
-    <message>
-        <location filename="../src/NotaMed/App/controllers/SupportReport.cpp" line="136"/>
-        <source>This computer&apos;s code: %1</source>
-        <translation>Code de cet ordinateur&#xa0;: %1</translation>
-    </message>
-    <message>
-        <location filename="../src/NotaMed/App/controllers/SupportReport.cpp" line="143"/>
+        <location filename="../src/NotaMed/App/controllers/SupportReport.cpp" line="122"/>
         <source>Data folder: %1</source>
         <translation>Dossier des données&#xa0;: %1</translation>
     </message>
     <message>
-        <location filename="../src/NotaMed/App/controllers/SupportReport.cpp" line="144"/>
-        <location filename="../src/NotaMed/App/controllers/SupportReport.cpp" line="168"/>
+        <location filename="../src/NotaMed/App/controllers/SupportReport.cpp" line="123"/>
+        <location filename="../src/NotaMed/App/controllers/SupportReport.cpp" line="147"/>
         <source>Free space there: %1</source>
         <translation>Espace libre à cet endroit&#xa0;: %1</translation>
     </message>
     <message>
-        <location filename="../src/NotaMed/App/controllers/SupportReport.cpp" line="145"/>
+        <location filename="../src/NotaMed/App/controllers/SupportReport.cpp" line="124"/>
         <source>Database size: %1</source>
         <translation>Taille de la base&#xa0;: %1</translation>
     </message>
     <message>
-        <location filename="../src/NotaMed/App/controllers/SupportReport.cpp" line="151"/>
+        <location filename="../src/NotaMed/App/controllers/SupportReport.cpp" line="130"/>
         <source>Database: cannot be opened</source>
         <translation>Base&#xa0;: impossible à ouvrir</translation>
     </message>
     <message>
-        <location filename="../src/NotaMed/App/controllers/SupportReport.cpp" line="155"/>
+        <location filename="../src/NotaMed/App/controllers/SupportReport.cpp" line="134"/>
         <source>Database: damaged (%1)</source>
         <translation>Base&#xa0;: endommagée (%1)</translation>
     </message>
     <message>
-        <location filename="../src/NotaMed/App/controllers/SupportReport.cpp" line="157"/>
+        <location filename="../src/NotaMed/App/controllers/SupportReport.cpp" line="136"/>
         <source>Database: intact, version %1</source>
         <translation>Base&#xa0;: intacte, version %1</translation>
     </message>
     <message>
-        <location filename="../src/NotaMed/App/controllers/SupportReport.cpp" line="158"/>
+        <location filename="../src/NotaMed/App/controllers/SupportReport.cpp" line="137"/>
         <source>Patients: %1</source>
         <translation>Patients&#xa0;: %1</translation>
     </message>
     <message>
-        <location filename="../src/NotaMed/App/controllers/SupportReport.cpp" line="159"/>
+        <location filename="../src/NotaMed/App/controllers/SupportReport.cpp" line="138"/>
         <source>Consultations: %1</source>
         <translation>Consultations&#xa0;: %1</translation>
     </message>
     <message>
-        <location filename="../src/NotaMed/App/controllers/SupportReport.cpp" line="160"/>
+        <location filename="../src/NotaMed/App/controllers/SupportReport.cpp" line="139"/>
         <source>Medications: %1</source>
         <translation>Médicaments&#xa0;: %1</translation>
     </message>
     <message>
-        <location filename="../src/NotaMed/App/controllers/SupportReport.cpp" line="166"/>
+        <location filename="../src/NotaMed/App/controllers/SupportReport.cpp" line="145"/>
         <source>Backup folder: %1</source>
         <translation>Dossier des sauvegardes&#xa0;: %1</translation>
     </message>
     <message>
-        <location filename="../src/NotaMed/App/controllers/SupportReport.cpp" line="169"/>
+        <location filename="../src/NotaMed/App/controllers/SupportReport.cpp" line="148"/>
         <source>Daily backups there: %1</source>
         <translation>Sauvegardes dans ce dossier&#xa0;: %1</translation>
     </message>
     <message>
-        <location filename="../src/NotaMed/App/controllers/SupportReport.cpp" line="171"/>
+        <location filename="../src/NotaMed/App/controllers/SupportReport.cpp" line="150"/>
         <source>This folder cannot be found.</source>
         <translation>Ce dossier est introuvable.</translation>
     </message>
     <message>
-        <location filename="../src/NotaMed/App/controllers/SupportReport.cpp" line="186"/>
+        <location filename="../src/NotaMed/App/controllers/SupportReport.cpp" line="165"/>
         <source>Printers: none</source>
         <translation>Imprimantes&#xa0;: aucune</translation>
     </message>
     <message>
-        <location filename="../src/NotaMed/App/controllers/SupportReport.cpp" line="190"/>
+        <location filename="../src/NotaMed/App/controllers/SupportReport.cpp" line="169"/>
         <source>Printers: %1</source>
         <translation>Imprimantes&#xa0;: %1</translation>
     </message>
     <message>
-        <location filename="../src/NotaMed/App/controllers/SupportReport.cpp" line="191"/>
+        <location filename="../src/NotaMed/App/controllers/SupportReport.cpp" line="170"/>
         <source>Default printer: %1</source>
         <translation>Imprimante par défaut&#xa0;: %1</translation>
     </message>
     <message>
-        <location filename="../src/NotaMed/App/controllers/SupportReport.cpp" line="191"/>
+        <location filename="../src/NotaMed/App/controllers/SupportReport.cpp" line="170"/>
         <source>none</source>
         <translation>aucune</translation>
     </message>
     <message>
-        <location filename="../src/NotaMed/App/controllers/SupportReport.cpp" line="192"/>
+        <location filename="../src/NotaMed/App/controllers/SupportReport.cpp" line="171"/>
         <source>Prescriptions: %1, on %2 paper</source>
         <translation>Ordonnances&#xa0;: %1, papier %2</translation>
     </message>
     <message>
-        <location filename="../src/NotaMed/App/controllers/SupportReport.cpp" line="198"/>
+        <location filename="../src/NotaMed/App/controllers/SupportReport.cpp" line="177"/>
         <source>Latest messages:</source>
         <translation>Derniers messages&#xa0;:</translation>
     </message>

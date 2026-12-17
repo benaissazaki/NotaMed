@@ -1,6 +1,5 @@
 notamed_add_test(tst_decimal_input SOURCES tst_decimal_input.cpp LIBS notamed_core)
 notamed_add_test(tst_search_normalizer SOURCES tst_search_normalizer.cpp LIBS notamed_core)
-notamed_add_test(tst_license SOURCES tst_license.cpp LIBS notamed_core)
 notamed_add_test(tst_patient SOURCES tst_patient.cpp LIBS notamed_core)
 notamed_add_test(tst_medication SOURCES tst_medication.cpp LIBS notamed_core)
 notamed_add_test(tst_consultation SOURCES tst_consultation.cpp LIBS notamed_core)

@@ -1,7 +1,6 @@
 #pragma once
 
 #include "BackupManager.h"
-#include "LicenseManager.h"
 #include "data/FileStore.h"
 #include "data/repositories/ConsultationRepository.h"
 #include "data/repositories/MedicationRepository.h"
@@ -35,15 +34,12 @@ class AppServices : public QObject
     // Whether the first-run flow (welcome, onboarding) is done.
     Q_PROPERTY(bool onboarded READ onboarded NOTIFY onboardedChanged FINAL)
     Q_PROPERTY(QString filesDirectory READ filesDirectory CONSTANT FINAL)
-    Q_PROPERTY(notamed::app::LicenseManager* license READ license CONSTANT FINAL)
     Q_PROPERTY(notamed::app::BackupManager* backups READ backups CONSTANT FINAL)
 
 public:
-    // Copies of the user's files go in `filesDirectory` (see data::FileStore). The licence is
-    // checked against `licensePublicKey` (32 bytes); empty means no licence is required.
-    // Create it after migrations: an unlicensed app opens the database read-only.
-    AppServices(data::Database& db, QString filesDirectory, QByteArray licensePublicKey = {},
-                QObject* parent = nullptr);
+    // Copies of the user's files go in `filesDirectory` (see data::FileStore). Create it after
+    // migrations.
+    AppServices(data::Database& db, QString filesDirectory, QObject* parent = nullptr);
     ~AppServices() override;
 
     // The instance used by QML and by C++ types created from QML.
@@ -54,7 +50,6 @@ public:
     [[nodiscard]] data::Database& database() { return m_db; }
     [[nodiscard]] QString filesDirectory() const { return m_filesDirectory; }
 
-    [[nodiscard]] LicenseManager* license() { return &m_license; }
     [[nodiscard]] BackupManager* backups() { return &m_backups; }
 
     [[nodiscard]] data::PatientRepository& patients() { return m_patients; }
@@ -84,7 +79,6 @@ signals:
 private:
     data::Database& m_db;
     QString m_filesDirectory;
-    LicenseManager m_license;
     data::PatientRepository m_patients;
     data::MedicationRepository m_medications;
     data::ConsultationRepository m_consultations;

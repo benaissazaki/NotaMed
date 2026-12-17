@@ -5,7 +5,6 @@
 #include "PrescriptionPrinter.h"
 #include "SupportReport.h"
 #include "TestEnvironment.h"
-#include "core/licensing/License.h"
 #include "data/Backups.h"
 
 #include <QDir>
@@ -224,40 +223,14 @@ private slots:
         screenshot(language + QStringLiteral("-3-home-empty"));
     }
 
-    // The first steps of a build that requires a licence: the key, then the backup folder.
+    // The first step: the backup folder.
     void firstSteps()
     {
-        const auto keys = notamed::core::licenseKeyPair(QByteArray(32, '\x03'));
-        m_env.reset();
-        m_env = std::make_unique<TestEnvironment>(keys.publicKey);
         start();
         setLanguage(QStringLiteral("fr"));
         QVERIFY(QMetaObject::invokeMethod(findPage("WelcomePage"), "started"));
         QTest::qWait(500);
-        QObject* onboarding = findPage("OnboardingPage");
-        QVERIFY(onboarding);
-        screenshot(QStringLiteral("fr-2-first-steps-licence"));
-
-        // A wrong key keeps the doctor there; « Continuer » activates a good one.
-        QQuickItem* key = findItem(QStringLiteral("licenceKey"));
-        QVERIFY(key);
-        key->forceActiveFocus();
-        type("LIC1.wrong");
-        clickButton(QStringLiteral("Continuer"));
-        QCOMPARE(onboarding->property("step").toInt(), 0);
-        screenshot(QStringLiteral("fr-2-first-steps-refused"));
-        notamed::core::License l;
-        l.product = QCoreApplication::applicationName();
-        l.licensee = QStringLiteral("Cabinet Dr Benali");
-        l.issued = QDate(2026, 1, 1);
-        key->forceActiveFocus();
-        QTest::keyClick(window(), Qt::Key_A, Qt::ControlModifier);
-        type(notamed::core::signLicense(notamed::core::licensePayload(l), keys.secretKey)
-                 .toLatin1()
-                 .constData());
-        clickButton(QStringLiteral("Continuer"));
-        QVERIFY(!m_env->services->license()->readOnly());
-        QCOMPARE(onboarding->property("step").toInt(), 1);
+        QVERIFY(findPage("OnboardingPage"));
 
         // Choosing the folder makes a backup there at once.
         const QString folder = m_env->filesDir.filePath(QStringLiteral("stick"));
@@ -268,10 +241,6 @@ private slots:
         QCOMPARE(QDir(folder).entryList({QStringLiteral("*.notamed")}).size(), 1);
         screenshot(QStringLiteral("fr-2-first-steps-backups"));
 
-        // Back shows the licence, now active.
-        clickButton(QStringLiteral("Retour"));
-        screenshot(QStringLiteral("fr-2-first-steps-licence-active"));
-        clickButton(QStringLiteral("Continuer"));
         clickButton(QStringLiteral("Terminer"));
         QTest::qWait(500);
         QVERIFY(m_env->services->onboarded());
@@ -972,79 +941,6 @@ private slots:
         QTest::qWait(100);
         QVERIFY(!page->property("showingDetail").toBool());
         QVERIFY(!shell->property("hasUnsavedChanges").toBool());
-    }
-
-    void licensing_data() { languages(); }
-
-    void licensing()
-    {
-        QFETCH(QString, language);
-        const auto keys = notamed::core::licenseKeyPair(QByteArray(32, '\x03'));
-        m_env.reset(); // its destructor unregisters the services: before the new ones
-        m_env = std::make_unique<TestEnvironment>(keys.publicKey);
-        m_env->services->completeOnboarding();
-        start();
-        setLanguage(language);
-        auto* license = m_env->services->license();
-        QVERIFY(license->readOnly());
-        QTest::qWait(300);
-        screenshot(language + QStringLiteral("-7-read-only"));
-
-        // « Saisir une licence » opens the licence tab.
-        clickBannerLink();
-        QObject* settings = findPage("SettingsPage");
-        QVERIFY(settings);
-        QCOMPARE(settings->property("tab").toString(), QStringLiteral("licence"));
-        // Without a licence, a backup cannot be restored (it would change the data).
-        settings->setProperty("tab", QStringLiteral("backups"));
-        QTest::qWait(200);
-        QVERIFY(!findItem(QStringLiteral("restoreBackup"))->isEnabled());
-        settings->setProperty("tab", QStringLiteral("licence"));
-        QTest::qWait(200);
-        screenshot(language + QStringLiteral("-8-licence-missing"));
-
-        notamed::core::License l;
-        l.product = QCoreApplication::applicationName();
-        l.licensee = QStringLiteral("Cabinet Dr Benali");
-        l.edition = QStringLiteral("pro");
-        l.expires = QDate(2027, 12, 31);
-        QVERIFY(license->activate(
-            notamed::core::signLicense(notamed::core::licensePayload(l), keys.secretKey)));
-        QVERIFY(!license->readOnly());
-        QTest::qWait(300);
-        screenshot(language + QStringLiteral("-9-licence-active"));
-        QVERIFY(!findPage("Banner"));
-
-        // 20 days before the end: said on the home page only.
-        license->setToday(QDate(2027, 12, 11));
-        QVERIFY(!findPage("Banner"));
-        openSection(QStringLiteral("home"));
-        QVERIFY(findPage("Banner"));
-        screenshot(language + QStringLiteral("-9-licence-ending-home"));
-        clickBannerLink();
-        settings = findPage("SettingsPage");
-        QCOMPARE(settings->property("tab").toString(), QStringLiteral("licence"));
-        screenshot(language + QStringLiteral("-9-licence-ending-settings"));
-
-        // Warned 10 days before instead: not yet.
-        QQuickItem* warnDays = findItem(QStringLiteral("warnDays"));
-        QVERIFY(warnDays);
-        warnDays->forceActiveFocus();
-        QTest::keyClick(window(), Qt::Key_A, Qt::ControlModifier);
-        type("10");
-        QCOMPARE(license->warnDays(), 10);
-        openSection(QStringLiteral("home"));
-        QVERIFY(!findPage("Banner"));
-
-        // The last week: on every screen. Then it has ended.
-        license->setToday(QDate(2027, 12, 25));
-        openSection(QStringLiteral("patients"));
-        QVERIFY(findPage("Banner"));
-        screenshot(language + QStringLiteral("-9-licence-last-week"));
-        license->setToday(QDate(2028, 1, 1));
-        QVERIFY(license->readOnly());
-        QTest::qWait(200);
-        screenshot(language + QStringLiteral("-9-licence-ended"));
     }
 
     void cannotStart_data()

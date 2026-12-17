@@ -19,13 +19,10 @@ constexpr qint64 kMaxImageSize = qint64{10} * 1024 * 1024; // 10 MB: a logo, not
 
 } // namespace
 
-AppServices::AppServices(data::Database& db, QString filesDirectory, QByteArray licensePublicKey,
-                         QObject* parent)
+AppServices::AppServices(data::Database& db, QString filesDirectory, QObject* parent)
     : QObject(parent)
     , m_db(db)
     , m_filesDirectory(std::move(filesDirectory))
-    , m_license(db, m_filesDirectory, QCoreApplication::applicationName(),
-                std::move(licensePublicKey), QSysInfo::machineUniqueId())
     , m_patients(db.connection())
     , m_medications(db.connection())
     , m_consultations(db.connection())

@@ -20,23 +20,6 @@ qt_add_resources(notamed "app_icons"
 
 target_compile_definitions(notamed PRIVATE NOTAMED_VERSION="${PROJECT_VERSION}")
 
-# Licensing: the public key that checks licence keys (tools/license keygen writes it).
-set(notamed_license_key "")
-if(NOTAMED_ENABLE_LICENSING)
-    set(notamed_key_file "${PROJECT_SOURCE_DIR}/packaging/license-public.key")
-    if(NOT EXISTS "${notamed_key_file}")
-        message(FATAL_ERROR "NOTAMED_ENABLE_LICENSING is on but ${notamed_key_file} is missing: "
-                            "build the notamed-license tool and run `notamed-license keygen`.")
-    endif()
-    file(STRINGS "${notamed_key_file}" notamed_license_key LIMIT_COUNT 1)
-    string(STRIP "${notamed_license_key}" notamed_license_key)
-    if(NOT notamed_license_key MATCHES "^[0-9a-f]+$")
-        message(FATAL_ERROR "${notamed_key_file} must hold the public key in hex")
-    endif()
-    set_property(DIRECTORY APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS "${notamed_key_file}")
-endif()
-target_compile_definitions(notamed PRIVATE NOTAMED_LICENSE_PUBLIC_KEY="${notamed_license_key}")
-
 target_link_libraries(notamed PRIVATE
     Qt6::Gui
     Qt6::Quick
@@ -78,8 +61,6 @@ if(WIN32)
     install(DIRECTORY "${PROJECT_SOURCE_DIR}/resources/fonts" DESTINATION licenses
             COMPONENT app FILES_MATCHING PATTERN "OFL.txt")
     install(FILES "${sqlitecpp_SOURCE_DIR}/LICENSE.txt" DESTINATION licenses/SQLiteCpp
-            COMPONENT app)
-    install(FILES "${monocypher_SOURCE_DIR}/LICENCE.md" DESTINATION licenses/Monocypher
             COMPONENT app)
 endif()
 

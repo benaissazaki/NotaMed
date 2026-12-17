@@ -15,7 +15,6 @@ ScrollView {
     id: root
 
     required property ConsultationFormController form
-    property bool readOnly: false
 
     contentWidth: availableWidth
     clip: true
@@ -79,7 +78,6 @@ ScrollView {
             ColumnLayout {
                 width: parent.width
                 spacing: Theme.spacing.lg
-                enabled: !root.readOnly
 
                 FormField {
                     Layout.preferredWidth: (parent.width - Theme.spacing.lg) / 2
@@ -143,7 +141,6 @@ ScrollView {
                     LinkButton {
                         text: qsTr("Same medications as on %1").arg(root.form.renewableDate)
                         visible: root.form.renewableDate.length > 0 && !root.form.hasMedications
-                        enabled: !root.readOnly
                         onClicked: root.form.renew()
                     }
                 }
@@ -175,7 +172,6 @@ ScrollView {
 
                     delegate: ConsultationLine {
                         Layout.fillWidth: true
-                        enabled: !root.readOnly
                         form: root.form
                         // Enter in the quantity: on to the next line, a new one after the last.
                         onNextRequested: {
@@ -198,7 +194,6 @@ ScrollView {
                 Button {
                     text: qsTr("Add a medication")
                     flat: true
-                    enabled: !root.readOnly
                     onClicked: {
                         root.form.addLine()
                         root.focusLine(lines.count - 1)
@@ -215,7 +210,6 @@ ScrollView {
             Item { Layout.fillWidth: true }
             LinkButton {
                 text: qsTr("Delete this consultation…")
-                enabled: !root.readOnly
                 onClicked: deleteDialog.open()
             }
         }

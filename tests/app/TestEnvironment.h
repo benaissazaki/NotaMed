@@ -12,8 +12,7 @@
 #include <memory>
 
 // An in-memory database with every migration, AppServices registered as the instance,
-// and settings and data files isolated in temporary directories. Pass a licence public
-// key to test a build that requires a licence.
+// and settings and data files isolated in temporary directories.
 struct TestEnvironment
 {
     QTemporaryDir settingsDir;
@@ -22,7 +21,7 @@ struct TestEnvironment
     std::unique_ptr<notamed::data::Database> db;
     std::unique_ptr<notamed::app::AppServices> services;
 
-    explicit TestEnvironment(const QByteArray& licensePublicKey = {})
+    TestEnvironment()
     {
         QCoreApplication::setOrganizationName(QStringLiteral("notamed-tests"));
         QCoreApplication::setApplicationName(QStringLiteral("notamed-tests"));
@@ -38,8 +37,7 @@ struct TestEnvironment
             .migrate(notamed::data::Migrator::loadFromDirectory());
         // Without the official medications, so that each test knows the list it has.
         db->connection().exec("DELETE FROM medication");
-        services =
-            std::make_unique<notamed::app::AppServices>(*db, filesDir.path(), licensePublicKey);
+        services = std::make_unique<notamed::app::AppServices>(*db, filesDir.path());
         notamed::app::AppServices::setInstance(services.get());
     }
 

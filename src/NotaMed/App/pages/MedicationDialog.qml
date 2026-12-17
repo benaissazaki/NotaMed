@@ -12,7 +12,6 @@ import NotaMed.App
 ModalPopup {
     id: dialog
 
-    property bool readOnly: false
     property bool confirmingDelete: false
 
     // Opens on the medication `id`, or on a new one named `name`.
@@ -55,7 +54,7 @@ ModalPopup {
             label: qsTr("Name")
             helper: qsTr("For example: Doliprane 1000 mg")
             error: form.errors.name ?? ""
-            enabled: !dialog.readOnly && !dialog.confirmingDelete
+            enabled: !dialog.confirmingDelete
 
             TextInputField {
                 id: nameField
@@ -93,7 +92,6 @@ ModalPopup {
 
             LinkButton {
                 visible: !form.isNew
-                enabled: !dialog.readOnly
                 text: qsTr("Delete…")
                 onClicked: dialog.confirmingDelete = true
             }
@@ -105,7 +103,7 @@ ModalPopup {
             Button {
                 text: qsTr("Save")
                 highlighted: true
-                enabled: form.modified && !dialog.readOnly
+                enabled: form.modified
                 onClicked: form.save()
             }
         }

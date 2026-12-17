@@ -13,7 +13,6 @@ import NotaMed.App
 Page {
     id: page
 
-    readonly property bool readOnly: AppServices.license.readOnly
     readonly property string searchText: searchField.text.trim()
 
     function open(id) {
@@ -23,8 +22,7 @@ Page {
 
     // A new medication, named after the search when nothing was found.
     function startNew() {
-        if (!page.readOnly)
-            dialog.openFor("", medications.count === 0 ? page.searchText : "")
+        dialog.openFor("", medications.count === 0 ? page.searchText : "")
     }
 
     background: Rectangle {
@@ -41,7 +39,6 @@ Page {
 
     MedicationDialog {
         id: dialog
-        readOnly: page.readOnly
         onClosed: searchField.forceActiveFocus()
     }
 
@@ -55,7 +52,7 @@ Page {
     }
     Shortcut {
         sequences: [StandardKey.New]
-        enabled: !dialog.visible && !page.readOnly
+        enabled: !dialog.visible
         onActivated: page.startNew()
     }
 
@@ -81,7 +78,6 @@ Page {
             Button {
                 text: qsTr("New medication")
                 highlighted: true
-                enabled: !page.readOnly
                 onClicked: page.startNew()
                 ToolTip.visible: hovered
                 ToolTip.delay: 600
@@ -246,9 +242,8 @@ Page {
                                                   : qsTr("No medications yet")
                 text: page.searchText.length > 0 ? qsTr("Check the spelling, or add it to the list.")
                                                  : qsTr("Add the medications you prescribe.")
-                actionText: page.readOnly ? ""
-                            : page.searchText.length > 0 ? qsTr("Add “%1”").arg(page.searchText)
-                            : qsTr("New medication")
+                actionText: page.searchText.length > 0 ? qsTr("Add “%1”").arg(page.searchText)
+                                                   : qsTr("New medication")
                 onActionClicked: page.startNew()
             }
         }

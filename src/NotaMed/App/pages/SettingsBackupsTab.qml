@@ -98,7 +98,6 @@ ColumnLayout {
                 Button {
                     objectName: "restoreBackup"
                     text: qsTr("Restore a backup…")
-                    enabled: !AppServices.license.readOnly
                     onClicked: restoreFileDialog.open()
                 }
             }

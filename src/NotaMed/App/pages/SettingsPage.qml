@@ -5,8 +5,7 @@ import NotaMed.Theme
 import NotaMed.Components
 import NotaMed.App
 
-// Preferences, in tabs (Ctrl+Tab switches): prescriptions, backups, the licence when
-// licensing is on, and support. Everything is saved as it is changed.
+// Preferences, in tabs (Ctrl+Tab switches): prescriptions, backups and support. Everything is saved as it is changed.
 Page {
     id: page
 
@@ -15,10 +14,9 @@ Page {
 
     readonly property var tabs: [
         { text: qsTr("Prescriptions"), value: "prescriptions", font: Theme.font.label },
-        { text: qsTr("Backups"), value: "backups", font: Theme.font.label }
-    ].concat(AppServices.license.enabled
-             ? [{ text: qsTr("Licence"), value: "licence", font: Theme.font.label }] : [],
-             [{ text: qsTr("Support"), value: "support", font: Theme.font.label }])
+        { text: qsTr("Backups"), value: "backups", font: Theme.font.label },
+        { text: qsTr("Support"), value: "support", font: Theme.font.label }
+    ]
 
     // Shows the next tab (`step` 1) or the previous one (-1), going round.
     function showNextTab(step) {
@@ -76,7 +74,6 @@ Page {
             Loader {
                 Layout.fillWidth: true
                 sourceComponent: page.tab === "backups" ? backupsTab
-                               : page.tab === "licence" ? licenceTab
                                : page.tab === "support" ? supportTab
                                : prescriptionsTab
             }
@@ -98,14 +95,5 @@ Page {
     Component {
         id: supportTab
         SettingsSupportTab {}
-    }
-
-    Component {
-        id: licenceTab
-        Card {
-            LicenseSection {
-                width: parent.width
-            }
-        }
     }
 }

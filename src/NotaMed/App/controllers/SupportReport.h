@@ -41,7 +41,6 @@ signals:
 
 private:
     static QStringList computer();
-    static QStringList licence();
     static QStringList data();
     static QStringList backups();
     static QStringList printers();

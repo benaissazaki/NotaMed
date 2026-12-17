@@ -13,7 +13,6 @@ ScrollView {
     id: root
 
     required property PatientFormController form
-    property bool readOnly: false
 
     contentWidth: availableWidth
     clip: true
@@ -61,7 +60,6 @@ ScrollView {
                 columns: 2
                 columnSpacing: Theme.spacing.lg
                 rowSpacing: Theme.spacing.lg
-                enabled: !root.readOnly
 
                 FormField {
                     Layout.fillWidth: true
@@ -179,7 +177,6 @@ ScrollView {
             Item { Layout.fillWidth: true }
             LinkButton {
                 text: qsTr("Delete this patient…")
-                enabled: !root.readOnly
                 onClicked: deleteDialog.open()
             }
         }

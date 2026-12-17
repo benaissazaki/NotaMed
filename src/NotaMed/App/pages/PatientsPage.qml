@@ -14,7 +14,6 @@ import NotaMed.App
 MasterDetailPage {
     id: page
 
-    readonly property bool readOnly: AppServices.license.readOnly
     readonly property bool consultationChanged: patientFile.consultationOpen && consultationForm.modified
 
     // The list stays beside the file from the default window size.
@@ -98,7 +97,6 @@ MasterDetailPage {
     }
     Shortcut {
         sequences: [StandardKey.New]
-        enabled: !page.readOnly
         onActivated: page.startNew()
     }
     Shortcut {
@@ -112,7 +110,6 @@ MasterDetailPage {
         Layout.fillWidth: true
         text: qsTr("New patient")
         highlighted: true
-        enabled: !page.readOnly
         onClicked: page.startNew()
         ToolTip.visible: hovered
         ToolTip.delay: 600
@@ -300,7 +297,6 @@ MasterDetailPage {
         anchors.fill: parent
         patient: patientForm
         consultation: consultationForm
-        readOnly: page.readOnly
         onCloseRequested: page.closeDetail()
     }
 }

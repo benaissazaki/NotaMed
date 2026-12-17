@@ -103,9 +103,7 @@ int main(int argc, char* argv[])
         return showStartupError(instance, e);
     }
 
-    // The vendor's licence public key, embedded when NOTAMED_ENABLE_LICENSING is on.
-    const QByteArray licenseKey = QByteArray::fromHex(NOTAMED_LICENSE_PUBLIC_KEY);
-    notamed::app::AppServices services(*database, dataDirectory, licenseKey);
+    notamed::app::AppServices services(*database, dataDirectory);
     notamed::app::AppServices::setInstance(&services);
 
     QQmlApplicationEngine engine;

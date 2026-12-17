@@ -14,7 +14,6 @@ data in SQLite. Nothing leaves the user's computer.
 ├── src/
 │   ├── app/          # executable: main.cpp only (names, icon, one copy, log, database, style, engine)
 │   ├── core/         # static lib, QtCore only: domain model and business rules
-│   │   ├── licensing/  # licence keys: format, signature check, machine code
 │   │   ├── money/    #   typed amounts ↔ scaled integers
 │   │   └── text/     #   search normalization (accents, Arabic letter variants)
 │   ├── data/         # static lib, the only layer that knows SQL (SQLiteCpp)
@@ -29,7 +28,7 @@ data in SQLite. Nothing leaves the user's computer.
 │       └── App/      #   NotaMed.App: AppServices, controllers, models, pages
 ├── tests/            # mirrors src/: core, data, print, qml (Quick Test), app (whole UI)
 ├── translations/     # app_fr.ts: the interface is in French only
-├── tools/            # fill_translations.py, logo/, license/
+├── tools/            # fill_translations.py, logo/
 └── docs/             # adding-a-section.md, brand/ wordmarks
 ```
 
@@ -110,25 +109,9 @@ Dependencies only point left.
 
 - `LogFile` keeps starts, closes and every `qWarning` in `notamed.log`, in the data folder.
 - `SupportReport` (Settings → Support, and the window shown when the database cannot be
-  opened) writes a text file on the desktop for the doctor to send: versions, licence,
+  opened) writes a text file on the desktop for the doctor to send: versions,
   database, backups, printers and the end of the log. Never log what a patient's file holds,
   nor the name of a file the user chose: it would end up there.
-
-## Licensing (optional)
-
-- With `NOTAMED_ENABLE_LICENSING=ON` the app requires a licence key, checked offline: an
-  Ed25519 signature (Monocypher) over a small JSON record (product, licensee, edition,
-  features, dates, optional machine code), verified with the public key embedded at build
-  time from `packaging/license-public.key`. `tools/license` makes keys; the private key
-  never enters the repository.
-- Without a valid licence the app is read-only, enforced in the database with
-  `PRAGMA query_only`: no feature can forget the check, and users never lose access to
-  their data. QML greys out actions with `AppServices.license.readOnly`.
-- A licence about to end is announced on the home page, then on every screen in its last 7
-  days. How many days before is a setting of the computer (Settings → Licence, 30 at first).
-- The key is stored in the data folder (`license.key`); Settings → Licence shows the status,
-  takes a key and shows the machine code (a hash of the system's machine id and the app's
-  technical name).
 
 ## Printing
 

@@ -17,7 +17,6 @@ ColumnLayout {
 
     required property PatientFormController patient
     required property ConsultationFormController consultation
-    property bool readOnly: false
 
     // The tab chosen. A new patient has no consultations yet: only their file shows.
     property bool consultationsTab: false
@@ -26,17 +25,15 @@ ColumnLayout {
     property bool consultationOpen: false
     readonly property bool showingConsultation: showingConsultations && consultationOpen
     // Something to save in the tab shown.
-    readonly property bool canSave: !readOnly
-        && (showingConsultation ? consultation.modified
-                                : !showingConsultations && patient.modified)
+    readonly property bool canSave: showingConsultation ? consultation.modified
+                                                   : !showingConsultations && patient.modified
 
     // The tab shown is stored as it is: the Save button says so.
-    readonly property bool saved: !readOnly
-        && (showingConsultation ? !consultation.isNew && !consultation.modified
-                                : !patient.isNew && !patient.modified)
+    readonly property bool saved: showingConsultation ? !consultation.isNew && !consultation.modified
+                                                 : !patient.isNew && !patient.modified
 
     // The open consultation's prescription: with medications, and only once saved, so the
-    // paper and the file always agree. Printing reads only: allowed without a licence too.
+    // paper and the file always agree.
     readonly property bool canPrint: showingConsultation && consultation.hasMedications
                                      && !consultation.isNew && !consultation.modified
 
@@ -210,7 +207,6 @@ ColumnLayout {
                     visible: root.showingConsultations && !root.consultationOpen
                     text: qsTr("New consultation")
                     highlighted: true
-                    enabled: !root.readOnly
                     onClicked: root.openConsultation("")
                 }
                 // Around the button: a disabled one does not see the mouse, and that is when
@@ -264,7 +260,6 @@ ColumnLayout {
         Layout.fillHeight: true
         visible: !root.showingConsultations
         form: root.patient
-        readOnly: root.readOnly
     }
 
     PatientConsultations {
@@ -280,6 +275,5 @@ ColumnLayout {
         Layout.fillHeight: true
         visible: root.showingConsultation
         form: root.consultation
-        readOnly: root.readOnly
     }
 }
