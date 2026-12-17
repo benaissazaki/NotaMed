@@ -8,6 +8,7 @@
 #include <QSettings>
 #include <QTemporaryDir>
 
+#include <SQLiteCpp/Database.h>
 #include <memory>
 
 // An in-memory database with every migration, AppServices registered as the instance,
@@ -35,6 +36,8 @@ struct TestEnvironment
         db = std::make_unique<notamed::data::Database>(notamed::data::Database::inMemory());
         notamed::data::Migrator(db->connection())
             .migrate(notamed::data::Migrator::loadFromDirectory());
+        // Without the official medications, so that each test knows the list it has.
+        db->connection().exec("DELETE FROM medication");
         services =
             std::make_unique<notamed::app::AppServices>(*db, filesDir.path(), licensePublicKey);
         notamed::app::AppServices::setInstance(services.get());

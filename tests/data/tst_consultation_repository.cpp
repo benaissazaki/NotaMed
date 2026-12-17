@@ -6,6 +6,7 @@
 
 #include <QTest>
 
+#include <SQLiteCpp/Database.h>
 #include <memory>
 
 using namespace notamed;
@@ -57,6 +58,7 @@ private slots:
     {
         m_db = std::make_unique<data::Database>(data::Database::inMemory());
         data::Migrator(m_db->connection()).migrate(data::Migrator::loadFromDirectory());
+        m_db->connection().exec("DELETE FROM medication"); // the official ones
         m_patients = std::make_unique<data::PatientRepository>(m_db->connection());
         m_medications = std::make_unique<data::MedicationRepository>(m_db->connection());
         m_repo = std::make_unique<data::ConsultationRepository>(m_db->connection());

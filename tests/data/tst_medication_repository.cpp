@@ -4,6 +4,8 @@
 
 #include <QTest>
 
+#include <SQLiteCpp/Database.h>
+#include <SQLiteCpp/Statement.h>
 #include <functional>
 #include <memory>
 
@@ -53,6 +55,7 @@ private slots:
     {
         m_db = std::make_unique<data::Database>(data::Database::inMemory());
         data::Migrator(m_db->connection()).migrate(data::Migrator::loadFromDirectory());
+        m_db->connection().exec("DELETE FROM medication"); // the official ones
         m_repo = std::make_unique<data::MedicationRepository>(m_db->connection());
     }
 
@@ -60,6 +63,74 @@ private slots:
     {
         m_repo.reset();
         m_db.reset();
+    }
+
+    void startsWithTheOfficialMedications()
+    {
+        // A doctor's database from before they were added, with one of them.
+        data::Database db(data::Database::inMemory());
+        const auto migrations = data::Migrator::loadFromDirectory();
+        data::Migrator(db.connection()).migrate({migrations.begin(), migrations.begin() + 6});
+        data::MedicationRepository repo(db.connection());
+        const Medication mine = repo.create(medication(QStringLiteral("AMLOR 5 mg gelule")));
+        data::Migrator(db.connection()).migrate(migrations);
+
+        const std::vector<Medication> all = repo.list();
+        QVERIFY(all.size() > 5000);
+        QCOMPARE(repo.findById(mine.id), std::optional(mine));
+        QCOMPARE(repo.list(QStringLiteral("amlor 5")).size(), std::size_t(1)); // not twice
+        QVERIFY(repo.findByName(QStringLiteral("Doliprane 1000 mg comprimé")));
+        // Percentages, which the ministry's file holds as 0,02.
+        QVERIFY(repo.findByName(QStringLiteral("Fucidine 2 % pommade dermique")));
+
+        // Written by a script: each as the application would have stored it.
+        SQLite::Statement rows(db.connection(), "SELECT name, search_text FROM medication");
+        while (rows.executeStep()) {
+            const Medication m = medication(QString::fromStdString(rows.getColumn(0).getString()));
+            QCOMPARE(core::normalized(m).name, m.name);
+            QCOMPARE(QString::fromStdString(rows.getColumn(1).getString()), core::searchText(m));
+        }
+    }
+
+    // A later list holds most of the same medications again.
+    void keepsARenamedMedicationWhenTheListComesAgain()
+    {
+        data::Database db(data::Database::inMemory());
+        const auto migrations = data::Migrator::loadFromDirectory();
+        data::Migrator(db.connection()).migrate(migrations);
+        data::MedicationRepository repo(db.connection());
+        Medication amlor = *repo.findByName(QStringLiteral("Amlor 5 mg gélule"));
+        amlor.name = QStringLiteral("Amlor cinq");
+        amlor = repo.update(amlor);
+        const std::size_t count = repo.list().size();
+
+        db.connection().exec(migrations.at(6).sql);
+        QCOMPARE(repo.findById(amlor.id), std::optional(amlor));
+        QCOMPARE(repo.list().size(), count);
+    }
+
+    void findsFirstWhatStartsWithTheSearch()
+    {
+        for (const char* name : {"Aerrane par vapeur", "Paralgan 500mg", "Coparalgan 400 mg",
+                                 "Paracétamol 1000 mg comprimé"}) {
+            m_repo->create(medication(QString::fromUtf8(name)));
+        }
+        QCOMPARE(names(m_repo->list(QStringLiteral("par"))),
+                 (QStringList{"Paracétamol 1000 mg comprimé", "Paralgan 500mg",
+                              "Aerrane par vapeur", "Coparalgan 400 mg"}));
+    }
+
+    void findsADoseWithOrWithoutItsSpace()
+    {
+        m_repo->create(medication(QStringLiteral("Amlor 5 mg gélule")));
+        m_repo->create(medication(QStringLiteral("Amlor 10mg")));
+        const auto find = [&](const char* text) {
+            return names(m_repo->list(QString::fromUtf8(text)));
+        };
+        QCOMPARE(find("amlor 5mg"), QStringList{"Amlor 5 mg gélule"});
+        QCOMPARE(find("amlor 5 mg"), QStringList{"Amlor 5 mg gélule"});
+        QCOMPARE(find("amlor 10mg"), QStringList{"Amlor 10mg"});
+        QCOMPARE(find("amlor 10 mg"), QStringList{"Amlor 10mg"});
     }
 
     void createsAndReadsBack()

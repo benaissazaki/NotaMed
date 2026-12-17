@@ -38,6 +38,7 @@ ColumnLayout {
             placeholderText: qsTr("Start typing a name")
             text: root.medicationName
             known: root.known
+            suggestionsWidth: root.width
             error: root.error.length > 0
             onTextEdited: root.form.setMedicationName(root.index, text)
             onPicked: (name) => {
@@ -79,13 +80,14 @@ ColumnLayout {
     }
 
     // The line's error, or, once the name is typed, a note that the medication will join
-    // the list.
+    // the list, or the whole name when the field cuts it.
     Text {
         Layout.fillWidth: true
         visible: text.length > 0
         text: root.error.length > 0 ? root.error
-              : !root.known && root.medicationName.trim().length > 0 && !medicationField.activeFocus
-                ? qsTr("New: it will be added to the list of medications.") : ""
+              : medicationField.activeFocus || root.medicationName.trim().length === 0 ? ""
+              : !root.known ? qsTr("New: it will be added to the list of medications.")
+              : medicationField.cut ? root.medicationName : ""
         font: Theme.font.caption
         color: root.error.length > 0 ? Theme.color.danger : Theme.color.inkMuted
         wrapMode: Text.Wrap

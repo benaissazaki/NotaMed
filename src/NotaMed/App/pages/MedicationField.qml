@@ -14,6 +14,10 @@ TextInputField {
 
     // The name typed is already a medication of the list.
     property bool known: false
+    // How wide the suggestions are: the names are often longer than the field.
+    property real suggestionsWidth: width
+    // The field is too narrow for the name.
+    readonly property bool cut: contentWidth > width - leftPadding - rightPadding
 
     // The user took a suggestion: set the name to it.
     signal picked(string name)
@@ -40,8 +44,18 @@ TextInputField {
             event.accepted = false
     }
 
+    // Left, a long name shows its start, not its end; back in it, typing goes on at the end.
+    function placeCursor() {
+        cursorPosition = activeFocus ? length : 0
+    }
+
     onTextEdited: dismissed = false
+    onTextChanged: {
+        if (!activeFocus)
+            placeCursor()
+    }
     onActiveFocusChanged: {
+        placeCursor()
         dismissed = false
         list.currentIndex = -1
     }
@@ -84,7 +98,7 @@ TextInputField {
                  && root.suggestions !== null && root.suggestions.count > 0
                  && !(root.known && root.suggestions.count === 1)
         y: root.height + Theme.spacing.xs
-        width: root.width
+        width: root.suggestionsWidth
         height: Math.min(list.contentHeight, 6 * 40) + topPadding + bottomPadding
         padding: Theme.spacing.xs
         focus: false

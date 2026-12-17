@@ -725,6 +725,17 @@ private slots:
         QTest::keyClick(window(), Qt::Key_Down);
         QTest::keyClick(window(), Qt::Key_Return);
         type("1 comprime le soir");
+        // Back in the medication from the quantity: typing goes on at its end.
+        QTest::keyClick(window(), Qt::Key_Tab, Qt::ShiftModifier);
+        type("X");
+        QCOMPARE(page->findChild<notamed::app::ConsultationFormController*>()
+                     ->lines()
+                     ->index(0)
+                     .data(notamed::app::ConsultationLinesModel::MedicationNameRole)
+                     .toString(),
+                 QStringLiteral("Doliprane 500 mgX"));
+        QTest::keyClick(window(), Qt::Key_Backspace);
+        QTest::keyClick(window(), Qt::Key_Return);
         // Enter: a new line; this medication is not in the list yet.
         QTest::keyClick(window(), Qt::Key_Return);
         QTest::qWait(100);

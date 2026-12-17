@@ -160,18 +160,18 @@
         <translation>Tapez le début du nom</translation>
     </message>
     <message>
-        <location filename="../src/NotaMed/App/pages/ConsultationLine.qml" line="53"/>
+        <location filename="../src/NotaMed/App/pages/ConsultationLine.qml" line="54"/>
         <source>e.g. 2 tablets</source>
         <translation>ex.&#xa0;: 2 comprimés</translation>
     </message>
     <message>
-        <location filename="../src/NotaMed/App/pages/ConsultationLine.qml" line="65"/>
-        <location filename="../src/NotaMed/App/pages/ConsultationLine.qml" line="69"/>
+        <location filename="../src/NotaMed/App/pages/ConsultationLine.qml" line="66"/>
+        <location filename="../src/NotaMed/App/pages/ConsultationLine.qml" line="70"/>
         <source>Remove this medication</source>
         <translation>Retirer ce médicament</translation>
     </message>
     <message>
-        <location filename="../src/NotaMed/App/pages/ConsultationLine.qml" line="88"/>
+        <location filename="../src/NotaMed/App/pages/ConsultationLine.qml" line="89"/>
         <source>New: it will be added to the list of medications.</source>
         <translation>Nouveau&#xa0;: il sera ajouté à la liste des médicaments.</translation>
     </message>

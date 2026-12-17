@@ -35,10 +35,20 @@ std::vector<Medication> MedicationRepository::list(const QString& search) const
 {
     return detail::guarded([&] {
         const QStringList words = core::normalizeForSearch(search).split(u' ', Qt::SkipEmptyParts);
-        SQLite::Statement statement(m_db, std::string("SELECT ") + kColumns + " FROM medication" +
-                                              detail::searchCondition(words) +
-                                              " ORDER BY search_text");
+        std::string sql = std::string("SELECT ") + kColumns + " FROM medication";
+        for (qsizetype i = 0; i < words.size(); ++i) {
+            sql += i == 0 ? " WHERE " : " AND ";
+            // A dose may be typed, or stored, without its space.
+            sql += words.at(i).front().isDigit() ? "instr(replace(search_text, ' ', ''), ?) > 0"
+                                                 : "instr(search_text, ?) > 0";
+        }
+        sql += words.isEmpty() ? " ORDER BY search_text"
+                               : " ORDER BY instr(search_text, ?) <> 1, search_text";
+        SQLite::Statement statement(m_db, sql);
         detail::bindWords(statement, words);
+        if (!words.isEmpty()) {
+            statement.bind(static_cast<int>(words.size()) + 1, sql::toSql(words.front()));
+        }
         std::vector<Medication> medications;
         while (statement.executeStep()) {
             medications.push_back(read(statement));

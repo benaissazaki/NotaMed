@@ -24,8 +24,9 @@ class MedicationRepository
 public:
     explicit MedicationRepository(SQLite::Database& db);
 
-    // Medications whose name holds every word of `search` (accents and case ignored),
-    // sorted by name. An empty search lists them all.
+    // Medications whose name holds every word of `search` (accents and case ignored), sorted
+    // by name, those that start with its first word before the others. "5mg" also finds
+    // "5 mg". An empty search lists them all.
     [[nodiscard]] std::vector<core::Medication> list(const QString& search = {}) const;
     [[nodiscard]] std::optional<core::Medication> findById(const QUuid& id) const;
     // The medication with this name, ignoring case, accents and extra spaces.
