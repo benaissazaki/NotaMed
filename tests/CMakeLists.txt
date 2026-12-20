@@ -14,6 +14,7 @@ endfunction()
 
 add_subdirectory(core)
 add_subdirectory(data)
+add_subdirectory(import)
 add_subdirectory(print)
 add_subdirectory(qml)
 add_subdirectory(app)
