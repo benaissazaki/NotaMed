@@ -81,6 +81,35 @@ the whole interface is tested by loading the real QML offscreen.
 Changes to the database are migrations in `src/data/migrations`, run once each when the
 application starts. A released migration is never edited.
 
+## Migrating from CSV
+
+`notamed_import` (in `bin`, next to NotaMed, with no shortcut) adds patients and consultations
+from CSV files, to move a practice over from another system. The doctor does not need it.
+Close NotaMed first, then run it from a terminal:
+
+    notamed_import --patients patients.csv --consultations consultations.csv            # dry run
+    notamed_import --patients patients.csv --consultations consultations.csv --commit   # import
+
+Without `--commit` nothing is written: it imports into a copy and reports what it would do.
+With it, the database is first saved as `notamed.sqlite.before-import`. `--db FILE` picks
+another database. It refuses to run while NotaMed is open, and when the database already has
+patients (running it twice would duplicate them) unless `--add-to-existing` is given.
+
+A row that cannot be stored (bad date, missing name, unknown or repeated `ref`) is reported
+with its row number and reason, never the patient's data, and skipped; the exit code is then 1.
+The import is all or nothing for anything else: if the database fails partway, nothing is
+written.
+
+Files are UTF-8 (in Excel: "CSV UTF-8"; others are refused) with a header row and commas (quotes may hold commas and line breaks). Dates
+are `YYYY-MM-DD`.
+
+- `patients.csv`: `ref,last_name,first_name,birth_date,address,phone,insertion_date`. `ref` is
+  any unique key from the old system; it only links consultations and is not stored. An empty
+  `birth_date` means unknown; an empty `insertion_date` becomes that of the patient's first
+  consultation, else today.
+- `consultations.csv`: `patient_ref,date,symptoms,diseases,medications`. `medications` is
+  `name|quantity;name|quantity`. A name not in the medicine list is added to it.
+
 ## The medicine list
 
 `src/data/migrations/0007_official_medications.sql` adds the medicines registered in Algeria

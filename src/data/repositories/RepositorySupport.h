@@ -7,6 +7,7 @@
 
 #include <QStringList>
 
+#include <SQLiteCpp/Database.h>
 #include <SQLiteCpp/Exception.h>
 #include <SQLiteCpp/Statement.h>
 #include <string>
@@ -24,6 +25,41 @@ decltype(auto) guarded(F&& f)
         throw DataError(e.what());
     }
 }
+
+// All or nothing, alone or inside a bigger transaction: a SAVEPOINT, which starts a
+// transaction when none is open and nests in one that is. Without commit(), the destructor
+// undoes what was written since.
+class Savepoint
+{
+public:
+    explicit Savepoint(SQLite::Database& db)
+        : m_db(db)
+    {
+        m_db.exec("SAVEPOINT notamed");
+    }
+    Savepoint(const Savepoint&) = delete;
+    Savepoint& operator=(const Savepoint&) = delete;
+    ~Savepoint()
+    {
+        if (!m_done) {
+            try {
+                m_db.exec("ROLLBACK TO notamed");
+                m_db.exec("RELEASE notamed");
+            } catch (...) { // the error that got us here is the one to report
+            }
+        }
+    }
+
+    void commit()
+    {
+        m_db.exec("RELEASE notamed");
+        m_done = true;
+    }
+
+private:
+    SQLite::Database& m_db;
+    bool m_done = false;
+};
 
 // Binds a string, or NULL when it is empty.
 inline void bindOptional(SQLite::Statement& statement, int index, const QString& value)

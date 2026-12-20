@@ -5,7 +5,6 @@
 
 #include <SQLiteCpp/Database.h>
 #include <SQLiteCpp/Statement.h>
-#include <SQLiteCpp/Transaction.h>
 #include <unordered_map>
 
 namespace notamed::data {
@@ -102,7 +101,7 @@ Consultation ConsultationRepository::create(const Consultation& input, const QDa
 {
     Consultation c = checked(input, today);
     return detail::guarded([&] {
-        SQLite::Transaction transaction(m_db);
+        detail::Savepoint transaction(m_db);
         c.id = QUuid::createUuidV7();
         c.createdAt = QDateTime::currentDateTimeUtc();
         SQLite::Statement statement(m_db,
@@ -127,7 +126,7 @@ Consultation ConsultationRepository::update(const Consultation& input, const QDa
 {
     const Consultation c = checked(input, today);
     return detail::guarded([&] {
-        SQLite::Transaction transaction(m_db);
+        detail::Savepoint transaction(m_db);
         SQLite::Statement statement(m_db, "UPDATE consultation SET date = ?, symptoms = ?, "
                                           "diseases = ?, updated_at = ? WHERE id = ?");
         statement.bind(1, sql::toSql(c.date));

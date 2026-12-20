@@ -91,6 +91,12 @@ jobs:
       - name: Test
         run: ctest --preset ${{ matrix.preset }} --output-on-failure
 
+      - name: Install, and run the CSV import tool from the installed copy
+        if: matrix.preset == 'debug'
+        run: |
+          cmake --install build/debug --prefix "$RUNNER_TEMP/notamed"
+          "$RUNNER_TEMP/notamed/bin/notamed_import" --help
+
       - name: Screenshots
         if: matrix.preset == 'debug'
         run: |
