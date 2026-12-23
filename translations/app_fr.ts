@@ -1090,6 +1090,11 @@
         <source>Read the report</source>
         <translation>Lire le rapport</translation>
     </message>
+    <message>
+        <location filename="../src/NotaMed/App/SupportReportPanel.qml" line="43"/>
+        <source>Support: %1 · %2</source>
+        <translation>Assistance : %1 · %2</translation>
+    </message>
 </context>
 <context>
     <name>WelcomePage</name>

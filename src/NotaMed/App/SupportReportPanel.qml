@@ -36,4 +36,13 @@ ColumnLayout {
         text: qsTr("Read the report")
         onClicked: Qt.openUrlExternally(report.file)
     }
+
+    Text {
+        objectName: "supportContact"
+        Layout.fillWidth: true
+        text: qsTr("Support: %1 · %2").arg(Theme.brand.supportPhone).arg(Theme.brand.supportEmail)
+        font: Theme.font.heading
+        color: Theme.color.ink
+        wrapMode: Text.Wrap
+    }
 }

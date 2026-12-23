@@ -323,6 +323,9 @@ QtObject {
         readonly property string name: "NotaMed"
         // The name in a second script, shown in brass under it ("" for none).
         readonly property string secondName: ""
+        // Whom the doctor contacts when something is wrong.
+        readonly property string supportPhone: "0553 41 04 34"
+        readonly property string supportEmail: "zakben45@gmail.com"
     }
     readonly property Brand brand: Brand {}
 }
