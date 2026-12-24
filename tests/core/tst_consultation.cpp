@@ -10,7 +10,7 @@ const QDate kToday(2026, 12, 10);
 
 ConsultationLine line(const QString& name, const QString& quantity)
 {
-    return {.medicationId = {}, .medicationName = name, .quantity = quantity};
+    return {.medicationId = {}, .medicationName = name, .quantity = quantity, .duration = {}};
 }
 
 } // namespace
@@ -50,6 +50,18 @@ private slots:
         QCOMPARE(validate(c, kToday), std::vector{ConsultationProblem::MissingDate});
         c.date = kToday.addDays(1);
         QCOMPARE(validate(c, kToday), std::vector{ConsultationProblem::DateInFuture});
+    }
+
+    void durationIsCleanedAndNeedsAMedication()
+    {
+        Consultation c;
+        c.date = QDate(2026, 1, 1);
+        c.lines = {
+            {.medicationId = {}, .medicationName = {}, .quantity = {}, .duration = " 5  jours "}};
+        c = normalized(c);
+        QCOMPARE(c.lines.size(), std::size_t(1));
+        QCOMPARE(c.lines[0].duration, QStringLiteral("5 jours"));
+        QVERIFY(!validate(c, QDate(2026, 1, 1)).empty());
     }
 
     void requiresAMedicationForAQuantity()

@@ -705,6 +705,9 @@ private slots:
                  QStringLiteral("Doliprane 500 mgX"));
         QTest::keyClick(window(), Qt::Key_Backspace);
         QTest::keyClick(window(), Qt::Key_Return);
+        // Enter: on to the duration.
+        QTest::keyClick(window(), Qt::Key_Return);
+        type("5 jours");
         // Enter: a new line; this medication is not in the list yet.
         QTest::keyClick(window(), Qt::Key_Return);
         QTest::qWait(100);
@@ -777,6 +780,7 @@ private slots:
         QCOMPARE(c.lines.size(), std::size_t(2));
         QCOMPARE(c.lines[0].medicationName, QStringLiteral("Doliprane 500 mg"));
         QCOMPARE(c.lines[0].quantity, QStringLiteral("1 comprime le soir"));
+        QCOMPARE(c.lines[0].duration, QStringLiteral("5 jours"));
         QCOMPARE(c.lines[1].medicationName, QStringLiteral("Smecta"));
         QCOMPARE(c.lines[1].quantity, QStringLiteral("3 sachets"));
         QCOMPARE(m_env->services->medications().list().size(), std::size_t(4)); // Smecta added

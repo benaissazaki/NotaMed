@@ -25,7 +25,7 @@ struct ImportReport
 //
 // patients.csv:      ref,last_name,first_name,birth_date,address,phone,insertion_date
 // consultations.csv: patient_ref,date,symptoms,diseases,medications
-//   medications: "name|quantity;name|quantity"
+//   medications: "name|quantity|duration;name|quantity"
 ImportReport importCsv(data::Database& db, const QByteArray& patientsCsv,
                        const QByteArray& consultationsCsv, const QDate& today);
 

@@ -19,7 +19,8 @@ namespace {
 bool sameLines(const std::vector<ConsultationLine>& a, const std::vector<ConsultationLine>& b)
 {
     return std::ranges::equal(a, b, [](const ConsultationLine& x, const ConsultationLine& y) {
-        return x.medicationName == y.medicationName && x.quantity == y.quantity;
+        return x.medicationName == y.medicationName && x.quantity == y.quantity &&
+               x.duration == y.duration;
     });
 }
 
@@ -143,8 +144,9 @@ bool ConsultationFormController::save()
                 int row = 0;
                 for (const ConsultationLine& line : m_lines.lines()) {
                     if (line.medicationName.trimmed().isEmpty() &&
-                        !line.quantity.trimmed().isEmpty()) {
-                        m_lines.setError(row, tr("Enter the medication, or clear the quantity."));
+                        (!line.quantity.trimmed().isEmpty() ||
+                         !line.duration.trimmed().isEmpty())) {
+                        m_lines.setError(row, tr("Enter the medication, or clear the line."));
                     }
                     ++row;
                 }
@@ -218,6 +220,13 @@ void ConsultationFormController::setMedicationName(int row, const QString& name)
 void ConsultationFormController::setQuantity(int row, const QString& quantity)
 {
     m_lines.setQuantity(row, quantity);
+    clearError(QStringLiteral("lines"));
+    emit changed();
+}
+
+void ConsultationFormController::setDuration(int row, const QString& duration)
+{
+    m_lines.setDuration(row, duration);
     clearError(QStringLiteral("lines"));
     emit changed();
 }

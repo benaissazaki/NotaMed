@@ -16,6 +16,7 @@ struct ConsultationLine
     QUuid medicationId; // managed by the data layer
     QString medicationName;
     QString quantity; // free text: "2 comprimés", "1 sachet matin et soir"
+    QString duration; // free text: "5 jours", "1 mois"
 
     bool operator==(const ConsultationLine&) const = default;
 };
@@ -38,7 +39,7 @@ enum class ConsultationProblem
 {
     MissingDate,
     DateInFuture,
-    LineWithoutMedication, // a quantity with no medication name
+    LineWithoutMedication, // a quantity or duration with no medication name
 };
 
 // Trims the texts, collapses spaces in names and quantities, and drops empty lines.

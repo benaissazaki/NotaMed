@@ -163,7 +163,7 @@ void ConsultationRepository::writeLines(const Consultation& consultation)
     MedicationRepository medications(m_db);
     SQLite::Statement insert(m_db,
                              "INSERT INTO consultation_medication (consultation_id, position, "
-                             "medication_id, quantity) VALUES (?, ?, ?, ?)");
+                             "medication_id, quantity, duration) VALUES (?, ?, ?, ?, ?)");
     int position = 0;
     for (const ConsultationLine& line : consultation.lines) {
         const core::Medication medication = medications.findOrCreate(line.medicationName);
@@ -171,6 +171,7 @@ void ConsultationRepository::writeLines(const Consultation& consultation)
         insert.bind(2, position++);
         insert.bind(3, sql::toSql(medication.id));
         insert.bind(4, sql::toSql(line.quantity));
+        insert.bind(5, sql::toSql(line.duration));
         insert.exec();
         insert.reset();
     }
@@ -184,7 +185,8 @@ void ConsultationRepository::readLines(std::vector<Consultation>& consultations,
         byId.emplace(c.id.toString(QUuid::WithoutBraces), &c);
     }
     SQLite::Statement statement(
-        m_db, std::string("SELECT l.consultation_id, l.medication_id, m.name, l.quantity "
+        m_db, std::string("SELECT l.consultation_id, l.medication_id, m.name, l.quantity, "
+                          "l.duration "
                           "FROM consultation_medication l "
                           "JOIN consultation c ON c.id = l.consultation_id "
                           "JOIN medication m ON m.id = l.medication_id WHERE ") +
@@ -196,7 +198,8 @@ void ConsultationRepository::readLines(std::vector<Consultation>& consultations,
             found->second->lines.push_back(
                 {.medicationId = sql::toUuid(statement.getColumn(1)),
                  .medicationName = sql::toQString(statement.getColumn(2)),
-                 .quantity = sql::toQString(statement.getColumn(3))});
+                 .quantity = sql::toQString(statement.getColumn(3)),
+                 .duration = sql::toQString(statement.getColumn(4))});
         }
     }
 }

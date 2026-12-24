@@ -22,6 +22,8 @@ QVariant ConsultationLinesModel::data(const QModelIndex& index, int role) const
         return row.medicationName;
     case QuantityRole:
         return row.quantity;
+    case DurationRole:
+        return row.duration;
     case KnownRole:
         return row.known;
     case ErrorRole:
@@ -35,6 +37,7 @@ QHash<int, QByteArray> ConsultationLinesModel::roleNames() const
 {
     return {{MedicationNameRole, "medicationName"},
             {QuantityRole, "quantity"},
+            {DurationRole, "duration"},
             {KnownRole, "known"},
             {ErrorRole, "error"}};
 }
@@ -44,8 +47,10 @@ std::vector<core::ConsultationLine> ConsultationLinesModel::lines() const
     std::vector<core::ConsultationLine> lines;
     lines.reserve(m_rows.size());
     for (const Row& row : m_rows) {
-        lines.push_back(
-            {.medicationId = {}, .medicationName = row.medicationName, .quantity = row.quantity});
+        lines.push_back({.medicationId = {},
+                         .medicationName = row.medicationName,
+                         .quantity = row.quantity,
+                         .duration = row.duration});
     }
     return lines;
 }
@@ -64,6 +69,7 @@ void ConsultationLinesModel::setLines(const std::vector<core::ConsultationLine>&
     for (const core::ConsultationLine& line : lines) {
         m_rows.push_back({.medicationName = line.medicationName,
                           .quantity = line.quantity,
+                          .duration = line.duration,
                           .known = !line.medicationId.isNull() || isKnown(line.medicationName),
                           .error = {}});
     }
@@ -124,6 +130,17 @@ void ConsultationLinesModel::setQuantity(int row, const QString& quantity)
     r.quantity = quantity;
     r.error.clear();
     changed(row, {QuantityRole, ErrorRole});
+}
+
+void ConsultationLinesModel::setDuration(int row, const QString& duration)
+{
+    if (!valid(row)) {
+        return;
+    }
+    Row& r = m_rows[static_cast<std::size_t>(row)];
+    r.duration = duration;
+    r.error.clear();
+    changed(row, {DurationRole, ErrorRole});
 }
 
 void ConsultationLinesModel::setError(int row, const QString& error)

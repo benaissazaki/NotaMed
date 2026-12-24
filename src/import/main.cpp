@@ -51,7 +51,7 @@ int main(int argc, char* argv[])
                       "file"});
     parser.addOption({"consultations",
                       "consultations.csv: patient_ref,date,symptoms,diseases,"
-                      "medications (name|quantity;name|quantity)",
+                      "medications (name|quantity|duration;...)",
                       "file"});
     parser.addOption({"add-to-existing", "Import even though the database already has patients "
                                          "(running it twice would duplicate them)."});

@@ -23,6 +23,7 @@ public:
     {
         MedicationNameRole = Qt::UserRole + 1,
         QuantityRole,
+        DurationRole,
         KnownRole, // the medication is already in the list (false while the name is empty)
         ErrorRole, // "" when the line is fine
     };
@@ -45,6 +46,7 @@ public:
     void remove(int row);
     void setMedicationName(int row, const QString& name);
     void setQuantity(int row, const QString& quantity);
+    void setDuration(int row, const QString& duration);
     void setError(int row, const QString& error);
     void clearErrors();
 
@@ -53,6 +55,7 @@ private:
     {
         QString medicationName;
         QString quantity;
+        QString duration;
         bool known = false;
         QString error;
     };
