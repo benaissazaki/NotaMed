@@ -76,18 +76,6 @@ ColumnLayout {
 
                 FormField {
                     Layout.fillWidth: true
-                    Layout.columnSpan: 2
-                    label: qsTr("Address")
-                    optional: true
-
-                    TextAreaField {
-                        value: practice.address
-                        onEdited: (text) => practice.address = text
-                    }
-                }
-
-                FormField {
-                    Layout.fillWidth: true
                     Layout.preferredWidth: 1
                     Layout.alignment: Qt.AlignTop
                     label: qsTr("Phone")
@@ -111,6 +99,18 @@ ColumnLayout {
                         objectName: "orderNumber"
                         text: practice.orderNumber
                         onTextEdited: practice.orderNumber = text
+                    }
+                }
+
+                FormField {
+                    Layout.fillWidth: true
+                    Layout.columnSpan: 2
+                    label: qsTr("Address")
+                    optional: true
+
+                    TextAreaField {
+                        value: practice.address
+                        onEdited: (text) => practice.address = text
                     }
                 }
 

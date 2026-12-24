@@ -982,17 +982,17 @@
         <translation>ex.&#xa0;: Médecine générale</translation>
     </message>
     <message>
-        <location filename="../src/NotaMed/App/pages/SettingsPrescriptionsTab.qml" line="80"/>
+        <location filename="../src/NotaMed/App/pages/SettingsPrescriptionsTab.qml" line="108"/>
         <source>Address</source>
         <translation>Adresse</translation>
     </message>
     <message>
-        <location filename="../src/NotaMed/App/pages/SettingsPrescriptionsTab.qml" line="93"/>
+        <location filename="../src/NotaMed/App/pages/SettingsPrescriptionsTab.qml" line="81"/>
         <source>Phone</source>
         <translation>Téléphone</translation>
     </message>
     <message>
-        <location filename="../src/NotaMed/App/pages/SettingsPrescriptionsTab.qml" line="107"/>
+        <location filename="../src/NotaMed/App/pages/SettingsPrescriptionsTab.qml" line="95"/>
         <source>Order number</source>
         <translation>N° d’Ordre</translation>
     </message>
