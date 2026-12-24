@@ -53,36 +53,19 @@ public:
             y += addText(m_left + indent, y + mm(1), m_width - indent, line.quantity, Style::Body);
             y += mm(5);
         }
-
-        if (pageCount() > 1) {
-            for (int page = 0; page < pageCount(); ++page) {
-                setCurrentPage(page);
-                const bool overleaf = !isBack(page) && page + 1 < pageCount();
-                const QString pageNumber = tr("Page %1 of %2").arg(page + 1).arg(pageCount());
-                addText(m_left, std::min(bottom(page) + mm(5), blankFrom(page) - mm(5)), m_width,
-                        overleaf ? joined({pageNumber, tr("continued overleaf")}) : pageNumber,
-                        Style::Small, Qt::AlignHCenter);
-            }
-        }
     }
 
 private:
     // Sheets are printed on both sides: every second page is the back of the one before.
     [[nodiscard]] static bool isBack(int page) { return page % 2 == 1; }
 
-    // Where the footer of pre-printed paper starts, or the end of the page. (Its back is
-    // blank.)
-    [[nodiscard]] qreal blankFrom(int page) const
+    // Where the medications of a page end: above the footer of pre-printed paper, whose back
+    // is blank.
+    [[nodiscard]] qreal bottom(int page) const
     {
         const core::Practice& practice = m_data.practice;
         const bool footer = practice.preprintedPaper && !isBack(page);
-        return pageSize().height() - (footer ? mm(practice.footerSpaceMm) : 0);
-    }
-
-    // Where the medications of a page end, leaving room for the page number.
-    [[nodiscard]] qreal bottom(int page) const
-    {
-        return std::min(pageSize().height() - m_margin, blankFrom(page) - mm(7));
+        return pageSize().height() - std::max(m_margin, footer ? mm(practice.footerSpaceMm) : 0);
     }
 
     // A new page with its top: letterhead, date, patient and title. The back of a sheet has

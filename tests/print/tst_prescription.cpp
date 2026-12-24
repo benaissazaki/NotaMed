@@ -159,10 +159,9 @@ private slots:
         const QString text = write(sample(14), &pages);
         QCOMPARE(pages, 2);
         QVERIFY(text.contains(QStringLiteral("14. Smecta")));
-        QVERIFY(text.contains(QStringLiteral("Page 2 of 2")));
+        QVERIFY(!text.contains(QStringLiteral("Page")));
         QCOMPARE(text.count(QStringLiteral("BENALI Fatima")), 1); // not on the back
         QCOMPARE(text.count(QStringLiteral("Dr Karim Haddad")), 1);
-        QCOMPARE(text.count(QStringLiteral("continued overleaf")), 1);
     }
 
     // Pre-printed paper: nothing over its header and footer, but its back is blank.
@@ -191,7 +190,7 @@ private slots:
         };
         QVERIFY(!inked(0, 0, 45));
         QVERIFY(!inked(0, 175, 210));
-        QVERIFY(inked(0, 165, 175)); // the page number, just above the footer
+        QVERIFY(inked(0, 150, 175)); // but right down to the footer
         QVERIFY(inked(1, 0, 45));
     }
 

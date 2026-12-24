@@ -1585,32 +1585,22 @@
 <context>
     <name>notamed::print::PrescriptionLayout</name>
     <message>
-        <location filename="../src/print/Prescription.cpp" line="61"/>
-        <source>Page %1 of %2</source>
-        <translation>Page %1 sur %2</translation>
-    </message>
-    <message>
-        <location filename="../src/print/Prescription.cpp" line="63"/>
-        <source>continued overleaf</source>
-        <translation>suite au verso</translation>
-    </message>
-    <message>
-        <location filename="../src/print/Prescription.cpp" line="117"/>
+        <location filename="../src/print/Prescription.cpp" line="100"/>
         <source>Order no. %1</source>
         <translation>N° d’Ordre : %1</translation>
     </message>
     <message>
-        <location filename="../src/print/Prescription.cpp" line="123"/>
+        <location filename="../src/print/Prescription.cpp" line="106"/>
         <source>Tel. %1</source>
         <translation>Tél.&#xa0;: %1</translation>
     </message>
     <message>
-        <location filename="../src/print/Prescription.cpp" line="132"/>
+        <location filename="../src/print/Prescription.cpp" line="115"/>
         <source>On %1</source>
         <translation>Le %1</translation>
     </message>
     <message numerus="yes">
-        <location filename="../src/print/Prescription.cpp" line="137"/>
+        <location filename="../src/print/Prescription.cpp" line="120"/>
         <source>%n year(s) old</source>
         <translation>
             <numerusform>%n an</numerusform>
@@ -1618,7 +1608,7 @@
         </translation>
     </message>
     <message>
-        <location filename="../src/print/Prescription.cpp" line="141"/>
+        <location filename="../src/print/Prescription.cpp" line="124"/>
         <source>PRESCRIPTION</source>
         <translation>ORDONNANCE</translation>
     </message>
