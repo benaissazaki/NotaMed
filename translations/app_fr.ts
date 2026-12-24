@@ -1022,27 +1022,37 @@
         <translation>Retirer</translation>
     </message>
     <message>
-        <location filename="../src/NotaMed/App/pages/SettingsPrescriptionsTab.qml" line="162"/>
+        <location filename="../src/NotaMed/App/pages/SettingsPrescriptionsTab.qml" line="163"/>
+        <source>Print the date</source>
+        <translation>Imprimer la date</translation>
+    </message>
+    <message>
+        <location filename="../src/NotaMed/App/pages/SettingsPrescriptionsTab.qml" line="170"/>
+        <source>Print the title “Prescription”</source>
+        <translation>Imprimer le titre « ORDONNANCE »</translation>
+    </message>
+    <message>
+        <location filename="../src/NotaMed/App/pages/SettingsPrescriptionsTab.qml" line="176"/>
         <source>My paper already has the letterhead printed on it</source>
         <translation>Mon papier a déjà l’en-tête imprimé</translation>
     </message>
     <message>
-        <location filename="../src/NotaMed/App/pages/SettingsPrescriptionsTab.qml" line="170"/>
+        <location filename="../src/NotaMed/App/pages/SettingsPrescriptionsTab.qml" line="184"/>
         <source>Space to leave at the top</source>
         <translation>Espace à laisser en haut</translation>
     </message>
     <message>
-        <location filename="../src/NotaMed/App/pages/SettingsPrescriptionsTab.qml" line="172"/>
+        <location filename="../src/NotaMed/App/pages/SettingsPrescriptionsTab.qml" line="186"/>
         <source>In millimetres, measured on the paper: the prescription starts below.</source>
         <translation>En millimètres, mesuré sur le papier&#xa0;: l’ordonnance commence en dessous.</translation>
     </message>
     <message>
-        <location filename="../src/NotaMed/App/pages/SettingsPrescriptionsTab.qml" line="175"/>
+        <location filename="../src/NotaMed/App/pages/SettingsPrescriptionsTab.qml" line="189"/>
         <source>Between 0 and %1 mm.</source>
         <translation>Entre 0 et %1&#xa0;mm.</translation>
     </message>
     <message>
-        <location filename="../src/NotaMed/App/pages/SettingsPrescriptionsTab.qml" line="189"/>
+        <location filename="../src/NotaMed/App/pages/SettingsPrescriptionsTab.qml" line="203"/>
         <source>Saved automatically.</source>
         <translation>Enregistré automatiquement.</translation>
     </message>
@@ -1336,27 +1346,27 @@
         <translation>Les informations n’ont pas pu être lues. Fermez NotaMed et ouvrez-le à nouveau.</translation>
     </message>
     <message>
-        <location filename="../src/NotaMed/App/controllers/PracticeController.cpp" line="87"/>
+        <location filename="../src/NotaMed/App/controllers/PracticeController.cpp" line="97"/>
         <source>The details could not be saved.</source>
         <translation>Les informations n’ont pas pu être enregistrées.</translation>
     </message>
     <message>
-        <location filename="../src/NotaMed/App/controllers/PracticeController.cpp" line="112"/>
+        <location filename="../src/NotaMed/App/controllers/PracticeController.cpp" line="122"/>
         <source>This file is not an image: choose a PNG or JPEG file.</source>
         <translation>Ce fichier n’est pas une image&#xa0;: choisissez un fichier PNG ou JPEG.</translation>
     </message>
     <message>
-        <location filename="../src/NotaMed/App/controllers/PracticeController.cpp" line="122"/>
+        <location filename="../src/NotaMed/App/controllers/PracticeController.cpp" line="132"/>
         <source>Choose a PNG or JPEG image.</source>
         <translation>Choisissez une image PNG ou JPEG.</translation>
     </message>
     <message>
-        <location filename="../src/NotaMed/App/controllers/PracticeController.cpp" line="125"/>
+        <location filename="../src/NotaMed/App/controllers/PracticeController.cpp" line="135"/>
         <source>This image is too large: 10 MB at most.</source>
         <translation>Cette image est trop lourde&#xa0;: 10&#xa0;Mo au maximum.</translation>
     </message>
     <message>
-        <location filename="../src/NotaMed/App/controllers/PracticeController.cpp" line="129"/>
+        <location filename="../src/NotaMed/App/controllers/PracticeController.cpp" line="139"/>
         <source>The image could not be copied.</source>
         <translation>L’image n’a pas pu être copiée.</translation>
     </message>
@@ -1549,12 +1559,12 @@
         <translation>Tél.&#xa0;: %1</translation>
     </message>
     <message>
-        <location filename="../src/print/Prescription.cpp" line="106"/>
+        <location filename="../src/print/Prescription.cpp" line="107"/>
         <source>On %1</source>
         <translation>Le %1</translation>
     </message>
     <message numerus="yes">
-        <location filename="../src/print/Prescription.cpp" line="110"/>
+        <location filename="../src/print/Prescription.cpp" line="112"/>
         <source>%n year(s) old</source>
         <translation>
             <numerusform>%n an</numerusform>
@@ -1562,7 +1572,7 @@
         </translation>
     </message>
     <message>
-        <location filename="../src/print/Prescription.cpp" line="113"/>
+        <location filename="../src/print/Prescription.cpp" line="116"/>
         <source>PRESCRIPTION</source>
         <translation>ORDONNANCE</translation>
     </message>

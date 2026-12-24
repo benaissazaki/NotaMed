@@ -159,6 +159,20 @@ ColumnLayout {
             }
 
             CheckBox {
+                objectName: "printDate"
+                text: qsTr("Print the date")
+                checked: practice.printDate
+                onToggled: practice.printDate = checked
+            }
+
+            CheckBox {
+                objectName: "printTitle"
+                text: qsTr("Print the title “Prescription”")
+                checked: practice.printTitle
+                onToggled: practice.printTitle = checked
+            }
+
+            CheckBox {
                 text: qsTr("My paper already has the letterhead printed on it")
                 checked: practice.preprintedPaper
                 onToggled: practice.preprintedPaper = checked

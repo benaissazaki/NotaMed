@@ -69,6 +69,16 @@ void PracticeController::setHeaderSpaceMm(int value)
     set(&core::Practice::headerSpaceMm, value);
 }
 
+void PracticeController::setPrintDate(bool value)
+{
+    set(&core::Practice::printDate, value);
+}
+
+void PracticeController::setPrintTitle(bool value)
+{
+    set(&core::Practice::printTitle, value);
+}
+
 bool PracticeController::save()
 {
     m_saveTimer.stop();

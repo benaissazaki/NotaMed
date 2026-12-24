@@ -18,6 +18,8 @@ struct Practice
     // instead of printing these details.
     bool preprintedPaper = false;
     int headerSpaceMm = 45;
+    bool printDate = true;
+    bool printTitle = true; // "Ordonnance", above the medications
 
     bool operator==(const Practice&) const = default;
 };

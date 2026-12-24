@@ -25,6 +25,8 @@ class PracticeController : public QObject
     Q_PROPERTY(QString phone READ phone WRITE setPhone NOTIFY changed FINAL)
     Q_PROPERTY(
         bool preprintedPaper READ preprintedPaper WRITE setPreprintedPaper NOTIFY changed FINAL)
+    Q_PROPERTY(bool printDate READ printDate WRITE setPrintDate NOTIFY changed FINAL)
+    Q_PROPERTY(bool printTitle READ printTitle WRITE setPrintTitle NOTIFY changed FINAL)
     Q_PROPERTY(int headerSpaceMm READ headerSpaceMm WRITE setHeaderSpaceMm NOTIFY changed FINAL)
     Q_PROPERTY(int maxHeaderSpaceMm READ maxHeaderSpaceMm CONSTANT FINAL)
     // The logo's copy, to show; empty for none.
@@ -48,6 +50,8 @@ public:
     [[nodiscard]] QString address() const { return m_practice.address; }
     [[nodiscard]] QString phone() const { return m_practice.phone; }
     [[nodiscard]] bool preprintedPaper() const { return m_practice.preprintedPaper; }
+    [[nodiscard]] bool printDate() const { return m_practice.printDate; }
+    [[nodiscard]] bool printTitle() const { return m_practice.printTitle; }
     [[nodiscard]] int headerSpaceMm() const { return m_practice.headerSpaceMm; }
     [[nodiscard]] static int maxHeaderSpaceMm() { return core::kMaxHeaderSpaceMm; }
     [[nodiscard]] QString error() const { return m_error; }
@@ -61,6 +65,8 @@ public:
     void setPhone(const QString& value);
     void setPreprintedPaper(bool value);
     void setHeaderSpaceMm(int value);
+    void setPrintDate(bool value);
+    void setPrintTitle(bool value);
 
     // Saves the pending change now, if any. Returns false when it cannot be saved.
     Q_INVOKABLE bool save();

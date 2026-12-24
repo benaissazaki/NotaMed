@@ -45,7 +45,7 @@ private slots:
             qWarning("Something failed");
         }
         const QString text = SupportReport::text();
-        for (const char* line : {"Version: 1.2.3\n", "Database: intact, version 9\n",
+        for (const char* line : {"Version: 1.2.3\n", "Database: intact, version 10\n",
                                  "Patients: 1\n", "Consultations: 0\n", "Daily backups there: 1\n",
                                  "Last backup: today at", "warning: Something failed\n"}) {
             QVERIFY2(text.contains(QString::fromLatin1(line)), qPrintable(text));

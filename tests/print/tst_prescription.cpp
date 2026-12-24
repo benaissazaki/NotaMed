@@ -103,6 +103,18 @@ class TestPrescription : public QObject
     }
 
 private slots:
+    void leavesOutTheDateAndTitleWhenTurnedOff()
+    {
+        print::PrescriptionData data = sample(1);
+        data.practice.printDate = false;
+        data.practice.printTitle = false;
+        int pages = 0;
+        const QString text = write(data, &pages);
+        QVERIFY(text.contains(QStringLiteral("BENALI Fatima")));
+        QVERIFY(!text.contains(QStringLiteral("10/12/2026")));
+        QVERIFY(!text.contains(QStringLiteral("PRESCRIPTION")));
+    }
+
     void printsTheDurationWithALongName()
     {
         print::PrescriptionData data = sample(1);

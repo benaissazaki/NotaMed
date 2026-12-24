@@ -103,15 +103,21 @@ private:
             y += mm(4);
         }
 
-        addText(m_left, y, m_width, tr("On %1").arg(printedDate(m_data.date)), Style::Body,
-                Qt::AlignRight);
-        y += mm(7);
+        if (practice.printDate) {
+            addText(m_left, y, m_width, tr("On %1").arg(printedDate(m_data.date)), Style::Body,
+                    Qt::AlignRight);
+            y += mm(7);
+        }
         const QString age =
             m_data.patientAge >= 0 ? tr("%n year(s) old", nullptr, m_data.patientAge) : QString();
         y += addText(m_left, y, m_width, joined({m_data.patientName, age}), Style::BodyBold);
         y += mm(6);
-        y += addText(m_left, y, m_width, tr("PRESCRIPTION"), Style::SansHeading, Qt::AlignHCenter);
-        return y + mm(7);
+        if (practice.printTitle) {
+            y += addText(m_left, y, m_width, tr("PRESCRIPTION"), Style::SansHeading,
+                         Qt::AlignHCenter);
+            y += mm(7);
+        }
+        return y;
     }
 
     const PrescriptionData& m_data;

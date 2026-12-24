@@ -46,6 +46,8 @@ private slots:
         QCOMPARE(m_repo->get(), stored);
 
         p.preprintedPaper = true;
+        p.printDate = false;
+        p.printTitle = false;
         p.headerSpaceMm = 500; // kept within the page
         const core::Practice updated = m_repo->save(p);
         QCOMPARE(updated.headerSpaceMm, core::kMaxHeaderSpaceMm);
