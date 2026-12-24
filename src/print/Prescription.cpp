@@ -85,8 +85,8 @@ private:
         return std::min(pageSize().height() - m_margin, blankFrom(page) - mm(7));
     }
 
-    // A new page with its top: letterhead, date, patient and title, or for the back of a
-    // sheet only the patient and date. Returns where the medications start.
+    // A new page with its top: letterhead, date, patient and title. The back of a sheet has
+    // none: they are on its front. Returns where the medications start.
     qreal startPage()
     {
         newPage();
@@ -94,11 +94,7 @@ private:
         const core::Practice& practice = m_data.practice;
         qreal y = m_top;
         if (isBack(pageCount() - 1)) {
-            const QString date = practice.printDate ? printedDate(m_data.date) : QString();
-            return y +
-                   addText(m_left, y, m_width, joined({m_data.patientName, date}),
-                           Style::BodyBold) +
-                   mm(6);
+            return y;
         }
         if (practice.preprintedPaper) {
             y = std::max(m_top, mm(practice.headerSpaceMm));

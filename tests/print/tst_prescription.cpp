@@ -160,8 +160,8 @@ private slots:
         QCOMPARE(pages, 2);
         QVERIFY(text.contains(QStringLiteral("14. Smecta")));
         QVERIFY(text.contains(QStringLiteral("Page 2 of 2")));
-        QCOMPARE(text.count(QStringLiteral("BENALI Fatima")), 2);   // on each page
-        QCOMPARE(text.count(QStringLiteral("Dr Karim Haddad")), 1); // not on the back
+        QCOMPARE(text.count(QStringLiteral("BENALI Fatima")), 1); // not on the back
+        QCOMPARE(text.count(QStringLiteral("Dr Karim Haddad")), 1);
         QCOMPARE(text.count(QStringLiteral("continued overleaf")), 1);
     }
 
