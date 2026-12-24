@@ -14,6 +14,7 @@ print::PrescriptionData sample(int lines)
     print::PrescriptionData data;
     data.practice.doctorName = QStringLiteral("Dr Karim Haddad");
     data.practice.specialty = QStringLiteral("Médecine générale");
+    data.practice.orderNumber = QStringLiteral("16/4521");
     data.practice.address = QStringLiteral("12 rue Didouche Mourad\n16000 Alger");
     data.practice.phone = QStringLiteral("023 45 67 89");
     data.patientName = QStringLiteral("BENALI Fatima");
@@ -102,6 +103,18 @@ class TestPrescription : public QObject
     }
 
 private slots:
+    void leavesOutTheDateAndTitleWhenTurnedOff()
+    {
+        print::PrescriptionData data = sample(1);
+        data.practice.printDate = false;
+        data.practice.printTitle = false;
+        int pages = 0;
+        const QString text = write(data, &pages);
+        QVERIFY(text.contains(QStringLiteral("BENALI Fatima")));
+        QVERIFY(!text.contains(QStringLiteral("10/12/2026")));
+        QVERIFY(!text.contains(QStringLiteral("PRESCRIPTION")));
+    }
+
     void printsTheDurationWithALongName()
     {
         print::PrescriptionData data = sample(1);
@@ -121,9 +134,9 @@ private slots:
         const QString text = write(sample(3), &pages);
         QCOMPARE(pages, 1);
         for (const char* expected :
-             {"Dr Karim Haddad", "Médecine générale", "12 rue Didouche Mourad", "023 45 67 89",
-              "10/12/2026", "BENALI Fatima", "76", "1. Doliprane 1000 mg", "2. Smecta",
-              "3. Spasfon Lyoc 80 mg", "1 comprimé matin et soir pendant 5 jours"}) {
+             {"Dr Karim Haddad", "16/4521", "Médecine générale", "12 rue Didouche Mourad",
+              "023 45 67 89", "10/12/2026", "BENALI Fatima", "76", "1. Doliprane 1000 mg",
+              "2. Smecta", "3. Spasfon Lyoc 80 mg", "1 comprimé matin et soir pendant 5 jours"}) {
             QVERIFY2(text.contains(QString::fromUtf8(expected)), expected);
         }
         QVERIFY(!text.contains(QStringLiteral("Page 1")));

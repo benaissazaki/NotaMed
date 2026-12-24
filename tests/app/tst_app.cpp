@@ -805,6 +805,7 @@ private slots:
         notamed::core::Practice practice;
         practice.doctorName = QStringLiteral("Dr Karim Haddad");
         practice.specialty = QStringLiteral("Médecine générale");
+        practice.orderNumber = QStringLiteral("16/4521");
         practice.address = QStringLiteral("12 rue Didouche Mourad\n16000 Alger");
         practice.phone = QStringLiteral("023 45 67 89");
         {

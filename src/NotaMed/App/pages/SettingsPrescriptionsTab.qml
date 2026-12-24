@@ -76,18 +76,6 @@ ColumnLayout {
 
                 FormField {
                     Layout.fillWidth: true
-                    Layout.columnSpan: 2
-                    label: qsTr("Address")
-                    optional: true
-
-                    TextAreaField {
-                        value: practice.address
-                        onEdited: (text) => practice.address = text
-                    }
-                }
-
-                FormField {
-                    Layout.fillWidth: true
                     Layout.preferredWidth: 1
                     Layout.alignment: Qt.AlignTop
                     label: qsTr("Phone")
@@ -104,6 +92,31 @@ ColumnLayout {
                     Layout.fillWidth: true
                     Layout.preferredWidth: 1
                     Layout.alignment: Qt.AlignTop
+                    label: qsTr("Order number")
+                    optional: true
+
+                    TextInputField {
+                        objectName: "orderNumber"
+                        text: practice.orderNumber
+                        onTextEdited: practice.orderNumber = text
+                    }
+                }
+
+                FormField {
+                    Layout.fillWidth: true
+                    Layout.columnSpan: 2
+                    label: qsTr("Address")
+                    optional: true
+
+                    TextAreaField {
+                        value: practice.address
+                        onEdited: (text) => practice.address = text
+                    }
+                }
+
+                FormField {
+                    Layout.fillWidth: true
+                    Layout.columnSpan: 2
                     label: qsTr("Logo")
                     optional: true
                     helper: practice.logoError.length > 0 ? ""
@@ -143,6 +156,20 @@ ColumnLayout {
                         }
                     }
                 }
+            }
+
+            CheckBox {
+                objectName: "printDate"
+                text: qsTr("Print the date")
+                checked: practice.printDate
+                onToggled: practice.printDate = checked
+            }
+
+            CheckBox {
+                objectName: "printTitle"
+                text: qsTr("Print the title “Prescription”")
+                checked: practice.printTitle
+                onToggled: practice.printTitle = checked
             }
 
             CheckBox {

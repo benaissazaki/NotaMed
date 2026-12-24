@@ -44,6 +44,11 @@ void PracticeController::setSpecialty(const QString& value)
     set(&core::Practice::specialty, value);
 }
 
+void PracticeController::setOrderNumber(const QString& value)
+{
+    set(&core::Practice::orderNumber, value);
+}
+
 void PracticeController::setAddress(const QString& value)
 {
     set(&core::Practice::address, value);
@@ -62,6 +67,16 @@ void PracticeController::setPreprintedPaper(bool value)
 void PracticeController::setHeaderSpaceMm(int value)
 {
     set(&core::Practice::headerSpaceMm, value);
+}
+
+void PracticeController::setPrintDate(bool value)
+{
+    set(&core::Practice::printDate, value);
+}
+
+void PracticeController::setPrintTitle(bool value)
+{
+    set(&core::Practice::printTitle, value);
 }
 
 bool PracticeController::save()
