@@ -27,6 +27,9 @@ class PrescriptionPrinter : public QObject
                    consultationIdChanged FINAL)
     // The pages, as images to show; empty when the consultation cannot be read.
     Q_PROPERTY(QList<QUrl> pages READ pages NOTIFY pagesChanged FINAL)
+    // The page print() prints, from 1; past the last one once all are printed. One page at a
+    // time, so that the sheet can be turned over in between: even pages are backs.
+    Q_PROPERTY(int nextPage READ nextPage NOTIFY nextPageChanged FINAL)
     // No letterhead to print and no pre-printed paper: the practice's details are missing.
     Q_PROPERTY(bool letterheadMissing READ letterheadMissing NOTIFY pagesChanged FINAL)
     // Read again with each prescription: a printer installed meanwhile shows up.
@@ -49,6 +52,7 @@ public:
     [[nodiscard]] QString consultationId() const { return m_consultationId; }
     void setConsultationId(const QString& id);
     [[nodiscard]] QList<QUrl> pages() const { return m_pages; }
+    [[nodiscard]] int nextPage() const { return m_nextPage; }
     [[nodiscard]] bool letterheadMissing() const;
     [[nodiscard]] QStringList printers() const { return m_printers; }
     [[nodiscard]] QString printerName() const { return m_printerName; }
@@ -57,14 +61,18 @@ public:
     void setPaper(const QString& paper);
     [[nodiscard]] QString error() const { return m_error; }
 
-    // Prints on the chosen printer. Returns false, with `error` set, when it cannot.
+    // Prints `nextPage` on the chosen printer, then moves on to the following one. Returns
+    // false, with `error` set, when it cannot.
     Q_INVOKABLE bool print();
-    // Prints on `printer`, set up as it is (a PDF file in tests), on the paper chosen.
+    // The same on `printer`, set up as it is (a PDF file in tests), on the paper chosen.
     bool printOn(QPrinter& printer);
+    // Back to the page printed last, to print it again.
+    Q_INVOKABLE void goBack();
 
 signals:
     void consultationIdChanged();
     void pagesChanged();
+    void nextPageChanged();
     void printersChanged();
     void printerNameChanged();
     void paperChanged();
@@ -74,11 +82,13 @@ private:
     void findPrinters();
     void preparePreview();
     void removePreviewFiles();
+    void setNextPage(int page);
     void setError(const QString& error);
 
     QString m_consultationId;
     std::optional<print::PrescriptionData> m_data;
     QList<QUrl> m_pages;
+    int m_nextPage = 1;
     QStringList m_printers;
     QString m_printerName;
     QPageSize::PageSizeId m_paper = QPageSize::A5;

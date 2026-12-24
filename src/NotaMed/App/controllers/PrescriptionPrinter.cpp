@@ -10,6 +10,7 @@
 #include <QSettings>
 #include <QUuid>
 
+#include <algorithm>
 #include <utility>
 
 namespace notamed::app {
@@ -160,17 +161,33 @@ bool PrescriptionPrinter::printOn(QPrinter& printer)
     }
     printer.setPageOrientation(QPageLayout::Portrait);
     printer.setFullPage(true); // the document places itself from the edge of the paper
-    if (!print::paintDocument(printer, print::prescription(*m_data))) {
+    if (!print::paintDocumentPage(printer, print::prescription(*m_data), m_nextPage - 1)) {
         setError(tr("The prescription could not be printed. Check that the printer is on."));
         return false;
     }
     setError({});
+    setNextPage(m_nextPage + 1);
     return true;
+}
+
+void PrescriptionPrinter::goBack()
+{
+    setError({});
+    setNextPage(std::max(1, m_nextPage - 1));
+}
+
+void PrescriptionPrinter::setNextPage(int page)
+{
+    if (page != m_nextPage) {
+        m_nextPage = page;
+        emit nextPageChanged();
+    }
 }
 
 void PrescriptionPrinter::preparePreview()
 {
     removePreviewFiles();
+    setNextPage(1);
     m_data = prescriptionData(m_consultationId);
     if (m_data) {
         m_data->pageSize = m_paper;

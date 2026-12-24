@@ -2,6 +2,7 @@
 #include "LanguageManager.h"
 #include "PatientFormController.h"
 #include "PatientListModel.h"
+#include "PracticeController.h"
 #include "PrescriptionPrinter.h"
 #include "SupportReport.h"
 #include "TestEnvironment.h"
@@ -10,6 +11,7 @@
 #include <QDir>
 #include <QFile>
 #include <QPainter>
+#include <QPrinter>
 #include <QQmlApplicationEngine>
 #include <QQuickItem>
 #include <QQuickStyle>
@@ -266,6 +268,15 @@ private slots:
         QVERIFY(settings);
         QCOMPARE(settings->property("tab").toString(), QStringLiteral("prescriptions"));
         screenshot(language + QStringLiteral("-4-settings"));
+        // Pre-printed paper: asks for the space of its header and footer.
+        auto* practice = settings->findChild<notamed::app::PracticeController*>();
+        QVERIFY(practice);
+        practice->setPreprintedPaper(true);
+        window()->resize(1180, 1040);
+        QTest::qWait(300);
+        screenshot(language + QStringLiteral("-4-settings-preprinted"));
+        practice->setPreprintedPaper(false);
+        window()->resize(1180, 760);
 
         // Ctrl+Tab goes from tab to tab, round; Ctrl+Shift+Tab goes back.
         QTest::keyClick(window(), Qt::Key_Tab, Qt::ControlModifier);
@@ -837,6 +848,26 @@ private slots:
         auto* printer = dialog->findChild<notamed::app::PrescriptionPrinter*>();
         QVERIFY(printer);
         QCOMPARE(printer->pages().size(), 1);
+
+        // Too long for one page: after the first, asks to turn the sheet over.
+        auto longer = c;
+        for (int i = 0; i < 12; ++i) {
+            longer.lines.push_back(c.lines[0]);
+        }
+        m_env->services->consultations().update(longer);
+        printer->setConsultationId(printer->consultationId());
+        QCOMPARE(printer->pages().size(), 2);
+        {
+            QPrinter pdf(QPrinter::HighResolution);
+            pdf.setOutputFormat(QPrinter::PdfFormat);
+            pdf.setOutputFileName(QDir(m_env->filesDir.path()).filePath("front.pdf"));
+            QVERIFY(printer->printOn(pdf));
+        }
+        QTest::qWait(300);
+        const auto* turn = dialog->findChild<QQuickItem*>(QStringLiteral("turnSheet"));
+        QVERIFY(turn && turn->isVisible());
+        screenshot(QStringLiteral("fr-19-prescription-turn-over"));
+        m_env->services->consultations().update(c);
         QTest::keyClick(window(), Qt::Key_Escape);
         QTRY_VERIFY(!dialog->property("visible").toBool());
         QVERIFY(printer->pages().isEmpty());                  // the preview's files are gone

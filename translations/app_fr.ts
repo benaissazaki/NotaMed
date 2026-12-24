@@ -768,62 +768,92 @@
 <context>
     <name>PrescriptionDialog</name>
     <message>
-        <location filename="../src/NotaMed/App/pages/PrescriptionDialog.qml" line="46"/>
+        <location filename="../src/NotaMed/App/pages/PrescriptionDialog.qml" line="58"/>
         <source>Print the prescription</source>
         <translation>Imprimer l’ordonnance</translation>
     </message>
     <message>
-        <location filename="../src/NotaMed/App/pages/PrescriptionDialog.qml" line="55"/>
+        <location filename="../src/NotaMed/App/pages/PrescriptionDialog.qml" line="67"/>
         <source>The practice’s details are not filled in yet: add them in Settings to print them at the top.</source>
         <translation>L’en-tête du cabinet n’est pas encore rempli&#xa0;: ajoutez-le dans Réglages pour l’imprimer en haut.</translation>
     </message>
     <message>
-        <location filename="../src/NotaMed/App/pages/PrescriptionDialog.qml" line="112"/>
+        <location filename="../src/NotaMed/App/pages/PrescriptionDialog.qml" line="125"/>
+        <source>Page %1 is printing. Once it is out, turn the sheet over, put it back in the printer, then print the back.</source>
+        <translation>La page %1 s’imprime. Une fois sortie, retournez la feuille, remettez-la dans l’imprimante, puis imprimez le verso.</translation>
+    </message>
+    <message>
+        <location filename="../src/NotaMed/App/pages/PrescriptionDialog.qml" line="126"/>
+        <source>Page %1 is printing. Once it is out, put a new sheet in the printer, then print page %2.</source>
+        <translation>La page %1 s’imprime. Une fois sortie, mettez une nouvelle feuille dans l’imprimante, puis imprimez la page %2.</translation>
+    </message>
+    <message>
+        <location filename="../src/NotaMed/App/pages/PrescriptionDialog.qml" line="132"/>
+        <source>Print page %1 again</source>
+        <translation>Réimprimer la page %1</translation>
+    </message>
+    <message>
+        <location filename="../src/NotaMed/App/pages/PrescriptionDialog.qml" line="149"/>
         <source>Printer</source>
         <translation>Imprimante</translation>
     </message>
     <message>
-        <location filename="../src/NotaMed/App/pages/PrescriptionDialog.qml" line="126"/>
+        <location filename="../src/NotaMed/App/pages/PrescriptionDialog.qml" line="163"/>
         <source>Paper</source>
         <translation>Format du papier</translation>
     </message>
     <message>
-        <location filename="../src/NotaMed/App/pages/PrescriptionDialog.qml" line="132"/>
+        <location filename="../src/NotaMed/App/pages/PrescriptionDialog.qml" line="169"/>
         <source>A5 (half page)</source>
         <translation>A5 (demi-page)</translation>
     </message>
     <message>
-        <location filename="../src/NotaMed/App/pages/PrescriptionDialog.qml" line="133"/>
+        <location filename="../src/NotaMed/App/pages/PrescriptionDialog.qml" line="170"/>
         <source>A4</source>
         <translation>A4</translation>
     </message>
     <message>
-        <location filename="../src/NotaMed/App/pages/PrescriptionDialog.qml" line="144"/>
+        <location filename="../src/NotaMed/App/pages/PrescriptionDialog.qml" line="181"/>
         <source>No printer is installed on this computer.</source>
         <translation>Aucune imprimante n’est installée sur cet ordinateur.</translation>
     </message>
     <message>
-        <location filename="../src/NotaMed/App/pages/PrescriptionDialog.qml" line="145"/>
+        <location filename="../src/NotaMed/App/pages/PrescriptionDialog.qml" line="182"/>
         <source>This prescription cannot be read.</source>
         <translation>Cette ordonnance ne peut pas être lue.</translation>
     </message>
     <message>
-        <location filename="../src/NotaMed/App/pages/PrescriptionDialog.qml" line="159"/>
+        <location filename="../src/NotaMed/App/pages/PrescriptionDialog.qml" line="196"/>
         <source>Cancel</source>
         <translation>Annuler</translation>
     </message>
     <message>
-        <location filename="../src/NotaMed/App/pages/PrescriptionDialog.qml" line="164"/>
+        <location filename="../src/NotaMed/App/pages/PrescriptionDialog.qml" line="196"/>
+        <source>Close</source>
+        <translation>Fermer</translation>
+    </message>
+    <message>
+        <location filename="../src/NotaMed/App/pages/PrescriptionDialog.qml" line="201"/>
         <source>Shortcut: Esc</source>
         <translation>Raccourci&#xa0;: Échap</translation>
     </message>
     <message>
-        <location filename="../src/NotaMed/App/pages/PrescriptionDialog.qml" line="168"/>
+        <location filename="../src/NotaMed/App/pages/PrescriptionDialog.qml" line="205"/>
         <source>Print</source>
         <translation>Imprimer</translation>
     </message>
     <message>
-        <location filename="../src/NotaMed/App/pages/PrescriptionDialog.qml" line="177"/>
+        <location filename="../src/NotaMed/App/pages/PrescriptionDialog.qml" line="206"/>
+        <source>Print the back</source>
+        <translation>Imprimer le verso</translation>
+    </message>
+    <message>
+        <location filename="../src/NotaMed/App/pages/PrescriptionDialog.qml" line="207"/>
+        <source>Print page %1</source>
+        <translation>Imprimer la page %1</translation>
+    </message>
+    <message>
+        <location filename="../src/NotaMed/App/pages/PrescriptionDialog.qml" line="220"/>
         <source>Shortcut: Enter</source>
         <translation>Raccourci&#xa0;: Entrée</translation>
     </message>
@@ -1048,11 +1078,22 @@
     </message>
     <message>
         <location filename="../src/NotaMed/App/pages/SettingsPrescriptionsTab.qml" line="189"/>
+        <location filename="../src/NotaMed/App/pages/SettingsPrescriptionsTab.qml" line="208"/>
         <source>Between 0 and %1 mm.</source>
         <translation>Entre 0 et %1&#xa0;mm.</translation>
     </message>
     <message>
         <location filename="../src/NotaMed/App/pages/SettingsPrescriptionsTab.qml" line="203"/>
+        <source>Space to leave at the bottom</source>
+        <translation>Espace à laisser en bas</translation>
+    </message>
+    <message>
+        <location filename="../src/NotaMed/App/pages/SettingsPrescriptionsTab.qml" line="205"/>
+        <source>In millimetres, for the footer already printed on the paper; 0 for none.</source>
+        <translation>En millimètres, pour le pied de page déjà imprimé sur le papier ; 0 s’il n’y en a pas.</translation>
+    </message>
+    <message>
+        <location filename="../src/NotaMed/App/pages/SettingsPrescriptionsTab.qml" line="222"/>
         <source>Saved automatically.</source>
         <translation>Enregistré automatiquement.</translation>
     </message>
@@ -1346,27 +1387,27 @@
         <translation>Les informations n’ont pas pu être lues. Fermez NotaMed et ouvrez-le à nouveau.</translation>
     </message>
     <message>
-        <location filename="../src/NotaMed/App/controllers/PracticeController.cpp" line="97"/>
+        <location filename="../src/NotaMed/App/controllers/PracticeController.cpp" line="102"/>
         <source>The details could not be saved.</source>
         <translation>Les informations n’ont pas pu être enregistrées.</translation>
     </message>
     <message>
-        <location filename="../src/NotaMed/App/controllers/PracticeController.cpp" line="122"/>
+        <location filename="../src/NotaMed/App/controllers/PracticeController.cpp" line="127"/>
         <source>This file is not an image: choose a PNG or JPEG file.</source>
         <translation>Ce fichier n’est pas une image&#xa0;: choisissez un fichier PNG ou JPEG.</translation>
     </message>
     <message>
-        <location filename="../src/NotaMed/App/controllers/PracticeController.cpp" line="132"/>
+        <location filename="../src/NotaMed/App/controllers/PracticeController.cpp" line="137"/>
         <source>Choose a PNG or JPEG image.</source>
         <translation>Choisissez une image PNG ou JPEG.</translation>
     </message>
     <message>
-        <location filename="../src/NotaMed/App/controllers/PracticeController.cpp" line="135"/>
+        <location filename="../src/NotaMed/App/controllers/PracticeController.cpp" line="140"/>
         <source>This image is too large: 10 MB at most.</source>
         <translation>Cette image est trop lourde&#xa0;: 10&#xa0;Mo au maximum.</translation>
     </message>
     <message>
-        <location filename="../src/NotaMed/App/controllers/PracticeController.cpp" line="139"/>
+        <location filename="../src/NotaMed/App/controllers/PracticeController.cpp" line="144"/>
         <source>The image could not be copied.</source>
         <translation>L’image n’a pas pu être copiée.</translation>
     </message>
@@ -1374,32 +1415,32 @@
 <context>
     <name>notamed::app::PrescriptionPrinter</name>
     <message>
-        <location filename="../src/NotaMed/App/controllers/PrescriptionPrinter.cpp" line="136"/>
+        <location filename="../src/NotaMed/App/controllers/PrescriptionPrinter.cpp" line="137"/>
         <source>No printer is installed on this computer.</source>
         <translation>Aucune imprimante n’est installée sur cet ordinateur.</translation>
     </message>
     <message>
-        <location filename="../src/NotaMed/App/controllers/PrescriptionPrinter.cpp" line="142"/>
+        <location filename="../src/NotaMed/App/controllers/PrescriptionPrinter.cpp" line="143"/>
         <source>The printer “%1” cannot be found.</source>
         <translation>L’imprimante «&#xa0;%1&#xa0;» est introuvable.</translation>
     </message>
     <message>
-        <location filename="../src/NotaMed/App/controllers/PrescriptionPrinter.cpp" line="151"/>
+        <location filename="../src/NotaMed/App/controllers/PrescriptionPrinter.cpp" line="152"/>
         <source>This prescription cannot be read.</source>
         <translation>Cette ordonnance ne peut pas être lue.</translation>
     </message>
     <message>
-        <location filename="../src/NotaMed/App/controllers/PrescriptionPrinter.cpp" line="154"/>
+        <location filename="../src/NotaMed/App/controllers/PrescriptionPrinter.cpp" line="155"/>
         <source>Prescription</source>
         <translation>Ordonnance</translation>
     </message>
     <message>
-        <location filename="../src/NotaMed/App/controllers/PrescriptionPrinter.cpp" line="157"/>
+        <location filename="../src/NotaMed/App/controllers/PrescriptionPrinter.cpp" line="158"/>
         <source>This printer does not take %1 paper. Choose another printer or paper size.</source>
         <translation>Cette imprimante ne prend pas le format %1. Choisissez une autre imprimante ou un autre format.</translation>
     </message>
     <message>
-        <location filename="../src/NotaMed/App/controllers/PrescriptionPrinter.cpp" line="164"/>
+        <location filename="../src/NotaMed/App/controllers/PrescriptionPrinter.cpp" line="165"/>
         <source>The prescription could not be printed. Check that the printer is on.</source>
         <translation>L’ordonnance n’a pas pu être imprimée. Vérifiez que l’imprimante est allumée.</translation>
     </message>
@@ -1544,27 +1585,22 @@
 <context>
     <name>notamed::print::PrescriptionLayout</name>
     <message>
-        <location filename="../src/print/Prescription.cpp" line="60"/>
-        <source>Page %1 of %2</source>
-        <translation>Page %1 sur %2</translation>
-    </message>
-    <message>
-        <location filename="../src/print/Prescription.cpp" line="92"/>
+        <location filename="../src/print/Prescription.cpp" line="100"/>
         <source>Order no. %1</source>
         <translation>N° d’Ordre : %1</translation>
     </message>
     <message>
-        <location filename="../src/print/Prescription.cpp" line="98"/>
+        <location filename="../src/print/Prescription.cpp" line="106"/>
         <source>Tel. %1</source>
         <translation>Tél.&#xa0;: %1</translation>
     </message>
     <message>
-        <location filename="../src/print/Prescription.cpp" line="107"/>
+        <location filename="../src/print/Prescription.cpp" line="115"/>
         <source>On %1</source>
         <translation>Le %1</translation>
     </message>
     <message numerus="yes">
-        <location filename="../src/print/Prescription.cpp" line="112"/>
+        <location filename="../src/print/Prescription.cpp" line="120"/>
         <source>%n year(s) old</source>
         <translation>
             <numerusform>%n an</numerusform>
@@ -1572,7 +1608,7 @@
         </translation>
     </message>
     <message>
-        <location filename="../src/print/Prescription.cpp" line="116"/>
+        <location filename="../src/print/Prescription.cpp" line="124"/>
         <source>PRESCRIPTION</source>
         <translation>ORDONNANCE</translation>
     </message>

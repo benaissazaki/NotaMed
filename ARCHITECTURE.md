@@ -124,6 +124,8 @@ Dependencies only point left.
   document for a device. The app prints with `QPrinter` (Qt PrintSupport) through
   `paintDocument()`: a preview in the app, then straight to the printer chosen last, with
   no system dialog.
+- A prescription too long for one page goes on the back of the sheet: the app prints one page
+  at a time and asks to turn the sheet over, so it works on any printer.
 - The practice's letterhead lives in the database (`practice`, one row); its logo is a copy
   in the `images` file store next to it, named in that row (a backup must take both). The
   printer chosen is per computer, in `QSettings`.

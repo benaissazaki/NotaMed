@@ -159,8 +159,39 @@ private slots:
         const QString text = write(sample(14), &pages);
         QCOMPARE(pages, 2);
         QVERIFY(text.contains(QStringLiteral("14. Smecta")));
-        QVERIFY(text.contains(QStringLiteral("Page 2 of 2")));
-        QCOMPARE(text.count(QStringLiteral("BENALI Fatima")), 2); // on each page
+        QVERIFY(!text.contains(QStringLiteral("Page")));
+        QCOMPARE(text.count(QStringLiteral("BENALI Fatima")), 1); // not on the back
+        QCOMPARE(text.count(QStringLiteral("Dr Karim Haddad")), 1);
+    }
+
+    // Pre-printed paper: nothing over its header and footer, but its back is blank.
+    void leavesTheHeaderAndFooterOfPreprintedPaper()
+    {
+        print::PrescriptionData data = sample(14);
+        data.practice.preprintedPaper = true;
+        data.practice.headerSpaceMm = 45;
+        data.practice.footerSpaceMm = 35;
+        int pages = 0;
+        const QString text = write(data, &pages);
+        QCOMPARE(pages, 2);
+        QVERIFY(text.contains(QStringLiteral("14. Smecta")));
+
+        const auto images = print::renderPages(print::prescription(data), 254, data.pageSize);
+        const auto inked = [&images](int page, int fromMm, int toMm) {
+            const QImage& image = images.at(page);
+            for (int y = fromMm * 10; y < std::min(toMm * 10, image.height()); ++y) {
+                for (int x = 0; x < image.width(); ++x) {
+                    if (image.pixelColor(x, y).lightness() < 200) {
+                        return true;
+                    }
+                }
+            }
+            return false;
+        };
+        QVERIFY(!inked(0, 0, 45));
+        QVERIFY(!inked(0, 175, 210));
+        QVERIFY(inked(0, 150, 175)); // but right down to the footer
+        QVERIFY(inked(1, 0, 45));
     }
 
     void printsOnA4Too()

@@ -8,7 +8,8 @@ import NotaMed.Components
 import NotaMed.App
 
 // Shows a consultation's prescription as it will print, with the printer and paper to use.
-// Enter prints (or cancels, on the Cancel button), Esc cancels.
+// Enter prints (or cancels, on the Cancel button), Esc cancels. When it takes several pages,
+// stays open after each one, to have the sheet turned over.
 ModalPopup {
     id: dialog
 
@@ -23,6 +24,17 @@ ModalPopup {
     function openFor(consultationId) {
         printer.consultationId = consultationId
         open()
+    }
+
+    // Some pages are printed, and others are left.
+    readonly property bool turning: printer.nextPage > 1
+    readonly property bool nextIsBack: printer.nextPage % 2 === 0
+
+    // After a page, a moment without printing: a second Enter or a double click must not
+    // print the next one before the sheet is turned over.
+    Timer {
+        id: pause
+        interval: 1500
     }
 
     maximumWidth: 520
@@ -101,8 +113,33 @@ ModalPopup {
             }
         }
 
+        ColumnLayout {
+            Layout.fillWidth: true
+            visible: dialog.turning
+            spacing: Theme.spacing.xs
+
+            Text {
+                objectName: "turnSheet"
+                Layout.fillWidth: true
+                text: dialog.nextIsBack
+                      ? qsTr("Page %1 is printing. Once it is out, turn the sheet over, put it back in the printer, then print the back.").arg(printer.nextPage - 1)
+                      : qsTr("Page %1 is printing. Once it is out, put a new sheet in the printer, then print page %2.").arg(printer.nextPage - 1).arg(printer.nextPage)
+                font: Theme.font.heading
+                color: Theme.color.ink
+                wrapMode: Text.Wrap
+            }
+            LinkButton {
+                text: qsTr("Print page %1 again").arg(printer.nextPage - 1)
+                onClicked: {
+                    printer.goBack()
+                    printButton.forceActiveFocus()
+                }
+            }
+        }
+
         RowLayout {
             Layout.fillWidth: true
+            visible: !dialog.turning
             spacing: Theme.spacing.lg
 
             FormField {
@@ -156,7 +193,7 @@ ModalPopup {
             Item { Layout.fillWidth: true }
             Button {
                 id: cancelButton
-                text: qsTr("Cancel")
+                text: dialog.turning ? qsTr("Close") : qsTr("Cancel")
                 flat: true
                 onClicked: dialog.close()
                 ToolTip.visible: hovered
@@ -165,12 +202,18 @@ ModalPopup {
             }
             Button {
                 id: printButton
-                text: qsTr("Print")
+                text: !dialog.turning ? qsTr("Print")
+                      : dialog.nextIsBack ? qsTr("Print the back")
+                      : qsTr("Print page %1").arg(printer.nextPage)
                 highlighted: true
                 enabled: printer.pages.length > 0 && printer.printers.length > 0
                 onClicked: {
-                    if (enabled && printer.print())
+                    if (!enabled || pause.running || !printer.print())
+                        return
+                    if (printer.nextPage > printer.pages.length)
                         dialog.close()
+                    else
+                        pause.start()
                 }
                 ToolTip.visible: hovered
                 ToolTip.delay: 600

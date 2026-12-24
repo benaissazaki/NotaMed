@@ -22,6 +22,10 @@ using DocumentFactory = std::function<std::unique_ptr<PageLayout>(const QPaintDe
 // document's page size) and paints every page. Returns false when the device fails.
 [[nodiscard]] bool paintDocument(QPagedPaintDevice& device, const DocumentFactory& document);
 
+// The same for page `page` (from 0) alone. Returns false when there is no such page.
+[[nodiscard]] bool paintDocumentPage(QPagedPaintDevice& device, const DocumentFactory& document,
+                                     int page);
+
 // Writes the document as a PDF at `filePath`, fonts embedded. Returns false when the
 // file cannot be written.
 [[nodiscard]] bool writePdf(const QString& filePath, const QString& title,
