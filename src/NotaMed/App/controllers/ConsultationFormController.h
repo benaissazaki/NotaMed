@@ -66,6 +66,7 @@ public:
     Q_INVOKABLE void removeLine(int row);
     Q_INVOKABLE void setMedicationName(int row, const QString& name);
     Q_INVOKABLE void setQuantity(int row, const QString& quantity);
+    Q_INVOKABLE void setDuration(int row, const QString& duration);
 
 signals:
     void changed();

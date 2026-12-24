@@ -20,7 +20,7 @@ const QDate kToday(2026, 12, 10);
 
 ConsultationLine line(const QString& name, const QString& quantity)
 {
-    return {.medicationId = {}, .medicationName = name, .quantity = quantity};
+    return {.medicationId = {}, .medicationName = name, .quantity = quantity, .duration = {}};
 }
 
 QStringList medicationNames(const Consultation& c)

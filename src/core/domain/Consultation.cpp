@@ -11,9 +11,10 @@ Consultation normalized(Consultation consultation)
     for (ConsultationLine& line : consultation.lines) {
         line.medicationName = line.medicationName.simplified();
         line.quantity = line.quantity.simplified();
+        line.duration = line.duration.simplified();
     }
     std::erase_if(consultation.lines, [](const ConsultationLine& line) {
-        return line.medicationName.isEmpty() && line.quantity.isEmpty();
+        return line.medicationName.isEmpty() && line.quantity.isEmpty() && line.duration.isEmpty();
     });
     return consultation;
 }

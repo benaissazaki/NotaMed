@@ -22,7 +22,7 @@ const QByteArray kPatients =
 
 const QByteArray kConsultations =
     "patient_ref,date,symptoms,diseases,medications\n"
-    "p1,2024-03-01,fièvre,grippe,\"Doliprane 1g|1 comprimé matin et soir;Zzz Nouveau|1\"\n"
+    "p1,2024-03-01,fièvre,grippe,\"Doliprane 1g|1 comprimé matin et soir;Zzz Nouveau|1|5 jours\"\n"
     "p2,2023-02-10,toux,,\n"
     "p2,2024-02-10,toux,,\n"
     "p9,2024-01-01,x,y,\n"
@@ -74,6 +74,7 @@ private slots:
         QCOMPARE(list.size(), std::size_t(1));
         QCOMPARE(list[0].lines.size(), std::size_t(2));
         QCOMPARE(list[0].lines[0].quantity, QStringLiteral("1 comprimé matin et soir"));
+        QCOMPARE(list[0].lines[1].duration, QStringLiteral("5 jours"));
     }
 
     void errorsNeverHoldPatientData()

@@ -25,7 +25,8 @@ print::PrescriptionData sample(int lines)
         data.lines.push_back(
             {.medicationId = {},
              .medicationName = names.at(i % names.size()),
-             .quantity = QStringLiteral("1 comprimé matin et soir pendant 5 jours")});
+             .quantity = QStringLiteral("1 comprimé matin et soir pendant 5 jours"),
+             .duration = QStringLiteral("7 jours")});
     }
     return data;
 }
@@ -101,6 +102,19 @@ class TestPrescription : public QObject
     }
 
 private slots:
+    void printsTheDurationWithALongName()
+    {
+        print::PrescriptionData data = sample(1);
+        data.lines[0].medicationName = QStringLiteral(
+            "AMOXICILLINE ACIDE CLAVULANIQUE 1G/125MG POUDRE POUR SUSPENSION BUVABLE EN SACHET");
+        data.lines[0].duration = QStringLiteral("10 jours");
+        int pages = 0;
+        const QString text = write(data, &pages);
+        QCOMPARE(pages, 1);
+        QVERIFY(text.contains(QStringLiteral("10 jours")));
+        QVERIFY(text.contains(QStringLiteral("SACHET")));
+    }
+
     void printsLetterheadPatientAndMedications()
     {
         int pages = 0;

@@ -31,12 +31,24 @@ public:
             ++number;
             const QString name = QStringLiteral("%1.  %2").arg(number).arg(line.medicationName);
             const qreal indent = mm(6);
-            const qreal height = textHeight(Style::BodyBold, m_width, name) +
-                                 textHeight(Style::Body, m_width - indent, line.quantity) + mm(5);
+            // The duration floats at the right of the name, which wraps before it.
+            const bool timed = !line.duration.isEmpty();
+            const qreal durationWidth = timed ? mm(30) : 0;
+            const qreal nameWidth = timed ? m_width - durationWidth - mm(4) : m_width;
+            const qreal nameHeight =
+                std::max(textHeight(Style::BodyBold, nameWidth, name),
+                         timed ? textHeight(Style::Body, durationWidth, line.duration) : 0);
+            const qreal height =
+                nameHeight + textHeight(Style::Body, m_width - indent, line.quantity) + mm(5);
             if (y + height > m_bottom) {
                 y = startPage();
             }
-            y += addText(m_left, y, m_width, name, Style::BodyBold);
+            addText(m_left, y, nameWidth, name, Style::BodyBold);
+            if (timed) {
+                addText(m_left + m_width - durationWidth, y, durationWidth, line.duration,
+                        Style::Body, Qt::AlignRight);
+            }
+            y += nameHeight;
             y += addText(m_left + indent, y + mm(1), m_width - indent, line.quantity, Style::Body);
             y += mm(5);
         }

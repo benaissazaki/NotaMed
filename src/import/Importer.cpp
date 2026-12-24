@@ -104,10 +104,11 @@ std::vector<core::ConsultationLine> parseLines(const QString& cell)
 {
     std::vector<core::ConsultationLine> lines;
     for (const QString& part : cell.split(u';', Qt::SkipEmptyParts)) {
-        const qsizetype bar = part.indexOf(u'|');
+        const QStringList fields = part.split(u'|'); // name, then quantity and duration
         core::ConsultationLine line;
-        line.medicationName = bar < 0 ? part : part.first(bar);
-        line.quantity = bar < 0 ? QString() : part.sliced(bar + 1);
+        line.medicationName = fields.value(0);
+        line.quantity = fields.value(1);
+        line.duration = fields.value(2);
         lines.push_back(line);
     }
     return lines;

@@ -9,12 +9,17 @@ import NotaMed.App
 
 // One consultation of a patient: date, symptoms, diseases and the medications given.
 // Saved and printed from PatientFile's header.
-// In the medication lines, Enter goes from the medication to its quantity, then to the
-// next line (a new one after the last).
+// In the medication lines, Enter goes from the medication to its quantity, its duration, then
+// to the next line (a new one after the last).
 ScrollView {
     id: root
 
     required property ConsultationFormController form
+
+    // The columns of the medication lines, narrower in a narrow editor to leave the names room.
+    // (From the editor's width: a layout's own width would make it rearrange forever.)
+    readonly property int quantityWidth: availableWidth < 700 ? 120 : 180
+    readonly property int durationWidth: availableWidth < 700 ? 90 : 120
 
     contentWidth: availableWidth
     clip: true
@@ -158,8 +163,14 @@ ScrollView {
                         color: Theme.color.ink
                     }
                     Text {
-                        Layout.preferredWidth: 220
+                        Layout.preferredWidth: root.quantityWidth
                         text: qsTr("Quantity")
+                        font: Theme.font.labelSmall
+                        color: Theme.color.ink
+                    }
+                    Text {
+                        Layout.preferredWidth: root.durationWidth
+                        text: qsTr("Duration")
                         font: Theme.font.labelSmall
                         color: Theme.color.ink
                     }
@@ -173,7 +184,9 @@ ScrollView {
                     delegate: ConsultationLine {
                         Layout.fillWidth: true
                         form: root.form
-                        // Enter in the quantity: on to the next line, a new one after the last.
+                        quantityWidth: root.quantityWidth
+                        durationWidth: root.durationWidth
+                        // Enter in the duration: on to the next line, a new one after the last.
                         onNextRequested: {
                             if (index === lines.count - 1)
                                 root.form.addLine()

@@ -108,7 +108,7 @@ are `YYYY-MM-DD`.
   `birth_date` means unknown; an empty `insertion_date` becomes that of the patient's first
   consultation, else today.
 - `consultations.csv`: `patient_ref,date,symptoms,diseases,medications`. `medications` is
-  `name|quantity;name|quantity`. A name not in the medicine list is added to it.
+  `name|quantity|duration;name|quantity` (quantity and duration may be left out). A name not in the medicine list is added to it.
 
 ## The medicine list
 

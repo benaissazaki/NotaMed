@@ -131,7 +131,12 @@
         <translation>Quantité</translation>
     </message>
     <message>
-        <location filename="../src/NotaMed/App/pages/ConsultationEditor.qml" line="195"/>
+        <location filename="../src/NotaMed/App/pages/ConsultationEditor.qml" line="168"/>
+        <source>Duration</source>
+        <translation>Durée</translation>
+    </message>
+    <message>
+        <location filename="../src/NotaMed/App/pages/ConsultationEditor.qml" line="201"/>
         <source>Add a medication</source>
         <translation>Ajouter un médicament</translation>
     </message>
@@ -141,7 +146,7 @@
         <translation>Mêmes médicaments que le %1</translation>
     </message>
     <message>
-        <location filename="../src/NotaMed/App/pages/ConsultationEditor.qml" line="212"/>
+        <location filename="../src/NotaMed/App/pages/ConsultationEditor.qml" line="218"/>
         <source>Delete this consultation…</source>
         <translation>Supprimer cette consultation…</translation>
     </message>
@@ -149,23 +154,28 @@
 <context>
     <name>ConsultationLine</name>
     <message>
-        <location filename="../src/NotaMed/App/pages/ConsultationLine.qml" line="38"/>
+        <location filename="../src/NotaMed/App/pages/ConsultationLine.qml" line="39"/>
         <source>Start typing a name</source>
         <translation>Tapez le début du nom</translation>
     </message>
     <message>
-        <location filename="../src/NotaMed/App/pages/ConsultationLine.qml" line="54"/>
+        <location filename="../src/NotaMed/App/pages/ConsultationLine.qml" line="55"/>
         <source>e.g. 2 tablets</source>
         <translation>ex.&#xa0;: 2 comprimés</translation>
     </message>
     <message>
-        <location filename="../src/NotaMed/App/pages/ConsultationLine.qml" line="66"/>
-        <location filename="../src/NotaMed/App/pages/ConsultationLine.qml" line="70"/>
+        <location filename="../src/NotaMed/App/pages/ConsultationLine.qml" line="64"/>
+        <source>e.g. 5 days</source>
+        <translation>ex. 5 jours</translation>
+    </message>
+    <message>
+        <location filename="../src/NotaMed/App/pages/ConsultationLine.qml" line="76"/>
+        <location filename="../src/NotaMed/App/pages/ConsultationLine.qml" line="80"/>
         <source>Remove this medication</source>
         <translation>Retirer ce médicament</translation>
     </message>
     <message>
-        <location filename="../src/NotaMed/App/pages/ConsultationLine.qml" line="89"/>
+        <location filename="../src/NotaMed/App/pages/ConsultationLine.qml" line="99"/>
         <source>New: it will be added to the list of medications.</source>
         <translation>Nouveau&#xa0;: il sera ajouté à la liste des médicaments.</translation>
     </message>
@@ -1201,37 +1211,37 @@
 <context>
     <name>notamed::app::ConsultationFormController</name>
     <message>
-        <location filename="../src/NotaMed/App/controllers/ConsultationFormController.cpp" line="117"/>
+        <location filename="../src/NotaMed/App/controllers/ConsultationFormController.cpp" line="118"/>
         <source>Incomplete date: day, month and year (DD/MM/YYYY).</source>
         <translation>Date incomplète&#xa0;: jour, mois et année (JJ/MM/AAAA).</translation>
     </message>
     <message>
-        <location filename="../src/NotaMed/App/controllers/ConsultationFormController.cpp" line="137"/>
+        <location filename="../src/NotaMed/App/controllers/ConsultationFormController.cpp" line="138"/>
         <source>Enter the date.</source>
         <translation>Saisissez la date.</translation>
     </message>
     <message>
-        <location filename="../src/NotaMed/App/controllers/ConsultationFormController.cpp" line="140"/>
+        <location filename="../src/NotaMed/App/controllers/ConsultationFormController.cpp" line="141"/>
         <source>This date is in the future.</source>
         <translation>Cette date est dans le futur.</translation>
     </message>
     <message>
-        <location filename="../src/NotaMed/App/controllers/ConsultationFormController.cpp" line="147"/>
-        <source>Enter the medication, or clear the quantity.</source>
-        <translation>Saisissez le médicament, ou effacez la quantité.</translation>
+        <location filename="../src/NotaMed/App/controllers/ConsultationFormController.cpp" line="148"/>
+        <source>Enter the medication, or clear the line.</source>
+        <translation>Saisissez le médicament, ou videz la ligne.</translation>
     </message>
     <message>
-        <location filename="../src/NotaMed/App/controllers/ConsultationFormController.cpp" line="151"/>
+        <location filename="../src/NotaMed/App/controllers/ConsultationFormController.cpp" line="152"/>
         <source>A medication is missing.</source>
         <translation>Il manque un médicament.</translation>
     </message>
     <message>
-        <location filename="../src/NotaMed/App/controllers/ConsultationFormController.cpp" line="158"/>
+        <location filename="../src/NotaMed/App/controllers/ConsultationFormController.cpp" line="159"/>
         <source>The consultation could not be saved.</source>
         <translation>La consultation n’a pas pu être enregistrée.</translation>
     </message>
     <message>
-        <location filename="../src/NotaMed/App/controllers/ConsultationFormController.cpp" line="173"/>
+        <location filename="../src/NotaMed/App/controllers/ConsultationFormController.cpp" line="174"/>
         <source>The consultation could not be deleted.</source>
         <translation>La consultation n’a pas pu être supprimée.</translation>
     </message>
@@ -1519,22 +1529,22 @@
 <context>
     <name>notamed::print::PrescriptionLayout</name>
     <message>
-        <location filename="../src/print/Prescription.cpp" line="48"/>
+        <location filename="../src/print/Prescription.cpp" line="60"/>
         <source>Page %1 of %2</source>
         <translation>Page %1 sur %2</translation>
     </message>
     <message>
-        <location filename="../src/print/Prescription.cpp" line="81"/>
+        <location filename="../src/print/Prescription.cpp" line="93"/>
         <source>Tel. %1</source>
         <translation>Tél.&#xa0;: %1</translation>
     </message>
     <message>
-        <location filename="../src/print/Prescription.cpp" line="89"/>
+        <location filename="../src/print/Prescription.cpp" line="101"/>
         <source>On %1</source>
         <translation>Le %1</translation>
     </message>
     <message numerus="yes">
-        <location filename="../src/print/Prescription.cpp" line="93"/>
+        <location filename="../src/print/Prescription.cpp" line="105"/>
         <source>%n year(s) old</source>
         <translation>
             <numerusform>%n an</numerusform>
@@ -1542,7 +1552,7 @@
         </translation>
     </message>
     <message>
-        <location filename="../src/print/Prescription.cpp" line="96"/>
+        <location filename="../src/print/Prescription.cpp" line="108"/>
         <source>PRESCRIPTION</source>
         <translation>ORDONNANCE</translation>
     </message>

@@ -29,8 +29,8 @@ struct PrescriptionData
 
 // The prescription: the letterhead with the logo at its right (or blank space for both, on
 // pre-printed paper), the date, the patient, then
-// the numbered medications with their quantities, on as many pages as they need. Every
-// page repeats the top, and carries "Page n of N" when there are several.
+// the numbered medications with their quantities and durations, on as many pages as they need.
+// Every page repeats the top, and carries "Page n of N" when there are several.
 [[nodiscard]] DocumentFactory prescription(PrescriptionData data);
 
 } // namespace notamed::print
