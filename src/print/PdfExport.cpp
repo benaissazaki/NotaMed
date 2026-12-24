@@ -32,6 +32,17 @@ bool paintDocument(QPagedPaintDevice& device, const DocumentFactory& document)
     return painter.end();
 }
 
+bool paintDocumentPage(QPagedPaintDevice& device, const DocumentFactory& document, int page)
+{
+    const std::unique_ptr<PageLayout> layout = document(device);
+    QPainter painter;
+    if (!layout || page < 0 || page >= layout->pageCount() || !painter.begin(&device)) {
+        return false;
+    }
+    layout->paintPage(painter, page);
+    return painter.end();
+}
+
 bool writePdf(const QString& filePath, const QString& title, const DocumentFactory& document,
               QPageSize::PageSizeId pageSize)
 {

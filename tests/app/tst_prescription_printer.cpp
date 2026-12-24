@@ -206,6 +206,46 @@ private slots:
         again.setPaper(QStringLiteral("A5"));
     }
 
+    // One page at a time, to turn the sheet over; the last one can be printed again.
+    void printsEachSideOnItsOwn()
+    {
+        auto consultation =
+            *m_env->services->consultations().findById(QUuid::fromString(m_consultationId));
+        const auto line = consultation.lines.front();
+        for (int i = 0; i < 13; ++i) {
+            consultation.lines.push_back(line);
+        }
+        m_env->services->consultations().update(consultation);
+
+        PrescriptionPrinter printer;
+        printer.setConsultationId(m_consultationId);
+        QCOMPARE(printer.pages().size(), 2);
+        QTemporaryDir dir;
+        const auto print = [&printer, &dir](const QString& name) {
+            QPrinter pdf(QPrinter::HighResolution);
+            pdf.setOutputFormat(QPrinter::PdfFormat);
+            pdf.setOutputFileName(dir.filePath(name));
+            QPdfDocument document;
+            if (!printer.printOn(pdf) ||
+                document.load(pdf.outputFileName()) != QPdfDocument::Error::None ||
+                document.pageCount() != 1) {
+                return QString();
+            }
+            return document.getAllText(0).text().simplified();
+        };
+        QCOMPARE(printer.nextPage(), 1);
+        QVERIFY(print(QStringLiteral("1.pdf")).contains(QStringLiteral("1. Doliprane")));
+        QCOMPARE(printer.nextPage(), 2);
+        printer.goBack();
+        QVERIFY(print(QStringLiteral("again.pdf")).contains(QStringLiteral("1. Doliprane")));
+        QVERIFY(print(QStringLiteral("2.pdf")).contains(QStringLiteral("14. Doliprane")));
+        QCOMPARE(printer.nextPage(), 3);
+        QVERIFY(print(QStringLiteral("3.pdf")).isEmpty()); // no such page
+
+        printer.setConsultationId(m_consultationId);
+        QCOMPARE(printer.nextPage(), 1);
+    }
+
     void refusesAnUnknownConsultation()
     {
         PrescriptionPrinter printer;

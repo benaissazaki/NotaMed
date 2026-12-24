@@ -29,6 +29,8 @@ class PracticeController : public QObject
     Q_PROPERTY(bool printTitle READ printTitle WRITE setPrintTitle NOTIFY changed FINAL)
     Q_PROPERTY(int headerSpaceMm READ headerSpaceMm WRITE setHeaderSpaceMm NOTIFY changed FINAL)
     Q_PROPERTY(int maxHeaderSpaceMm READ maxHeaderSpaceMm CONSTANT FINAL)
+    Q_PROPERTY(int footerSpaceMm READ footerSpaceMm WRITE setFooterSpaceMm NOTIFY changed FINAL)
+    Q_PROPERTY(int maxFooterSpaceMm READ maxFooterSpaceMm CONSTANT FINAL)
     // The logo's copy, to show; empty for none.
     Q_PROPERTY(QUrl logo READ logo NOTIFY changed FINAL)
     // "" unless the last image chosen could not be used.
@@ -54,6 +56,8 @@ public:
     [[nodiscard]] bool printTitle() const { return m_practice.printTitle; }
     [[nodiscard]] int headerSpaceMm() const { return m_practice.headerSpaceMm; }
     [[nodiscard]] static int maxHeaderSpaceMm() { return core::kMaxHeaderSpaceMm; }
+    [[nodiscard]] int footerSpaceMm() const { return m_practice.footerSpaceMm; }
+    [[nodiscard]] static int maxFooterSpaceMm() { return core::kMaxFooterSpaceMm; }
     [[nodiscard]] QString error() const { return m_error; }
     [[nodiscard]] QUrl logo() const;
     [[nodiscard]] QString logoError() const { return m_logoError; }
@@ -65,6 +69,7 @@ public:
     void setPhone(const QString& value);
     void setPreprintedPaper(bool value);
     void setHeaderSpaceMm(int value);
+    void setFooterSpaceMm(int value);
     void setPrintDate(bool value);
     void setPrintTitle(bool value);
 

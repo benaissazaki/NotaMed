@@ -197,6 +197,25 @@ ColumnLayout {
                 }
             }
 
+            FormField {
+                Layout.fillWidth: true
+                visible: practice.preprintedPaper
+                label: qsTr("Space to leave at the bottom")
+                helper: footerSpace.acceptableInput
+                        ? qsTr("In millimetres, for the footer already printed on the paper; 0 for none.")
+                        : ""
+                error: footerSpace.acceptableInput ? ""
+                       : qsTr("Between 0 and %1 mm.").arg(practice.maxFooterSpaceMm)
+                stretchContent: false
+
+                NumberField {
+                    id: footerSpace
+                    value: practice.footerSpaceMm
+                    to: practice.maxFooterSpaceMm
+                    onEdited: (number) => practice.footerSpaceMm = number
+                }
+            }
+
             Text {
                 Layout.fillWidth: true
                 text: practice.error.length > 0 ? practice.error

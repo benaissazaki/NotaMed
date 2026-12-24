@@ -36,6 +36,7 @@ qt_add_resources(notamed_data "migrations"
         migrations/0008_consultation_duration.sql
         migrations/0009_practice_order_number.sql
         migrations/0010_practice_print_date_title.sql
+        migrations/0011_practice_footer_space.sql
 )
 
 target_include_directories(notamed_data PUBLIC "${PROJECT_SOURCE_DIR}/src")

@@ -12,6 +12,7 @@ Practice normalized(Practice practice)
     practice.address = practice.address.trimmed();
     practice.phone = practice.phone.simplified();
     practice.headerSpaceMm = std::clamp(practice.headerSpaceMm, 0, kMaxHeaderSpaceMm);
+    practice.footerSpaceMm = std::clamp(practice.footerSpaceMm, 0, kMaxFooterSpaceMm);
     return practice;
 }
 

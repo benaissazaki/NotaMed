@@ -49,8 +49,10 @@ private slots:
         p.printDate = false;
         p.printTitle = false;
         p.headerSpaceMm = 500; // kept within the page
+        p.footerSpaceMm = 500;
         const core::Practice updated = m_repo->save(p);
         QCOMPARE(updated.headerSpaceMm, core::kMaxHeaderSpaceMm);
+        QCOMPARE(updated.footerSpaceMm, core::kMaxFooterSpaceMm);
         QCOMPARE(m_repo->get(), updated);
     }
 };

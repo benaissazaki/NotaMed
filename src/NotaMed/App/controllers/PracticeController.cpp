@@ -69,6 +69,11 @@ void PracticeController::setHeaderSpaceMm(int value)
     set(&core::Practice::headerSpaceMm, value);
 }
 
+void PracticeController::setFooterSpaceMm(int value)
+{
+    set(&core::Practice::footerSpaceMm, value);
+}
+
 void PracticeController::setPrintDate(bool value)
 {
     set(&core::Practice::printDate, value);

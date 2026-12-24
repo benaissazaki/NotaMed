@@ -15,9 +15,10 @@ struct Practice
     QString phone;
     QString logoFile; // in the images store, printed at the top right; "" for none
     // The paper already carries the letterhead: leave `headerSpaceMm` blank at the top
-    // instead of printing these details.
+    // instead of printing these details, and `footerSpaceMm` at the bottom.
     bool preprintedPaper = false;
     int headerSpaceMm = 45;
+    int footerSpaceMm = 0;
     bool printDate = true;
     bool printTitle = true; // "Ordonnance", above the medications
 
@@ -25,8 +26,9 @@ struct Practice
 };
 
 inline constexpr int kMaxHeaderSpaceMm = 120; // more than half of an A5 page
+inline constexpr int kMaxFooterSpaceMm = 60;
 
-// Trimmed, and the header space within 0 to kMaxHeaderSpaceMm.
+// Trimmed, and the header and footer spaces within 0 to their maximum.
 [[nodiscard]] Practice normalized(Practice practice);
 
 } // namespace notamed::core
