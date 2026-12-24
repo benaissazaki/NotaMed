@@ -20,6 +20,7 @@ class PracticeController : public QObject
 
     Q_PROPERTY(QString doctorName READ doctorName WRITE setDoctorName NOTIFY changed FINAL)
     Q_PROPERTY(QString specialty READ specialty WRITE setSpecialty NOTIFY changed FINAL)
+    Q_PROPERTY(QString orderNumber READ orderNumber WRITE setOrderNumber NOTIFY changed FINAL)
     Q_PROPERTY(QString address READ address WRITE setAddress NOTIFY changed FINAL)
     Q_PROPERTY(QString phone READ phone WRITE setPhone NOTIFY changed FINAL)
     Q_PROPERTY(
@@ -43,6 +44,7 @@ public:
 
     [[nodiscard]] QString doctorName() const { return m_practice.doctorName; }
     [[nodiscard]] QString specialty() const { return m_practice.specialty; }
+    [[nodiscard]] QString orderNumber() const { return m_practice.orderNumber; }
     [[nodiscard]] QString address() const { return m_practice.address; }
     [[nodiscard]] QString phone() const { return m_practice.phone; }
     [[nodiscard]] bool preprintedPaper() const { return m_practice.preprintedPaper; }
@@ -54,6 +56,7 @@ public:
 
     void setDoctorName(const QString& value);
     void setSpecialty(const QString& value);
+    void setOrderNumber(const QString& value);
     void setAddress(const QString& value);
     void setPhone(const QString& value);
     void setPreprintedPaper(bool value);

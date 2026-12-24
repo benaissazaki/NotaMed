@@ -36,6 +36,7 @@ private slots:
         core::Practice p;
         p.doctorName = QStringLiteral("  Dr Karim   Haddad ");
         p.specialty = QStringLiteral("Médecine générale");
+        p.orderNumber = QStringLiteral("  16/4521 ");
         p.address = QStringLiteral("12 rue Didouche Mourad\nAlger\n");
         p.phone = QStringLiteral("023 45 67 89");
         p.logoFile = QStringLiteral("0193b2c4-logo.png");

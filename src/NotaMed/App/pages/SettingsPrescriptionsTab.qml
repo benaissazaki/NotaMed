@@ -104,6 +104,19 @@ ColumnLayout {
                     Layout.fillWidth: true
                     Layout.preferredWidth: 1
                     Layout.alignment: Qt.AlignTop
+                    label: qsTr("Order number")
+                    optional: true
+
+                    TextInputField {
+                        objectName: "orderNumber"
+                        text: practice.orderNumber
+                        onTextEdited: practice.orderNumber = text
+                    }
+                }
+
+                FormField {
+                    Layout.fillWidth: true
+                    Layout.columnSpan: 2
                     label: qsTr("Logo")
                     optional: true
                     helper: practice.logoError.length > 0 ? ""

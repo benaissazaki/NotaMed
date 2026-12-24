@@ -44,6 +44,11 @@ void PracticeController::setSpecialty(const QString& value)
     set(&core::Practice::specialty, value);
 }
 
+void PracticeController::setOrderNumber(const QString& value)
+{
+    set(&core::Practice::orderNumber, value);
+}
+
 void PracticeController::setAddress(const QString& value)
 {
     set(&core::Practice::address, value);

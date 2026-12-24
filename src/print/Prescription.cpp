@@ -87,6 +87,11 @@ private:
             }
             y += addText(m_left, y, textWidth, practice.doctorName, Style::SansName);
             y += addText(m_left, y + mm(0.5), textWidth, practice.specialty, Style::Body);
+            if (!practice.orderNumber.isEmpty()) {
+                y += addText(m_left, y + mm(0.5), textWidth,
+                             tr("Order no. %1").arg(isolated(practice.orderNumber)), Style::Small) +
+                     mm(0.5);
+            }
             y += mm(1.5);
             y += addText(m_left, y, textWidth, practice.address, Style::Small);
             if (!practice.phone.isEmpty()) {
