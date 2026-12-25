@@ -1,7 +1,7 @@
 cmake_minimum_required(VERSION 3.25)
 
 project(NotaMed
-    VERSION 1.4.0
+    VERSION 1.5.0
     DESCRIPTION "NotaMed"
     LANGUAGES CXX
 )
