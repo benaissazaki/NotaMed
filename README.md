@@ -19,7 +19,7 @@ The interface is in French.
   (see [The medicine list](#the-medicine-list)). The doctor can add their own, rename or remove
   any of them. Typing a few letters, or a dose such as `5mg`, finds the right one.
 - **Prescriptions.** Printed on A5 (half a page) or A4, under the doctor's name, speciality,
-  address and logo.
+  address and logo, in black or the colour of their choice.
 - **Renewing.** One click starts a new consultation with the medicines of the patient's latest
   prescription.
 - **Backups.** A copy of all the data is saved every day in a folder the doctor chooses, such as

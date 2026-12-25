@@ -271,11 +271,36 @@ private slots:
         // Pre-printed paper: asks for the space of its header and footer.
         auto* practice = settings->findChild<notamed::app::PracticeController*>();
         QVERIFY(practice);
+        // The color of the text: one of the choices, or any other.
+        auto* color = settings->findChild<QQuickItem*>(QStringLiteral("textColor"));
+        QVERIFY(color);
+        QVERIFY(!color->property("custom").toBool());
+        practice->setTextColor(QStringLiteral("#0a7a7a"));
+        QVERIFY(color->property("custom").toBool());
+        // Cancelled, the dialog forgets the color tried: it opens again on the one in use.
+        auto* otherColor = color->findChild<QObject*>(QStringLiteral("otherColor"));
+        QVERIFY(otherColor);
+        QTest::qWait(300); // the row makes room for the custom color
+        clickButton(QStringLiteral("Autre couleur…"));
+        QTRY_VERIFY(otherColor->property("visible").toBool());
+        otherColor->setProperty("selectedColor", QColor(0x8a, 0x1c, 0x2b));
+        QVERIFY(QMetaObject::invokeMethod(otherColor, "reject"));
+        QTRY_VERIFY(!otherColor->property("visible").toBool());
+        QCOMPARE(practice->textColor(), QStringLiteral("#0a7a7a"));
+        clickButton(QStringLiteral("Autre couleur…"));
+        QTRY_VERIFY(otherColor->property("visible").toBool());
+        QCOMPARE(otherColor->property("selectedColor").value<QColor>(), QColor(0x0a, 0x7a, 0x7a));
+        QVERIFY(QMetaObject::invokeMethod(otherColor, "reject"));
+        QTRY_VERIFY(!otherColor->property("visible").toBool());
         practice->setPreprintedPaper(true);
         window()->resize(1180, 1040);
         QTest::qWait(300);
         screenshot(language + QStringLiteral("-4-settings-preprinted"));
         practice->setPreprintedPaper(false);
+        QVERIFY(
+            QMetaObject::invokeMethod(color, "edited", Q_ARG(QString, QStringLiteral("#1d4e89"))));
+        QCOMPARE(practice->textColor(), QStringLiteral("#1d4e89"));
+        QVERIFY(!color->property("custom").toBool());
         window()->resize(1180, 760);
 
         // Ctrl+Tab goes from tab to tab, round; Ctrl+Shift+Tab goes back.

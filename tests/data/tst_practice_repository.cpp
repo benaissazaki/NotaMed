@@ -50,10 +50,15 @@ private slots:
         p.printTitle = false;
         p.headerSpaceMm = 500; // kept within the page
         p.footerSpaceMm = 500;
+        p.textColor = QStringLiteral("#1D4E89");
         const core::Practice updated = m_repo->save(p);
         QCOMPARE(updated.headerSpaceMm, core::kMaxHeaderSpaceMm);
         QCOMPARE(updated.footerSpaceMm, core::kMaxFooterSpaceMm);
+        QCOMPARE(updated.textColor, QStringLiteral("#1d4e89"));
         QCOMPARE(m_repo->get(), updated);
+
+        p.textColor = QStringLiteral("blue-ish"); // not a color: black
+        QCOMPARE(m_repo->save(p).textColor, QStringLiteral("#000000"));
     }
 };
 
