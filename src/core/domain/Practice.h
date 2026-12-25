@@ -20,7 +20,8 @@ struct Practice
     int headerSpaceMm = 45;
     int footerSpaceMm = 0;
     bool printDate = true;
-    bool printTitle = true; // "Ordonnance", above the medications
+    bool printTitle = true;                        // "Ordonnance", above the medications
+    QString textColor = QStringLiteral("#000000"); // "#rrggbb", of all the text printed
 
     bool operator==(const Practice&) const = default;
 };
@@ -28,7 +29,8 @@ struct Practice
 inline constexpr int kMaxHeaderSpaceMm = 120; // more than half of an A5 page
 inline constexpr int kMaxFooterSpaceMm = 60;
 
-// Trimmed, and the header and footer spaces within 0 to their maximum.
+// Trimmed, the header and footer spaces within 0 to their maximum, and black in place of a
+// color that is not one.
 [[nodiscard]] Practice normalized(Practice practice);
 
 } // namespace notamed::core

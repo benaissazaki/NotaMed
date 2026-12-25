@@ -859,6 +859,49 @@
     </message>
 </context>
 <context>
+    <name>PrintColorField</name>
+    <message>
+        <location filename="../src/NotaMed/App/pages/PrintColorField.qml" line="17"/>
+        <source>Black</source>
+        <translation>Noir</translation>
+    </message>
+    <message>
+        <location filename="../src/NotaMed/App/pages/PrintColorField.qml" line="18"/>
+        <source>Blue</source>
+        <translation>Bleu</translation>
+    </message>
+    <message>
+        <location filename="../src/NotaMed/App/pages/PrintColorField.qml" line="19"/>
+        <source>Green</source>
+        <translation>Vert</translation>
+    </message>
+    <message>
+        <location filename="../src/NotaMed/App/pages/PrintColorField.qml" line="20"/>
+        <source>Burgundy</source>
+        <translation>Bordeaux</translation>
+    </message>
+    <message>
+        <location filename="../src/NotaMed/App/pages/PrintColorField.qml" line="21"/>
+        <source>Purple</source>
+        <translation>Violet</translation>
+    </message>
+    <message>
+        <location filename="../src/NotaMed/App/pages/PrintColorField.qml" line="44"/>
+        <source>Another color</source>
+        <translation>Autre couleur</translation>
+    </message>
+    <message>
+        <location filename="../src/NotaMed/App/pages/PrintColorField.qml" line="51"/>
+        <source>Another color…</source>
+        <translation>Autre couleur…</translation>
+    </message>
+    <message>
+        <location filename="../src/NotaMed/App/pages/PrintColorField.qml" line="57"/>
+        <source>Choose the color</source>
+        <translation>Choisir la couleur</translation>
+    </message>
+</context>
+<context>
     <name>SettingsBackupsTab</name>
     <message>
         <location filename="../src/NotaMed/App/pages/SettingsBackupsTab.qml" line="27"/>
@@ -1053,47 +1096,57 @@
     </message>
     <message>
         <location filename="../src/NotaMed/App/pages/SettingsPrescriptionsTab.qml" line="163"/>
+        <source>Text color</source>
+        <translation>Couleur du texte</translation>
+    </message>
+    <message>
+        <location filename="../src/NotaMed/App/pages/SettingsPrescriptionsTab.qml" line="164"/>
+        <source>For everything printed except the logo.</source>
+        <translation>Pour tout ce qui est imprimé, sauf le logo.</translation>
+    </message>
+    <message>
+        <location filename="../src/NotaMed/App/pages/SettingsPrescriptionsTab.qml" line="176"/>
         <source>Print the date</source>
         <translation>Imprimer la date</translation>
     </message>
     <message>
-        <location filename="../src/NotaMed/App/pages/SettingsPrescriptionsTab.qml" line="170"/>
+        <location filename="../src/NotaMed/App/pages/SettingsPrescriptionsTab.qml" line="183"/>
         <source>Print the title “Prescription”</source>
         <translation>Imprimer le titre « ORDONNANCE »</translation>
     </message>
     <message>
-        <location filename="../src/NotaMed/App/pages/SettingsPrescriptionsTab.qml" line="176"/>
+        <location filename="../src/NotaMed/App/pages/SettingsPrescriptionsTab.qml" line="189"/>
         <source>My paper already has the letterhead printed on it</source>
         <translation>Mon papier a déjà l’en-tête imprimé</translation>
     </message>
     <message>
-        <location filename="../src/NotaMed/App/pages/SettingsPrescriptionsTab.qml" line="184"/>
+        <location filename="../src/NotaMed/App/pages/SettingsPrescriptionsTab.qml" line="197"/>
         <source>Space to leave at the top</source>
         <translation>Espace à laisser en haut</translation>
     </message>
     <message>
-        <location filename="../src/NotaMed/App/pages/SettingsPrescriptionsTab.qml" line="186"/>
+        <location filename="../src/NotaMed/App/pages/SettingsPrescriptionsTab.qml" line="199"/>
         <source>In millimetres, measured on the paper: the prescription starts below.</source>
         <translation>En millimètres, mesuré sur le papier&#xa0;: l’ordonnance commence en dessous.</translation>
     </message>
     <message>
-        <location filename="../src/NotaMed/App/pages/SettingsPrescriptionsTab.qml" line="189"/>
-        <location filename="../src/NotaMed/App/pages/SettingsPrescriptionsTab.qml" line="208"/>
+        <location filename="../src/NotaMed/App/pages/SettingsPrescriptionsTab.qml" line="202"/>
+        <location filename="../src/NotaMed/App/pages/SettingsPrescriptionsTab.qml" line="221"/>
         <source>Between 0 and %1 mm.</source>
         <translation>Entre 0 et %1&#xa0;mm.</translation>
     </message>
     <message>
-        <location filename="../src/NotaMed/App/pages/SettingsPrescriptionsTab.qml" line="203"/>
+        <location filename="../src/NotaMed/App/pages/SettingsPrescriptionsTab.qml" line="216"/>
         <source>Space to leave at the bottom</source>
         <translation>Espace à laisser en bas</translation>
     </message>
     <message>
-        <location filename="../src/NotaMed/App/pages/SettingsPrescriptionsTab.qml" line="205"/>
+        <location filename="../src/NotaMed/App/pages/SettingsPrescriptionsTab.qml" line="218"/>
         <source>In millimetres, for the footer already printed on the paper; 0 for none.</source>
         <translation>En millimètres, pour le pied de page déjà imprimé sur le papier ; 0 s’il n’y en a pas.</translation>
     </message>
     <message>
-        <location filename="../src/NotaMed/App/pages/SettingsPrescriptionsTab.qml" line="222"/>
+        <location filename="../src/NotaMed/App/pages/SettingsPrescriptionsTab.qml" line="235"/>
         <source>Saved automatically.</source>
         <translation>Enregistré automatiquement.</translation>
     </message>
@@ -1387,27 +1440,27 @@
         <translation>Les informations n’ont pas pu être lues. Fermez NotaMed et ouvrez-le à nouveau.</translation>
     </message>
     <message>
-        <location filename="../src/NotaMed/App/controllers/PracticeController.cpp" line="102"/>
+        <location filename="../src/NotaMed/App/controllers/PracticeController.cpp" line="107"/>
         <source>The details could not be saved.</source>
         <translation>Les informations n’ont pas pu être enregistrées.</translation>
     </message>
     <message>
-        <location filename="../src/NotaMed/App/controllers/PracticeController.cpp" line="127"/>
+        <location filename="../src/NotaMed/App/controllers/PracticeController.cpp" line="132"/>
         <source>This file is not an image: choose a PNG or JPEG file.</source>
         <translation>Ce fichier n’est pas une image&#xa0;: choisissez un fichier PNG ou JPEG.</translation>
     </message>
     <message>
-        <location filename="../src/NotaMed/App/controllers/PracticeController.cpp" line="137"/>
+        <location filename="../src/NotaMed/App/controllers/PracticeController.cpp" line="142"/>
         <source>Choose a PNG or JPEG image.</source>
         <translation>Choisissez une image PNG ou JPEG.</translation>
     </message>
     <message>
-        <location filename="../src/NotaMed/App/controllers/PracticeController.cpp" line="140"/>
+        <location filename="../src/NotaMed/App/controllers/PracticeController.cpp" line="145"/>
         <source>This image is too large: 10 MB at most.</source>
         <translation>Cette image est trop lourde&#xa0;: 10&#xa0;Mo au maximum.</translation>
     </message>
     <message>
-        <location filename="../src/NotaMed/App/controllers/PracticeController.cpp" line="144"/>
+        <location filename="../src/NotaMed/App/controllers/PracticeController.cpp" line="149"/>
         <source>The image could not be copied.</source>
         <translation>L’image n’a pas pu être copiée.</translation>
     </message>

@@ -158,6 +158,19 @@ ColumnLayout {
                 }
             }
 
+            FormField {
+                Layout.fillWidth: true
+                label: qsTr("Text color")
+                helper: qsTr("For everything printed except the logo.")
+                stretchContent: false
+
+                PrintColorField {
+                    objectName: "textColor"
+                    value: practice.textColor
+                    onEdited: (value) => practice.textColor = value
+                }
+            }
+
             CheckBox {
                 objectName: "printDate"
                 text: qsTr("Print the date")

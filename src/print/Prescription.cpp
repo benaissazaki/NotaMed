@@ -23,7 +23,7 @@ public:
         m_width = pageSize().width() - (2 * m_left);
         m_top = mm(small ? 12 : 16);
         m_margin = mm(small ? 14 : 18);
-        m_ink = Qt::black; // plain black, as on any prescription
+        m_ink = QColor(data.practice.textColor);
 
         qreal y = startPage();
         int number = 0;

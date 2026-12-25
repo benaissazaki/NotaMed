@@ -115,6 +115,28 @@ private slots:
         QVERIFY(!text.contains(QStringLiteral("PRESCRIPTION")));
     }
 
+    // Everything takes the color, front and back: no black is left.
+    void printsInTheChosenColor()
+    {
+        print::PrescriptionData data = sample(14);
+        data.practice.textColor = QStringLiteral("#c00000");
+        int pages = 0;
+        write(data, &pages);
+        const auto images = print::renderPages(print::prescription(data), 110, data.pageSize);
+        QCOMPARE(images.size(), 2);
+        for (const QImage& image : images) {
+            bool red = false;
+            for (int y = 0; y < image.height(); ++y) {
+                for (int x = 0; x < image.width(); ++x) {
+                    const QColor pixel = image.pixelColor(x, y);
+                    QVERIFY(pixel.red() >= 0xB0);
+                    red = red || pixel.green() < 0x40;
+                }
+            }
+            QVERIFY(red);
+        }
+    }
+
     void printsTheDurationWithALongName()
     {
         print::PrescriptionData data = sample(1);

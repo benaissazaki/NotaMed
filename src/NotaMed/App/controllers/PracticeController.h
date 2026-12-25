@@ -31,6 +31,8 @@ class PracticeController : public QObject
     Q_PROPERTY(int maxHeaderSpaceMm READ maxHeaderSpaceMm CONSTANT FINAL)
     Q_PROPERTY(int footerSpaceMm READ footerSpaceMm WRITE setFooterSpaceMm NOTIFY changed FINAL)
     Q_PROPERTY(int maxFooterSpaceMm READ maxFooterSpaceMm CONSTANT FINAL)
+    // Of the text printed, as "#rrggbb".
+    Q_PROPERTY(QString textColor READ textColor WRITE setTextColor NOTIFY changed FINAL)
     // The logo's copy, to show; empty for none.
     Q_PROPERTY(QUrl logo READ logo NOTIFY changed FINAL)
     // "" unless the last image chosen could not be used.
@@ -58,6 +60,7 @@ public:
     [[nodiscard]] static int maxHeaderSpaceMm() { return core::kMaxHeaderSpaceMm; }
     [[nodiscard]] int footerSpaceMm() const { return m_practice.footerSpaceMm; }
     [[nodiscard]] static int maxFooterSpaceMm() { return core::kMaxFooterSpaceMm; }
+    [[nodiscard]] QString textColor() const { return m_practice.textColor; }
     [[nodiscard]] QString error() const { return m_error; }
     [[nodiscard]] QUrl logo() const;
     [[nodiscard]] QString logoError() const { return m_logoError; }
@@ -72,6 +75,7 @@ public:
     void setFooterSpaceMm(int value);
     void setPrintDate(bool value);
     void setPrintTitle(bool value);
+    void setTextColor(const QString& value);
 
     // Saves the pending change now, if any. Returns false when it cannot be saved.
     Q_INVOKABLE bool save();

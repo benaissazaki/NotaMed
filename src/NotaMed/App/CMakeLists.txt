@@ -21,6 +21,7 @@ qt_add_qml_module(notamed_appmodule
         pages/PatientFile.qml
         pages/PatientsPage.qml
         pages/PrescriptionDialog.qml
+        pages/PrintColorField.qml
         pages/SettingsPage.qml
         pages/SettingsBackupsTab.qml
         pages/SettingsPrescriptionsTab.qml

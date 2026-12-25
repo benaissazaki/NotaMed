@@ -84,6 +84,11 @@ void PracticeController::setPrintTitle(bool value)
     set(&core::Practice::printTitle, value);
 }
 
+void PracticeController::setTextColor(const QString& value)
+{
+    set(&core::Practice::textColor, value);
+}
+
 bool PracticeController::save()
 {
     m_saveTimer.stop();
