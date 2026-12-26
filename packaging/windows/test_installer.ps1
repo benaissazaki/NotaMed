@@ -37,6 +37,7 @@ Check (Test-Path "$folder\bin\notamed_import.exe") "installs the CSV import tool
 Check ((Start-Process "$folder\bin\notamed_import.exe" "--help" -Wait -PassThru -NoNewWindow -RedirectStandardOutput import.log).ExitCode -eq 0) "runs the CSV import tool"
 $notices = "LISEZ-MOI.txt", "Qt\LGPL-3.0-only.txt", "Qt\third-party.txt", "Mesa\MIT.txt",
     "DirectXShaderCompiler\LICENSE.txt", "SQLiteCpp\LICENSE.txt",
+    "SQLite3MultipleCiphers\LICENSE.txt", "Monocypher\LICENCE.txt",
     "fonts\amiri\OFL.txt", "fonts\fraunces\OFL.txt", "fonts\ibm-plex-sans-arabic\OFL.txt",
     "fonts\inter\OFL.txt"
 Check (-not ($notices | Where-Object { -not (Test-Path "$folder\licenses\$_") })) "has the legal notices"

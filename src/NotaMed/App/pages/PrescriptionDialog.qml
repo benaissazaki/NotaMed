@@ -41,7 +41,7 @@ ModalPopup {
     // A whole page fits in the window, beside the title, printer and buttons.
     readonly property real pageHeight: Math.min(480, (parent ? parent.height : 800) - 330)
     onOpened: printButton.forceActiveFocus()
-    // The preview images hold the patient's details: gone once closed.
+    // The preview images hold the patient's details: dropped once closed.
     onClosed: printer.consultationId = ""
 
     PrescriptionPrinter {

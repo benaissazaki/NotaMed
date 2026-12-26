@@ -1,4 +1,5 @@
 #include "ConsultationFormController.h"
+#include "EncryptionController.h"
 #include "LanguageManager.h"
 #include "PatientFormController.h"
 #include "PatientListModel.h"
@@ -6,6 +7,7 @@
 #include "PrescriptionPrinter.h"
 #include "SupportReport.h"
 #include "TestEnvironment.h"
+#include "Unlocker.h"
 #include "data/Backups.h"
 
 #include <QDir>
@@ -314,6 +316,10 @@ private slots:
         setDark(false);
         QTest::keyClick(window(), Qt::Key_Tab, Qt::ControlModifier);
         QTest::qWait(200);
+        QCOMPARE(settings->property("tab").toString(), QStringLiteral("security"));
+        QVERIFY(findPage("SettingsSecurityTab"));
+        QTest::keyClick(window(), Qt::Key_Tab, Qt::ControlModifier);
+        QTest::qWait(200);
         QCOMPARE(settings->property("tab").toString(), QStringLiteral("support"));
         QVERIFY(findPage("SettingsSupportTab"));
         auto* report =
@@ -326,6 +332,7 @@ private slots:
         QTest::keyClick(window(), Qt::Key_Tab, Qt::ControlModifier);
         QTest::qWait(200);
         QCOMPARE(settings->property("tab").toString(), QStringLiteral("prescriptions"));
+        QTest::keyClick(window(), Qt::Key_Backtab, Qt::ControlModifier | Qt::ShiftModifier);
         QTest::keyClick(window(), Qt::Key_Backtab, Qt::ControlModifier | Qt::ShiftModifier);
         QTest::keyClick(window(), Qt::Key_Backtab, Qt::ControlModifier | Qt::ShiftModifier);
         QTest::qWait(200);
@@ -467,6 +474,182 @@ private slots:
         QTest::qWait(300);
         patients = findPage("PatientsPage")->findChild<notamed::app::PatientListModel*>();
         QCOMPARE(patients->count(), 1);
+    }
+
+    // Settings › Security, from no password to a password changed, then removed.
+    void securityTab()
+    {
+        m_env.reset();
+        m_env = std::make_unique<TestEnvironment>(true);
+        m_env->services->completeOnboarding();
+        auto* backups = m_env->services->backups();
+        backups->setClock([] { return QDateTime(QDate(2026, 12, 25), QTime(18, 0)); });
+        QVERIFY(backups->backUpNow());
+        backups->setClock([] { return QDateTime(QDate(2026, 12, 26), QTime(9, 0)); });
+
+        start();
+        setLanguage(QStringLiteral("fr"));
+        QVERIFY(QMetaObject::invokeMethod(findPage("AppShell"), "openSettings",
+                                          Q_ARG(QVariant, QStringLiteral("security"))));
+        QTest::qWait(600);
+        screenshot(QStringLiteral("fr-24-security-off"));
+        const auto* encryption =
+            findPage("SettingsSecurityTab")
+                ->findChild<notamed::app::EncryptionController*>(QStringLiteral("encryption"));
+        QVERIFY(encryption);
+
+        // Enter submits; a mistake is said, and typing clears it.
+        clickButton(QStringLiteral("Protéger par un mot de passe…"));
+        type("secret01");
+        QTest::keyClick(window(), Qt::Key_Tab);
+        type("secret02");
+        QTest::keyClick(window(), Qt::Key_Return);
+        QTest::qWait(200);
+        screenshot(QStringLiteral("fr-24-security-password"));
+        QVERIFY(!encryption->error().isEmpty());
+        type("secret01");
+        QVERIFY(encryption->error().isEmpty());
+        QTest::keyClick(window(), Qt::Key_Tab);
+        type("secret01");
+        QTest::keyClick(window(), Qt::Key_Return);
+        QTRY_VERIFY(!encryption->recoveryCode().isEmpty());
+        QTest::qWait(400);
+        screenshot(QStringLiteral("fr-24-security-code"));
+
+        // Nothing until the code is kept.
+        clickButton(QStringLiteral("Protéger mes données"));
+        QVERIFY(!encryption->enabled());
+        clickButton(QStringLiteral("J’ai ce code sur papier"));
+        clickButton(QStringLiteral("Protéger mes données"));
+        QTRY_VERIFY(encryption->enabled());
+        QVERIFY(encryption->recoveryCode().isEmpty());
+        QTest::qWait(400);
+        QCOMPARE(encryption->plainBackups(), 1); // yesterday's: today's was made again
+        screenshot(QStringLiteral("fr-24-security-on"));
+        clickButton(QStringLiteral("Les protéger aussi"));
+        QTRY_VERIFY(!encryption->encryptingBackups());
+        QCOMPARE(encryption->plainBackups(), 0);
+
+        clickButton(QStringLiteral("Changer le mot de passe…"));
+        screenshot(QStringLiteral("fr-24-security-change"));
+        for (const char* password : {"secret01", "secret03", "secret03"}) {
+            type(password);
+            QTest::keyClick(window(), Qt::Key_Tab);
+        }
+        clickButton(QStringLiteral("Changer"));
+        QTest::qWait(400);
+        QVERIFY(m_env->db->encryption()->lock.unlock(QStringLiteral("secret03")));
+        screenshot(QStringLiteral("fr-24-security-changed"));
+
+        // Enter on « Annuler » cancels, whatever was typed.
+        clickButton(QStringLiteral("Retirer la protection…"));
+        type("secret03");
+        QTest::keyClick(window(), Qt::Key_Tab);
+        QTest::keyClick(window(), Qt::Key_Return);
+        QTest::qWait(400);
+        QVERIFY(encryption->enabled());
+
+        clickButton(QStringLiteral("Retirer la protection…"));
+        type("secret03");
+        screenshot(QStringLiteral("fr-24-security-remove"));
+        QTest::keyClick(window(), Qt::Key_Return);
+        QTRY_VERIFY(!encryption->enabled());
+    }
+
+    // A backup from another computer, with its own password.
+    void restoringALockedBackup()
+    {
+        m_env->services->completeOnboarding();
+        const QString file = m_env->filesDir.filePath(QStringLiteral("autre.notamed"));
+        {
+            notamed::data::Database other(m_env->filesDir.filePath(QStringLiteral("autre.sqlite")));
+            notamed::data::Migrator(other.connection())
+                .migrate(notamed::data::Migrator::loadFromDirectory());
+            const auto key = notamed::data::EncryptionKey::generate();
+            other.encrypt(
+                {key, notamed::data::KeyLock::create(key, QStringLiteral("secret01")).lock});
+            notamed::data::writeBackup(other, m_env->filesDir.filePath(QStringLiteral("images")),
+                                       file, QDateTime(QDate(2026, 12, 20), QTime(18, 0)));
+        }
+        start();
+        setLanguage(QStringLiteral("fr"));
+        QVERIFY(QMetaObject::invokeMethod(findPage("AppShell"), "openSettings",
+                                          Q_ARG(QVariant, QStringLiteral("backups"))));
+        QTest::qWait(300);
+        chooseBackupToRestore(file);
+        type("secret02");
+        QTest::keyClick(window(), Qt::Key_Return);
+        QTest::qWait(300);
+        screenshot(QStringLiteral("fr-25-restore-locked"));
+        type("secret01");
+        QTest::keyClick(window(), Qt::Key_Return);
+        QTest::qWait(500);
+        screenshot(QStringLiteral("fr-25-restore-unlocked"));
+        clickButton(QStringLiteral("Restaurer"));
+        QTest::qWait(300);
+        const QObject* tab = findPage("SettingsBackupsTab");
+        QVERIFY(tab->property("restoreResult").toMap().value(QStringLiteral("ok")).toBool());
+    }
+
+    // What main.cpp shows first when the data is encrypted.
+    void unlocking()
+    {
+        const auto key = notamed::data::EncryptionKey::generate();
+        const auto created = notamed::data::KeyLock::create(key, QStringLiteral("secret01"));
+        const QString keyFile = m_env->filesDir.filePath(QStringLiteral("notamed.sqlite.key"));
+        notamed::app::AppServices::setInstance(nullptr); // it needs the database
+        const auto open = [&](notamed::app::Unlocker& unlocker) {
+            m_engine = std::make_unique<QQmlApplicationEngine>();
+            connect(m_engine.get(), &QQmlEngine::warnings, this,
+                    [this](const QList<QQmlError>& warnings) { m_warnings << warnings; });
+            m_engine->setInitialProperties(
+                {{QStringLiteral("unlocker"), QVariant::fromValue(&unlocker)}});
+            m_engine->loadFromModule("NotaMed.App", "UnlockWindow");
+            QVERIFY(window());
+            QVERIFY(QTest::qWaitForWindowExposed(window()));
+            QTest::qWait(200);
+        };
+
+        // The password: the field is ready to type in, also after a mistake.
+        notamed::app::Unlocker withPassword(created.lock, keyFile);
+        open(withPassword);
+        type("secret02");
+        screenshot(QStringLiteral("fr-23-unlock"));
+        QTest::keyClick(window(), Qt::Key_Return);
+        QTest::qWait(200);
+        QVERIFY(!withPassword.encryption());
+        screenshot(QStringLiteral("fr-23-unlock-wrong"));
+        type("secret01");
+        QTest::keyClick(window(), Qt::Key_Return);
+        QVERIFY(withPassword.encryption());
+        QVERIFY(withPassword.encryption()->key == key);
+        m_engine.reset();
+
+        // Forgotten: the code, then a new password.
+        notamed::app::Unlocker withCode(created.lock, keyFile);
+        open(withCode);
+        QTest::keyClick(window(), Qt::Key_Tab); // « J’ai oublié mon mot de passe »
+        QTest::keyClick(window(), Qt::Key_Return);
+        QTest::qWait(200);
+        QVERIFY(withCode.error().isEmpty()); // not taken for the password
+        type("0000");
+        QTest::keyClick(window(), Qt::Key_Return);
+        QTest::qWait(200);
+        screenshot(QStringLiteral("fr-23-unlock-code"));
+        type(created.recoveryCode.toLower().toLatin1().constData());
+        QTest::keyClick(window(), Qt::Key_Return);
+        QTest::qWait(200);
+        QVERIFY(!withCode.encryption());
+        type("nouveau1");
+        QTest::keyClick(window(), Qt::Key_Tab);
+        type("nouveau1");
+        screenshot(QStringLiteral("fr-23-unlock-new-password"));
+        QTest::keyClick(window(), Qt::Key_Return);
+        QVERIFY(withCode.encryption());
+        QVERIFY(withCode.encryption()->key == key);
+        const auto saved = notamed::data::KeyLock::load(keyFile);
+        QVERIFY(saved && saved->unlock(QStringLiteral("nouveau1")) == key);
+        m_engine.reset();
     }
 
     void backupsTab()

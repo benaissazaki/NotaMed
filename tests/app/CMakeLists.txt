@@ -29,6 +29,10 @@ notamed_add_test(tst_backup_manager
     SOURCES tst_backup_manager.cpp TestEnvironment.h
     LIBS notamed_appmodule ${notamed_qml_plugins})
 
+notamed_add_test(tst_encryption_controller
+    SOURCES tst_encryption_controller.cpp TestEnvironment.h
+    LIBS notamed_appmodule ${notamed_qml_plugins} Qt6::Pdf)
+
 notamed_add_test(tst_recent_consultations
     SOURCES tst_recent_consultations.cpp TestEnvironment.h
     LIBS notamed_appmodule ${notamed_qml_plugins})

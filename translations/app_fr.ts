@@ -487,6 +487,27 @@
     </message>
 </context>
 <context>
+    <name>PasswordDialog</name>
+    <message>
+        <location filename="../src/NotaMed/App/pages/PasswordDialog.qml" line="119"/>
+        <source>Cancel</source>
+        <translation>Annuler</translation>
+    </message>
+</context>
+<context>
+    <name>PasswordField</name>
+    <message>
+        <location filename="../src/NotaMed/Components/PasswordField.qml" line="33"/>
+        <source>Hide</source>
+        <translation>Masquer</translation>
+    </message>
+    <message>
+        <location filename="../src/NotaMed/Components/PasswordField.qml" line="33"/>
+        <source>Show</source>
+        <translation>Afficher</translation>
+    </message>
+</context>
+<context>
     <name>PatientConsultations</name>
     <message>
         <location filename="../src/NotaMed/App/pages/PatientConsultations.qml" line="38"/>
@@ -886,17 +907,17 @@
         <translation>Violet</translation>
     </message>
     <message>
-        <location filename="../src/NotaMed/App/pages/PrintColorField.qml" line="44"/>
+        <location filename="../src/NotaMed/App/pages/PrintColorField.qml" line="50"/>
         <source>Another color</source>
         <translation>Autre couleur</translation>
     </message>
     <message>
-        <location filename="../src/NotaMed/App/pages/PrintColorField.qml" line="51"/>
+        <location filename="../src/NotaMed/App/pages/PrintColorField.qml" line="57"/>
         <source>Another color…</source>
         <translation>Autre couleur…</translation>
     </message>
     <message>
-        <location filename="../src/NotaMed/App/pages/PrintColorField.qml" line="57"/>
+        <location filename="../src/NotaMed/App/pages/PrintColorField.qml" line="64"/>
         <source>Choose the color</source>
         <translation>Choisir la couleur</translation>
     </message>
@@ -914,77 +935,102 @@
         <translation>Sauvegardes NotaMed (*.notamed)</translation>
     </message>
     <message>
-        <location filename="../src/NotaMed/App/pages/SettingsBackupsTab.qml" line="47"/>
+        <location filename="../src/NotaMed/App/pages/SettingsBackupsTab.qml" line="53"/>
+        <source>This backup is protected</source>
+        <translation>Cette sauvegarde est protégée</translation>
+    </message>
+    <message>
+        <location filename="../src/NotaMed/App/pages/SettingsBackupsTab.qml" line="54"/>
+        <source>Type the password it was made with, or its recovery code.</source>
+        <translation>Tapez le mot de passe avec lequel elle a été faite, ou son code de récupération.</translation>
+    </message>
+    <message>
+        <location filename="../src/NotaMed/App/pages/SettingsBackupsTab.qml" line="55"/>
+        <source>Password or recovery code</source>
+        <translation>Mot de passe ou code de récupération</translation>
+    </message>
+    <message>
+        <location filename="../src/NotaMed/App/pages/SettingsBackupsTab.qml" line="56"/>
+        <source>Continue</source>
+        <translation>Continuer</translation>
+    </message>
+    <message>
+        <location filename="../src/NotaMed/App/pages/SettingsBackupsTab.qml" line="61"/>
+        <source>This is neither its password nor its recovery code.</source>
+        <translation>Ce n’est ni son mot de passe ni son code de récupération.</translation>
+    </message>
+    <message>
+        <location filename="../src/NotaMed/App/pages/SettingsBackupsTab.qml" line="73"/>
         <source>Restore this backup?</source>
         <translation>Restaurer cette sauvegarde&#xa0;?</translation>
     </message>
     <message>
-        <location filename="../src/NotaMed/App/pages/SettingsBackupsTab.qml" line="48"/>
+        <location filename="../src/NotaMed/App/pages/SettingsBackupsTab.qml" line="74"/>
         <source>Restore</source>
         <translation>Restaurer</translation>
     </message>
     <message>
-        <location filename="../src/NotaMed/App/pages/SettingsBackupsTab.qml" line="55"/>
+        <location filename="../src/NotaMed/App/pages/SettingsBackupsTab.qml" line="81"/>
         <source>This file cannot be restored</source>
         <translation>Ce fichier ne peut pas être restauré</translation>
     </message>
     <message>
-        <location filename="../src/NotaMed/App/pages/SettingsBackupsTab.qml" line="56"/>
+        <location filename="../src/NotaMed/App/pages/SettingsBackupsTab.qml" line="82"/>
         <source>OK</source>
         <translation>OK</translation>
     </message>
     <message>
-        <location filename="../src/NotaMed/App/pages/SettingsBackupsTab.qml" line="69"/>
+        <location filename="../src/NotaMed/App/pages/SettingsBackupsTab.qml" line="95"/>
         <source>Every day, a copy of all your data is saved in this folder.</source>
         <translation>Chaque jour, une copie de toutes vos données est enregistrée dans ce dossier.</translation>
     </message>
     <message>
-        <location filename="../src/NotaMed/App/pages/SettingsBackupsTab.qml" line="88"/>
+        <location filename="../src/NotaMed/App/pages/SettingsBackupsTab.qml" line="114"/>
         <source>Backed up ✓</source>
         <translation>Sauvegardé ✓</translation>
     </message>
     <message>
-        <location filename="../src/NotaMed/App/pages/SettingsBackupsTab.qml" line="88"/>
+        <location filename="../src/NotaMed/App/pages/SettingsBackupsTab.qml" line="114"/>
         <source>Back up now</source>
         <translation>Sauvegarder maintenant</translation>
     </message>
     <message>
-        <location filename="../src/NotaMed/App/pages/SettingsBackupsTab.qml" line="100"/>
+        <location filename="../src/NotaMed/App/pages/SettingsBackupsTab.qml" line="126"/>
         <source>Restore a backup…</source>
         <translation>Restaurer une sauvegarde…</translation>
     </message>
     <message>
-        <location filename="../src/NotaMed/App/pages/SettingsBackupsTab.qml" line="123"/>
+        <location filename="../src/NotaMed/App/pages/SettingsBackupsTab.qml" line="149"/>
         <source>Latest backups kept</source>
         <translation>Dernières sauvegardes gardées</translation>
     </message>
     <message>
-        <location filename="../src/NotaMed/App/pages/SettingsBackupsTab.qml" line="125"/>
+        <location filename="../src/NotaMed/App/pages/SettingsBackupsTab.qml" line="151"/>
         <source>Between 1 and %1.</source>
         <translation>Entre 1 et %1.</translation>
     </message>
     <message>
-        <location filename="../src/NotaMed/App/pages/SettingsBackupsTab.qml" line="139"/>
+        <location filename="../src/NotaMed/App/pages/SettingsBackupsTab.qml" line="165"/>
         <source>Then one a month, for (months)</source>
         <translation>Puis une par mois, pendant (mois)</translation>
     </message>
     <message>
-        <location filename="../src/NotaMed/App/pages/SettingsBackupsTab.qml" line="141"/>
+        <location filename="../src/NotaMed/App/pages/SettingsBackupsTab.qml" line="167"/>
         <source>Between 0 and %1 months.</source>
         <translation>Entre 0 et %1 mois.</translation>
     </message>
     <message>
-        <location filename="../src/NotaMed/App/pages/SettingsBackupsTab.qml" line="155"/>
+        <location filename="../src/NotaMed/App/pages/SettingsBackupsTab.qml" line="181"/>
         <source>Older backups are deleted automatically. Saved automatically.</source>
         <translation>Les sauvegardes plus anciennes sont effacées automatiquement. Enregistré automatiquement.</translation>
     </message>
     <message>
-        <location filename="../src/NotaMed/App/pages/SettingsBackupsTab.qml" line="168"/>
+        <location filename="../src/NotaMed/App/pages/SettingsBackupsTab.qml" line="194"/>
         <source>Your data</source>
         <translation>Vos données</translation>
     </message>
     <message>
-        <location filename="../src/NotaMed/App/pages/SettingsBackupsTab.qml" line="169"/>
+        <location filename="../src/NotaMed/App/pages/SettingsBackupsTab.qml" line="195"/>
         <source>Everything stays on this computer, in this folder.</source>
         <translation>Tout reste sur cet ordinateur, dans ce dossier.</translation>
     </message>
@@ -992,27 +1038,32 @@
 <context>
     <name>SettingsPage</name>
     <message>
-        <location filename="../src/NotaMed/App/pages/SettingsPage.qml" line="17"/>
+        <location filename="../src/NotaMed/App/pages/SettingsPage.qml" line="18"/>
         <source>Backups</source>
         <translation>Sauvegardes</translation>
     </message>
     <message>
-        <location filename="../src/NotaMed/App/pages/SettingsPage.qml" line="18"/>
+        <location filename="../src/NotaMed/App/pages/SettingsPage.qml" line="19"/>
+        <source>Security</source>
+        <translation>Sécurité</translation>
+    </message>
+    <message>
+        <location filename="../src/NotaMed/App/pages/SettingsPage.qml" line="20"/>
         <source>Support</source>
         <translation>Assistance</translation>
     </message>
     <message>
-        <location filename="../src/NotaMed/App/pages/SettingsPage.qml" line="57"/>
+        <location filename="../src/NotaMed/App/pages/SettingsPage.qml" line="59"/>
         <source>Settings</source>
         <translation>Réglages</translation>
     </message>
     <message>
-        <location filename="../src/NotaMed/App/pages/SettingsPage.qml" line="68"/>
+        <location filename="../src/NotaMed/App/pages/SettingsPage.qml" line="70"/>
         <source>Shortcut: Ctrl+Tab</source>
         <translation>Raccourci&#xa0;: Ctrl+Tab</translation>
     </message>
     <message>
-        <location filename="../src/NotaMed/App/pages/SettingsPage.qml" line="16"/>
+        <location filename="../src/NotaMed/App/pages/SettingsPage.qml" line="17"/>
         <source>Prescriptions</source>
         <translation>Ordonnances</translation>
     </message>
@@ -1152,6 +1203,163 @@
     </message>
 </context>
 <context>
+    <name>SettingsSecurityTab</name>
+    <message>
+        <location filename="../src/NotaMed/App/pages/SettingsSecurityTab.qml" line="30"/>
+        <source>Choose a password</source>
+        <translation>Choisissez un mot de passe</translation>
+    </message>
+    <message>
+        <location filename="../src/NotaMed/App/pages/SettingsSecurityTab.qml" line="31"/>
+        <source>At least %1 characters. NotaMed will ask for it each time it opens.</source>
+        <translation>Au moins %1 caractères. NotaMed le demandera à chaque ouverture.</translation>
+    </message>
+    <message>
+        <location filename="../src/NotaMed/App/pages/SettingsSecurityTab.qml" line="32"/>
+        <source>Password</source>
+        <translation>Mot de passe</translation>
+    </message>
+    <message>
+        <location filename="../src/NotaMed/App/pages/SettingsSecurityTab.qml" line="32"/>
+        <location filename="../src/NotaMed/App/pages/SettingsSecurityTab.qml" line="49"/>
+        <source>The same password again</source>
+        <translation>Le même mot de passe, encore une fois</translation>
+    </message>
+    <message>
+        <location filename="../src/NotaMed/App/pages/SettingsSecurityTab.qml" line="33"/>
+        <source>Continue</source>
+        <translation>Continuer</translation>
+    </message>
+    <message>
+        <location filename="../src/NotaMed/App/pages/SettingsSecurityTab.qml" line="47"/>
+        <source>Change the password</source>
+        <translation>Changer le mot de passe</translation>
+    </message>
+    <message>
+        <location filename="../src/NotaMed/App/pages/SettingsSecurityTab.qml" line="48"/>
+        <source>The recovery code stays the same. Backups made before today still open with the earlier password, or with the code.</source>
+        <translation>Le code de récupération reste le même. Les sauvegardes des jours précédents s’ouvrent toujours avec l’ancien mot de passe, ou avec le code.</translation>
+    </message>
+    <message>
+        <location filename="../src/NotaMed/App/pages/SettingsSecurityTab.qml" line="49"/>
+        <location filename="../src/NotaMed/App/pages/SettingsSecurityTab.qml" line="66"/>
+        <source>Current password</source>
+        <translation>Mot de passe actuel</translation>
+    </message>
+    <message>
+        <location filename="../src/NotaMed/App/pages/SettingsSecurityTab.qml" line="49"/>
+        <source>New password</source>
+        <translation>Nouveau mot de passe</translation>
+    </message>
+    <message>
+        <location filename="../src/NotaMed/App/pages/SettingsSecurityTab.qml" line="50"/>
+        <source>Change</source>
+        <translation>Changer</translation>
+    </message>
+    <message>
+        <location filename="../src/NotaMed/App/pages/SettingsSecurityTab.qml" line="57"/>
+        <source>The password was changed.</source>
+        <translation>Le mot de passe a été changé.</translation>
+    </message>
+    <message>
+        <location filename="../src/NotaMed/App/pages/SettingsSecurityTab.qml" line="64"/>
+        <source>Remove the protection?</source>
+        <translation>Retirer la protection ?</translation>
+    </message>
+    <message>
+        <location filename="../src/NotaMed/App/pages/SettingsSecurityTab.qml" line="65"/>
+        <source>Anyone who uses this computer or finds a new backup will be able to read your patients’ files. The backups already protected still need their password or the recovery code: keep both.</source>
+        <translation>Toute personne qui utilise cet ordinateur ou trouve une nouvelle sauvegarde pourra lire les dossiers de vos patients. Les sauvegardes déjà protégées demandent toujours leur mot de passe ou le code de récupération : gardez les deux.</translation>
+    </message>
+    <message>
+        <location filename="../src/NotaMed/App/pages/SettingsSecurityTab.qml" line="67"/>
+        <source>Remove</source>
+        <translation>Retirer</translation>
+    </message>
+    <message>
+        <location filename="../src/NotaMed/App/pages/SettingsSecurityTab.qml" line="74"/>
+        <source>The protection was removed.</source>
+        <translation>La protection a été retirée.</translation>
+    </message>
+    <message>
+        <location filename="../src/NotaMed/App/pages/SettingsSecurityTab.qml" line="88"/>
+        <source>Your data is protected by a password</source>
+        <translation>Vos données sont protégées par un mot de passe</translation>
+    </message>
+    <message>
+        <location filename="../src/NotaMed/App/pages/SettingsSecurityTab.qml" line="89"/>
+        <source>Your data is not protected by a password</source>
+        <translation>Vos données ne sont pas protégées par un mot de passe</translation>
+    </message>
+    <message>
+        <location filename="../src/NotaMed/App/pages/SettingsSecurityTab.qml" line="98"/>
+        <source>NotaMed asks for it each time it opens. Without the password or the recovery code, nobody can read your data or your backups.</source>
+        <translation>NotaMed le demande à chaque ouverture. Sans le mot de passe ou le code de récupération, personne ne peut lire vos données ni vos sauvegardes.</translation>
+    </message>
+    <message>
+        <location filename="../src/NotaMed/App/pages/SettingsSecurityTab.qml" line="99"/>
+        <source>With a password, nobody can read your data or your backups if the computer or the USB stick is stolen. NotaMed will ask for it each time it opens.</source>
+        <translation>Avec un mot de passe, personne ne peut lire vos données ni vos sauvegardes si l’ordinateur ou la clé USB est volé. NotaMed le demandera à chaque ouverture.</translation>
+    </message>
+    <message>
+        <location filename="../src/NotaMed/App/pages/SettingsSecurityTab.qml" line="107"/>
+        <source>Protect with a password…</source>
+        <translation>Protéger par un mot de passe…</translation>
+    </message>
+    <message>
+        <location filename="../src/NotaMed/App/pages/SettingsSecurityTab.qml" line="120"/>
+        <source>Change the password…</source>
+        <translation>Changer le mot de passe…</translation>
+    </message>
+    <message>
+        <location filename="../src/NotaMed/App/pages/SettingsSecurityTab.qml" line="127"/>
+        <source>Remove the protection…</source>
+        <translation>Retirer la protection…</translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../src/NotaMed/App/pages/SettingsSecurityTab.qml" line="149"/>
+        <source>%n readable backup(s) in the backup folder hold none of your patients, and may come from another computer. NotaMed leaves them as they are.</source>
+        <translation>
+            <numerusform>%n sauvegarde lisible du dossier de sauvegarde ne contient aucun de vos patients : elle vient peut-être d’un autre ordinateur. NotaMed n’y touche pas.</numerusform>
+            <numerusform>%n sauvegardes lisibles du dossier de sauvegarde ne contiennent aucun de vos patients : elles viennent peut-être d’un autre ordinateur. NotaMed n’y touche pas.</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../src/NotaMed/App/pages/SettingsSecurityTab.qml" line="166"/>
+        <source>Protecting the earlier backups: %n left…</source>
+        <translation>
+            <numerusform>Protection des anciennes sauvegardes : encore %n…</numerusform>
+            <numerusform>Protection des anciennes sauvegardes : encore %n…</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../src/NotaMed/App/pages/SettingsSecurityTab.qml" line="167"/>
+        <source>%n earlier backup(s) can still be read without a password</source>
+        <translation>
+            <numerusform>%n ancienne sauvegarde peut encore être lue sans mot de passe</numerusform>
+            <numerusform>%n anciennes sauvegardes peuvent encore être lues sans mot de passe</numerusform>
+        </translation>
+    </message>
+    <message>
+        <location filename="../src/NotaMed/App/pages/SettingsSecurityTab.qml" line="175"/>
+        <source>They are in the backup folder or on this computer. Copies kept anywhere else are not counted here: delete them yourself.</source>
+        <translation>Elles sont dans le dossier des sauvegardes ou sur cet ordinateur. Les copies gardées ailleurs ne sont pas comptées ici : supprimez-les vous-même.</translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../src/NotaMed/App/pages/SettingsSecurityTab.qml" line="183"/>
+        <source>%n backup(s) could not be protected: damaged, or on a full or read-only USB stick.</source>
+        <translation>
+            <numerusform>%n sauvegarde n’a pas pu être protégée : abîmée, ou sur une clé USB pleine ou en lecture seule.</numerusform>
+            <numerusform>%n sauvegardes n’ont pas pu être protégées : abîmées, ou sur une clé USB pleine ou en lecture seule.</numerusform>
+        </translation>
+    </message>
+    <message>
+        <location filename="../src/NotaMed/App/pages/SettingsSecurityTab.qml" line="190"/>
+        <source>Protect them too</source>
+        <translation>Les protéger aussi</translation>
+    </message>
+</context>
+<context>
     <name>SettingsSupportTab</name>
     <message>
         <location filename="../src/NotaMed/App/pages/SettingsSupportTab.qml" line="21"/>
@@ -1216,6 +1424,122 @@
     </message>
 </context>
 <context>
+    <name>TurnOnEncryptionDialog</name>
+    <message>
+        <location filename="../src/NotaMed/App/pages/TurnOnEncryptionDialog.qml" line="31"/>
+        <source>Your recovery code</source>
+        <translation>Votre code de récupération</translation>
+    </message>
+    <message>
+        <location filename="../src/NotaMed/App/pages/TurnOnEncryptionDialog.qml" line="38"/>
+        <source>If you forget your password, only this code can open your data and your backups. Print it, or write it down, and keep it away from the computer. It will not be shown again.</source>
+        <translation>Si vous oubliez votre mot de passe, seul ce code peut ouvrir vos données et vos sauvegardes. Imprimez-le ou notez-le, et gardez-le loin de l’ordinateur. Il ne sera plus affiché.</translation>
+    </message>
+    <message>
+        <location filename="../src/NotaMed/App/pages/TurnOnEncryptionDialog.qml" line="73"/>
+        <source>Print the code</source>
+        <translation>Imprimer le code</translation>
+    </message>
+    <message>
+        <location filename="../src/NotaMed/App/pages/TurnOnEncryptionDialog.qml" line="79"/>
+        <source>Sent to the printer. Check the sheet before going on.</source>
+        <translation>Envoyé à l’imprimante. Vérifiez la feuille avant de continuer.</translation>
+    </message>
+    <message>
+        <location filename="../src/NotaMed/App/pages/TurnOnEncryptionDialog.qml" line="98"/>
+        <source>I have this code on paper</source>
+        <translation>J’ai ce code sur papier</translation>
+    </message>
+    <message>
+        <location filename="../src/NotaMed/App/pages/TurnOnEncryptionDialog.qml" line="108"/>
+        <source>Cancel</source>
+        <translation>Annuler</translation>
+    </message>
+    <message>
+        <location filename="../src/NotaMed/App/pages/TurnOnEncryptionDialog.qml" line="112"/>
+        <source>Protect my data</source>
+        <translation>Protéger mes données</translation>
+    </message>
+</context>
+<context>
+    <name>UnlockWindow</name>
+    <message>
+        <location filename="../src/NotaMed/App/UnlockWindow.qml" line="66"/>
+        <source>Your data is protected</source>
+        <translation>Vos données sont protégées</translation>
+    </message>
+    <message>
+        <location filename="../src/NotaMed/App/UnlockWindow.qml" line="67"/>
+        <source>Password forgotten</source>
+        <translation>Mot de passe oublié</translation>
+    </message>
+    <message>
+        <location filename="../src/NotaMed/App/UnlockWindow.qml" line="68"/>
+        <source>Choose a new password</source>
+        <translation>Choisissez un nouveau mot de passe</translation>
+    </message>
+    <message>
+        <location filename="../src/NotaMed/App/UnlockWindow.qml" line="76"/>
+        <source>Type your password to open NotaMed.</source>
+        <translation>Tapez votre mot de passe pour ouvrir NotaMed.</translation>
+    </message>
+    <message>
+        <location filename="../src/NotaMed/App/UnlockWindow.qml" line="77"/>
+        <source>Type the recovery code: it is on the sheet printed or written down when the password was chosen. Dashes and capitals do not matter.</source>
+        <translation>Tapez le code de récupération : il est sur la feuille imprimée ou notée quand le mot de passe a été choisi. Les tirets et les majuscules n’ont pas d’importance.</translation>
+    </message>
+    <message>
+        <location filename="../src/NotaMed/App/UnlockWindow.qml" line="78"/>
+        <source>The code is right. The recovery code stays the same: keep your sheet.</source>
+        <translation>Le code est bon. Il reste le même : gardez votre feuille.</translation>
+    </message>
+    <message>
+        <location filename="../src/NotaMed/App/UnlockWindow.qml" line="87"/>
+        <source>Password</source>
+        <translation>Mot de passe</translation>
+    </message>
+    <message>
+        <location filename="../src/NotaMed/App/UnlockWindow.qml" line="102"/>
+        <source>Recovery code</source>
+        <translation>Code de récupération</translation>
+    </message>
+    <message>
+        <location filename="../src/NotaMed/App/UnlockWindow.qml" line="119"/>
+        <source>New password</source>
+        <translation>Nouveau mot de passe</translation>
+    </message>
+    <message>
+        <location filename="../src/NotaMed/App/UnlockWindow.qml" line="132"/>
+        <source>The same password again</source>
+        <translation>Le même mot de passe, encore une fois</translation>
+    </message>
+    <message>
+        <location filename="../src/NotaMed/App/UnlockWindow.qml" line="146"/>
+        <source>I forgot my password</source>
+        <translation>J’ai oublié mon mot de passe</translation>
+    </message>
+    <message>
+        <location filename="../src/NotaMed/App/UnlockWindow.qml" line="147"/>
+        <source>Back to the password</source>
+        <translation>Revenir au mot de passe</translation>
+    </message>
+    <message>
+        <location filename="../src/NotaMed/App/UnlockWindow.qml" line="161"/>
+        <source>Support: %1 · %2</source>
+        <translation>Assistance : %1 · %2</translation>
+    </message>
+    <message>
+        <location filename="../src/NotaMed/App/UnlockWindow.qml" line="167"/>
+        <source>Continue</source>
+        <translation>Continuer</translation>
+    </message>
+    <message>
+        <location filename="../src/NotaMed/App/UnlockWindow.qml" line="167"/>
+        <source>Open NotaMed</source>
+        <translation>Ouvrir NotaMed</translation>
+    </message>
+</context>
+<context>
     <name>WelcomePage</name>
     <message>
         <location filename="../src/NotaMed/App/pages/WelcomePage.qml" line="83"/>
@@ -1231,62 +1555,67 @@
 <context>
     <name>notamed::app::BackupManager</name>
     <message>
-        <location filename="../src/NotaMed/App/controllers/BackupManager.cpp" line="22"/>
+        <location filename="../src/NotaMed/App/controllers/BackupManager.cpp" line="23"/>
         <source>This file is not a NotaMed backup.</source>
         <translation>Ce fichier n’est pas une sauvegarde NotaMed.</translation>
     </message>
     <message>
-        <location filename="../src/NotaMed/App/controllers/BackupManager.cpp" line="24"/>
+        <location filename="../src/NotaMed/App/controllers/BackupManager.cpp" line="25"/>
         <source>This backup is damaged: it cannot be restored.</source>
         <translation>Cette sauvegarde est endommagée&#xa0;: elle ne peut pas être restaurée.</translation>
     </message>
     <message>
-        <location filename="../src/NotaMed/App/controllers/BackupManager.cpp" line="26"/>
+        <location filename="../src/NotaMed/App/controllers/BackupManager.cpp" line="27"/>
         <source>This backup comes from a newer version of NotaMed. Update NotaMed to restore it.</source>
         <translation>Cette sauvegarde vient d’une version plus récente de NotaMed. Mettez NotaMed à jour pour la restaurer.</translation>
     </message>
     <message>
-        <location filename="../src/NotaMed/App/controllers/BackupManager.cpp" line="31"/>
+        <location filename="../src/NotaMed/App/controllers/BackupManager.cpp" line="30"/>
+        <source>This backup is protected by a password.</source>
+        <translation>Cette sauvegarde est protégée par un mot de passe.</translation>
+    </message>
+    <message>
+        <location filename="../src/NotaMed/App/controllers/BackupManager.cpp" line="34"/>
         <source>The backup could not be restored. Your data was not changed.</source>
         <translation>La sauvegarde n’a pas pu être restaurée. Vos données n’ont pas changé.</translation>
     </message>
     <message>
-        <location filename="../src/NotaMed/App/controllers/BackupManager.cpp" line="59"/>
+        <location filename="../src/NotaMed/App/controllers/BackupManager.cpp" line="63"/>
         <source>No backup yet.</source>
         <translation>Aucune sauvegarde pour l’instant.</translation>
     </message>
     <message>
-        <location filename="../src/NotaMed/App/controllers/BackupManager.cpp" line="63"/>
+        <location filename="../src/NotaMed/App/controllers/BackupManager.cpp" line="67"/>
         <source>Last backup: today at %1.</source>
         <translation>Dernière sauvegarde&#xa0;: aujourd’hui à %1.</translation>
     </message>
     <message>
-        <location filename="../src/NotaMed/App/controllers/BackupManager.cpp" line="65"/>
+        <location filename="../src/NotaMed/App/controllers/BackupManager.cpp" line="69"/>
         <source>Last backup: %1 at %2.</source>
         <translation>Dernière sauvegarde&#xa0;: le %1 à %2.</translation>
     </message>
     <message>
-        <location filename="../src/NotaMed/App/controllers/BackupManager.cpp" line="82"/>
+        <location filename="../src/NotaMed/App/controllers/BackupManager.cpp" line="86"/>
         <source>No backup in the folder %1 since %2.</source>
         <translation>Aucune sauvegarde dans le dossier %1 depuis le %2.</translation>
     </message>
     <message>
-        <location filename="../src/NotaMed/App/controllers/BackupManager.cpp" line="109"/>
+        <location filename="../src/NotaMed/App/controllers/BackupManager.cpp" line="113"/>
         <source>The folder %1 cannot be reached: today&apos;s backup was kept on this computer, in %2.</source>
         <translation>Le dossier %1 est introuvable&#xa0;: la sauvegarde du jour a été gardée sur cet ordinateur, dans %2.</translation>
     </message>
     <message>
-        <location filename="../src/NotaMed/App/controllers/BackupManager.cpp" line="113"/>
+        <location filename="../src/NotaMed/App/controllers/BackupManager.cpp" line="117"/>
         <source>The backup could not be written.</source>
         <translation>La sauvegarde n’a pas pu être enregistrée.</translation>
     </message>
     <message>
-        <location filename="../src/NotaMed/App/controllers/BackupManager.cpp" line="135"/>
+        <location filename="../src/NotaMed/App/controllers/BackupManager.cpp" line="140"/>
         <source>Backup of %1 at %2: %3, %4.</source>
         <translation>Sauvegarde du %1 à %2&#xa0;: %3, %4.</translation>
     </message>
     <message numerus="yes">
-        <location filename="../src/NotaMed/App/controllers/BackupManager.cpp" line="138"/>
+        <location filename="../src/NotaMed/App/controllers/BackupManager.cpp" line="143"/>
         <source>%Ln patient(s)</source>
         <translation>
             <numerusform>%Ln patient</numerusform>
@@ -1294,7 +1623,7 @@
         </translation>
     </message>
     <message numerus="yes">
-        <location filename="../src/NotaMed/App/controllers/BackupManager.cpp" line="139"/>
+        <location filename="../src/NotaMed/App/controllers/BackupManager.cpp" line="144"/>
         <source>%Ln consultation(s)</source>
         <translation>
             <numerusform>%Ln consultation</numerusform>
@@ -1302,17 +1631,17 @@
         </translation>
     </message>
     <message>
-        <location filename="../src/NotaMed/App/controllers/BackupManager.cpp" line="141"/>
+        <location filename="../src/NotaMed/App/controllers/BackupManager.cpp" line="146"/>
         <source>The current data will be replaced. A copy of it is kept first, in the backup folder.</source>
         <translation>Les données actuelles seront remplacées. Une copie en est gardée d’abord, dans le dossier des sauvegardes.</translation>
     </message>
     <message>
-        <location filename="../src/NotaMed/App/controllers/BackupManager.cpp" line="176"/>
+        <location filename="../src/NotaMed/App/controllers/BackupManager.cpp" line="203"/>
         <source>The current data could not be copied first, so nothing was restored.</source>
         <translation>Les données actuelles n’ont pas pu être copiées d’abord, donc rien n’a été restauré.</translation>
     </message>
     <message>
-        <location filename="../src/NotaMed/App/controllers/BackupManager.cpp" line="182"/>
+        <location filename="../src/NotaMed/App/controllers/BackupManager.cpp" line="210"/>
         <source>The backup of %1 at %2 was restored. The data from before is in « %3 ».</source>
         <translation>La sauvegarde du %1 à %2 a été restaurée. Les données d’avant sont dans «&#xa0;%3&#xa0;».</translation>
     </message>
@@ -1356,6 +1685,39 @@
     </message>
 </context>
 <context>
+    <name>notamed::app::EncryptionController</name>
+    <message>
+        <location filename="../src/NotaMed/App/controllers/EncryptionController.cpp" line="77"/>
+        <source>No printer is installed on this computer. Write the code down.</source>
+        <translation>Aucune imprimante n’est installée sur cet ordinateur. Notez le code à la main.</translation>
+    </message>
+    <message>
+        <location filename="../src/NotaMed/App/controllers/EncryptionController.cpp" line="97"/>
+        <source>The code could not be printed. Check that the printer is on, or write the code down.</source>
+        <translation>Le code n’a pas pu être imprimé. Vérifiez que l’imprimante est allumée, ou notez le code à la main.</translation>
+    </message>
+    <message>
+        <location filename="../src/NotaMed/App/controllers/EncryptionController.cpp" line="114"/>
+        <source>Your data could not be encrypted. It was not changed.</source>
+        <translation>Vos données n’ont pas pu être protégées. Elles n’ont pas changé.</translation>
+    </message>
+    <message>
+        <location filename="../src/NotaMed/App/controllers/EncryptionController.cpp" line="139"/>
+        <source>This is not the current password.</source>
+        <translation>Ce n’est pas le mot de passe actuel.</translation>
+    </message>
+    <message>
+        <location filename="../src/NotaMed/App/controllers/EncryptionController.cpp" line="154"/>
+        <source>Your data could not be decrypted. It was not changed.</source>
+        <translation>La protection n’a pas pu être retirée. Vos données n’ont pas changé.</translation>
+    </message>
+    <message>
+        <location filename="../src/NotaMed/App/controllers/EncryptionController.cpp" line="180"/>
+        <source>The password could not be changed: the earlier one stays.</source>
+        <translation>Le mot de passe n’a pas pu être changé : l’ancien reste valable.</translation>
+    </message>
+</context>
+<context>
     <name>notamed::app::MedicationFormController</name>
     <message>
         <location filename="../src/NotaMed/App/controllers/MedicationFormController.cpp" line="54"/>
@@ -1381,6 +1743,19 @@
         <location filename="../src/NotaMed/App/controllers/MedicationFormController.cpp" line="86"/>
         <source>The medication could not be deleted.</source>
         <translation>Le médicament n’a pas pu être supprimé.</translation>
+    </message>
+</context>
+<context>
+    <name>notamed::app::PasswordRules</name>
+    <message>
+        <location filename="../src/NotaMed/App/controllers/PasswordRules.h" line="20"/>
+        <source>The password needs at least %1 characters.</source>
+        <translation>Le mot de passe doit avoir au moins %1 caractères.</translation>
+    </message>
+    <message>
+        <location filename="../src/NotaMed/App/controllers/PasswordRules.h" line="23"/>
+        <source>The two passwords are not the same.</source>
+        <translation>Les deux mots de passe ne sont pas identiques.</translation>
     </message>
 </context>
 <context>
@@ -1468,32 +1843,32 @@
 <context>
     <name>notamed::app::PrescriptionPrinter</name>
     <message>
-        <location filename="../src/NotaMed/App/controllers/PrescriptionPrinter.cpp" line="137"/>
+        <location filename="../src/NotaMed/App/controllers/PrescriptionPrinter.cpp" line="131"/>
         <source>No printer is installed on this computer.</source>
         <translation>Aucune imprimante n’est installée sur cet ordinateur.</translation>
     </message>
     <message>
-        <location filename="../src/NotaMed/App/controllers/PrescriptionPrinter.cpp" line="143"/>
+        <location filename="../src/NotaMed/App/controllers/PrescriptionPrinter.cpp" line="137"/>
         <source>The printer “%1” cannot be found.</source>
         <translation>L’imprimante «&#xa0;%1&#xa0;» est introuvable.</translation>
     </message>
     <message>
-        <location filename="../src/NotaMed/App/controllers/PrescriptionPrinter.cpp" line="152"/>
+        <location filename="../src/NotaMed/App/controllers/PrescriptionPrinter.cpp" line="146"/>
         <source>This prescription cannot be read.</source>
         <translation>Cette ordonnance ne peut pas être lue.</translation>
     </message>
     <message>
-        <location filename="../src/NotaMed/App/controllers/PrescriptionPrinter.cpp" line="155"/>
+        <location filename="../src/NotaMed/App/controllers/PrescriptionPrinter.cpp" line="149"/>
         <source>Prescription</source>
         <translation>Ordonnance</translation>
     </message>
     <message>
-        <location filename="../src/NotaMed/App/controllers/PrescriptionPrinter.cpp" line="158"/>
+        <location filename="../src/NotaMed/App/controllers/PrescriptionPrinter.cpp" line="152"/>
         <source>This printer does not take %1 paper. Choose another printer or paper size.</source>
         <translation>Cette imprimante ne prend pas le format %1. Choisissez une autre imprimante ou un autre format.</translation>
     </message>
     <message>
-        <location filename="../src/NotaMed/App/controllers/PrescriptionPrinter.cpp" line="165"/>
+        <location filename="../src/NotaMed/App/controllers/PrescriptionPrinter.cpp" line="159"/>
         <source>The prescription could not be printed. Check that the printer is on.</source>
         <translation>L’ordonnance n’a pas pu être imprimée. Vérifiez que l’imprimante est allumée.</translation>
     </message>
@@ -1550,7 +1925,7 @@
     </message>
     <message>
         <location filename="../src/NotaMed/App/controllers/SupportReport.cpp" line="123"/>
-        <location filename="../src/NotaMed/App/controllers/SupportReport.cpp" line="147"/>
+        <location filename="../src/NotaMed/App/controllers/SupportReport.cpp" line="149"/>
         <source>Free space there: %1</source>
         <translation>Espace libre à cet endroit&#xa0;: %1</translation>
     </message>
@@ -1576,63 +1951,91 @@
     </message>
     <message>
         <location filename="../src/NotaMed/App/controllers/SupportReport.cpp" line="137"/>
+        <source>Encryption: on</source>
+        <translation>Chiffrement : activé</translation>
+    </message>
+    <message>
+        <location filename="../src/NotaMed/App/controllers/SupportReport.cpp" line="138"/>
+        <source>Encryption: off</source>
+        <translation>Chiffrement : désactivé</translation>
+    </message>
+    <message>
+        <location filename="../src/NotaMed/App/controllers/SupportReport.cpp" line="139"/>
         <source>Patients: %1</source>
         <translation>Patients&#xa0;: %1</translation>
     </message>
     <message>
-        <location filename="../src/NotaMed/App/controllers/SupportReport.cpp" line="138"/>
+        <location filename="../src/NotaMed/App/controllers/SupportReport.cpp" line="140"/>
         <source>Consultations: %1</source>
         <translation>Consultations&#xa0;: %1</translation>
     </message>
     <message>
-        <location filename="../src/NotaMed/App/controllers/SupportReport.cpp" line="139"/>
+        <location filename="../src/NotaMed/App/controllers/SupportReport.cpp" line="141"/>
         <source>Medications: %1</source>
         <translation>Médicaments&#xa0;: %1</translation>
     </message>
     <message>
-        <location filename="../src/NotaMed/App/controllers/SupportReport.cpp" line="145"/>
+        <location filename="../src/NotaMed/App/controllers/SupportReport.cpp" line="147"/>
         <source>Backup folder: %1</source>
         <translation>Dossier des sauvegardes&#xa0;: %1</translation>
     </message>
     <message>
-        <location filename="../src/NotaMed/App/controllers/SupportReport.cpp" line="148"/>
+        <location filename="../src/NotaMed/App/controllers/SupportReport.cpp" line="150"/>
         <source>Daily backups there: %1</source>
         <translation>Sauvegardes dans ce dossier&#xa0;: %1</translation>
     </message>
     <message>
-        <location filename="../src/NotaMed/App/controllers/SupportReport.cpp" line="150"/>
+        <location filename="../src/NotaMed/App/controllers/SupportReport.cpp" line="152"/>
         <source>This folder cannot be found.</source>
         <translation>Ce dossier est introuvable.</translation>
     </message>
     <message>
-        <location filename="../src/NotaMed/App/controllers/SupportReport.cpp" line="165"/>
+        <location filename="../src/NotaMed/App/controllers/SupportReport.cpp" line="167"/>
         <source>Printers: none</source>
         <translation>Imprimantes&#xa0;: aucune</translation>
     </message>
     <message>
-        <location filename="../src/NotaMed/App/controllers/SupportReport.cpp" line="169"/>
+        <location filename="../src/NotaMed/App/controllers/SupportReport.cpp" line="171"/>
         <source>Printers: %1</source>
         <translation>Imprimantes&#xa0;: %1</translation>
     </message>
     <message>
-        <location filename="../src/NotaMed/App/controllers/SupportReport.cpp" line="170"/>
+        <location filename="../src/NotaMed/App/controllers/SupportReport.cpp" line="172"/>
         <source>Default printer: %1</source>
         <translation>Imprimante par défaut&#xa0;: %1</translation>
     </message>
     <message>
-        <location filename="../src/NotaMed/App/controllers/SupportReport.cpp" line="170"/>
+        <location filename="../src/NotaMed/App/controllers/SupportReport.cpp" line="172"/>
         <source>none</source>
         <translation>aucune</translation>
     </message>
     <message>
-        <location filename="../src/NotaMed/App/controllers/SupportReport.cpp" line="171"/>
+        <location filename="../src/NotaMed/App/controllers/SupportReport.cpp" line="173"/>
         <source>Prescriptions: %1, on %2 paper</source>
         <translation>Ordonnances&#xa0;: %1, papier %2</translation>
     </message>
     <message>
-        <location filename="../src/NotaMed/App/controllers/SupportReport.cpp" line="177"/>
+        <location filename="../src/NotaMed/App/controllers/SupportReport.cpp" line="179"/>
         <source>Latest messages:</source>
         <translation>Derniers messages&#xa0;:</translation>
+    </message>
+</context>
+<context>
+    <name>notamed::app::Unlocker</name>
+    <message>
+        <location filename="../src/NotaMed/App/controllers/Unlocker.cpp" line="38"/>
+        <source>This is not the password. Check the Caps Lock key and the keyboard.</source>
+        <translation>Ce n’est pas le bon mot de passe. Vérifiez la touche Verr. Maj et le clavier.</translation>
+    </message>
+    <message>
+        <location filename="../src/NotaMed/App/controllers/Unlocker.cpp" line="50"/>
+        <source>This is not the recovery code. Check each character.</source>
+        <translation>Ce n’est pas le code de récupération. Vérifiez chaque caractère.</translation>
+    </message>
+    <message>
+        <location filename="../src/NotaMed/App/controllers/Unlocker.cpp" line="68"/>
+        <source>The new password could not be saved. Your data was not changed.</source>
+        <translation>Le nouveau mot de passe n’a pas pu être enregistré. Vos données n’ont pas changé.</translation>
     </message>
 </context>
 <context>
@@ -1664,6 +2067,29 @@
         <location filename="../src/print/Prescription.cpp" line="124"/>
         <source>PRESCRIPTION</source>
         <translation>ORDONNANCE</translation>
+    </message>
+</context>
+<context>
+    <name>notamed::print::RecoverySheetLayout</name>
+    <message>
+        <location filename="../src/print/RecoverySheet.cpp" line="21"/>
+        <source>NotaMed recovery code</source>
+        <translation>Code de récupération NotaMed</translation>
+    </message>
+    <message>
+        <location filename="../src/print/RecoverySheet.cpp" line="23"/>
+        <source>On %1</source>
+        <translation>Le %1</translation>
+    </message>
+    <message>
+        <location filename="../src/print/RecoverySheet.cpp" line="35"/>
+        <source>If you forget your password, this code opens your data and your backups.</source>
+        <translation>Si vous oubliez votre mot de passe, ce code ouvre vos données et vos sauvegardes.</translation>
+    </message>
+    <message>
+        <location filename="../src/print/RecoverySheet.cpp" line="39"/>
+        <source>Keep this sheet in a safe place, away from the computer and the USB stick. Whoever has it can read your patients&apos; files. Without the password and without this code, nobody can open them again.</source>
+        <translation>Gardez cette feuille en lieu sûr, loin de l’ordinateur et de la clé USB. Celui qui l’a peut lire les dossiers de vos patients. Sans le mot de passe et sans ce code, plus personne ne pourra les ouvrir.</translation>
     </message>
 </context>
 </TS>

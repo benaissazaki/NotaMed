@@ -5,7 +5,8 @@ import NotaMed.Theme
 import NotaMed.Components
 import NotaMed.App
 
-// Preferences, in tabs (Ctrl+Tab switches): prescriptions, backups and support. Everything is saved as it is changed.
+// Preferences, in tabs (Ctrl+Tab switches): prescriptions, backups,
+// security and support. Everything is saved as it is changed.
 Page {
     id: page
 
@@ -15,6 +16,7 @@ Page {
     readonly property var tabs: [
         { text: qsTr("Prescriptions"), value: "prescriptions", font: Theme.font.label },
         { text: qsTr("Backups"), value: "backups", font: Theme.font.label },
+        { text: qsTr("Security"), value: "security", font: Theme.font.label },
         { text: qsTr("Support"), value: "support", font: Theme.font.label }
     ]
 
@@ -74,6 +76,7 @@ Page {
             Loader {
                 Layout.fillWidth: true
                 sourceComponent: page.tab === "backups" ? backupsTab
+                               : page.tab === "security" ? securityTab
                                : page.tab === "support" ? supportTab
                                : prescriptionsTab
             }
@@ -90,6 +93,11 @@ Page {
     Component {
         id: backupsTab
         SettingsBackupsTab {}
+    }
+
+    Component {
+        id: securityTab
+        SettingsSecurityTab {}
     }
 
     Component {

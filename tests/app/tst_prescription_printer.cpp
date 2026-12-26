@@ -139,8 +139,9 @@ private slots:
         PrescriptionPrinter printer;
         printer.setConsultationId(m_consultationId);
         QCOMPARE(printer.pages().size(), 1);
-        const QString page = printer.pages().constFirst().toLocalFile();
-        QVERIFY(QFile::exists(page));
+        // In memory: a file would leave the patient's details behind.
+        const QUrl page = printer.pages().constFirst();
+        QCOMPARE(page.scheme(), QStringLiteral("data"));
         QVERIFY(printer.letterheadMissing()); // nothing in Settings yet
 
         QTemporaryDir dir;
@@ -167,17 +168,9 @@ private slots:
         QVERIFY(practice.save());
         printer.setConsultationId(m_consultationId);
         QVERIFY(!printer.letterheadMissing());
-        QVERIFY(!QFile::exists(page));
-        const QString newPage = printer.pages().constFirst().toLocalFile();
-        QVERIFY(QFile::exists(newPage));
-
-        // Previews hold patients' details: they go when the printer does.
-        {
-            PrescriptionPrinter gone;
-        }
-        QVERIFY(QFile::exists(newPage));
+        QVERIFY(printer.pages().constFirst() != page);
         printer.setConsultationId({});
-        QVERIFY(!QFile::exists(newPage));
+        QVERIFY(printer.pages().isEmpty());
     }
 
     void printsOnThePaperChosen()

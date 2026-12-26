@@ -1,6 +1,7 @@
 // notamed_import: adds patients and consultations from CSV files to a NotaMed database.
 // For migrating a practice from another system; the doctor does not need it. See README.
 #include "Csv.h"
+#include "HiddenInput.h"
 #include "Importer.h"
 #include "data/Database.h"
 #include "data/Migrator.h"
@@ -15,6 +16,8 @@
 #include <QTextStream>
 
 #include <exception>
+#include <memory>
+#include <optional>
 
 using namespace notamed;
 
@@ -87,8 +90,29 @@ int main(int argc, char* argv[])
             return 2;
         }
 
+        std::optional<data::Encryption> encryption;
+        if (exists && data::Database::isEncrypted(dbPath)) {
+            const auto keyLock = data::KeyLock::load(data::Database::keyFilePath(dbPath));
+            if (!keyLock) {
+                err << "This database is damaged, or its key file is missing\n";
+                return 2;
+            }
+            err << "Password (or recovery code): " << Qt::flush;
+            const auto key = keyLock->unlockWithEither(import::readHiddenLine());
+            err << "\n";
+            if (!key) {
+                err << "This is not the password\n";
+                return 2;
+            }
+            encryption = data::Encryption{*key, *keyLock};
+        }
+        // Encrypted copies of an encrypted database.
+        const auto open = [&encryption](const QString& path) {
+            return encryption ? std::make_unique<data::Database>(path, *encryption)
+                              : std::make_unique<data::Database>(path);
+        };
         // Before anything is written, not even the safety copy.
-        const int existing = exists ? data::Database(dbPath).state().patients : 0;
+        const int existing = exists ? open(dbPath)->state().patients : 0;
         if (existing > 0 && !parser.isSet(QStringLiteral("add-to-existing"))) {
             err << "The database already has " << existing
                 << " patients: running the import again would duplicate them. Use "
@@ -101,7 +125,7 @@ int main(int argc, char* argv[])
         if (!commit) {
             workPath = scratch.filePath(QStringLiteral("copy.sqlite"));
             if (exists) {
-                data::Database(dbPath).backupTo(workPath);
+                open(dbPath)->backupTo(workPath);
             }
         } else if (exists) {
             const QString safety = dbPath + QStringLiteral(".before-import");
@@ -109,11 +133,15 @@ int main(int argc, char* argv[])
                 err << safety << " already exists: move it away first\n";
                 return 2;
             }
-            data::Database(dbPath).backupTo(safety);
+            open(dbPath)->backupTo(safety);
+            if (encryption) { // the key file of the database may change, or go
+                encryption->lock.save(data::Database::keyFilePath(safety));
+            }
             out << "Saved " << safety << "\n";
         }
 
-        data::Database db(workPath);
+        const auto opened = open(workPath);
+        data::Database& db = *opened;
         data::Migrator(db.connection()).migrate(data::Migrator::loadFromDirectory());
         const import::ImportReport report =
             import::importCsv(db, patientsCsv, consultationsCsv, QDate::currentDate());

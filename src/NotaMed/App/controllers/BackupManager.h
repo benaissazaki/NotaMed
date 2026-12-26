@@ -1,6 +1,7 @@
 #pragma once
 
 #include "BackupSettings.h"
+#include "data/Encryption.h"
 
 #include <QDateTime>
 #include <QObject>
@@ -10,6 +11,7 @@
 #include <QtQml/qqmlregistration.h>
 
 #include <functional>
+#include <optional>
 
 namespace notamed::data {
 class Database;
@@ -57,8 +59,13 @@ public:
     // At startup: today's backup, unless the chosen folder has it already.
     void backUpIfDue();
 
-    // Before restoring `file`: {ok, text}, the text saying what it holds and that the current
-    // data will be replaced, or (ok false) why it cannot be restored.
+    // For an encrypted backup that the key of the data does not open: keeps the key found with
+    // `secret` (its password or its recovery code) to preview and restore it. False when it is
+    // neither.
+    Q_INVOKABLE bool unlock(const QUrl& file, const QString& secret);
+    // Before restoring `file`: {ok, text, locked}, the text saying what it holds and that the
+    // current data will be replaced, or (ok false) why it cannot be restored. `locked`: it needs
+    // unlock() first.
     Q_INVOKABLE [[nodiscard]] QVariantMap preview(const QUrl& file) const;
     // Copies the current data to a new backup named "Sauvegarde avant restauration …" (left
     // alone by the pruning), then replaces it with `file`. {ok, text}: what happened, to show.
@@ -76,6 +83,8 @@ signals:
 private:
     // Since when backups are awaited: the last one in the chosen folder, else the first start.
     [[nodiscard]] QDateTime awaitedSince() const;
+    // What opens the backup in `path`: nothing when it is plain, or still locked.
+    [[nodiscard]] std::optional<data::EncryptionKey> keyOf(const QString& path) const;
     // The copy of the current data made before a restore; empty when it could not be made.
     QString backUpBeforeRestore(const QDateTime& now);
     // Writes today's backup into `folder` and prunes it. False when it could not.
@@ -85,6 +94,7 @@ private:
     QString m_imagesDirectory;
     QString m_fallbackFolder;
     BackupSettings m_settings;
+    std::optional<data::EncryptionKey> m_restoreKey;
     std::function<QDateTime()> m_clock = [] { return QDateTime::currentDateTime(); };
     QString m_error;
 };

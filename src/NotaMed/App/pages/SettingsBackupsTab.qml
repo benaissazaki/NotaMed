@@ -27,16 +27,42 @@ ColumnLayout {
         title: qsTr("Choose the backup to restore")
         currentFolder: backupSettings.folderUrl
         nameFilters: [qsTr("NotaMed backups (*.notamed)")]
-        onAccepted: {
-            const preview = AppServices.backups.preview(selectedFile)
-            if (preview.ok) {
-                restoreDialog.file = selectedFile
-                restoreDialog.text = preview.text
-                restoreDialog.open()
-            } else {
-                refusedDialog.text = preview.text
-                refusedDialog.open()
+        onAccepted: root.preview(selectedFile)
+    }
+
+    // Shows what `file` holds, asking first for its password when it is not that of the data.
+    function preview(file) {
+        const preview = AppServices.backups.preview(file)
+        if (preview.locked) {
+            unlockDialog.file = file
+            unlockDialog.open()
+        } else if (preview.ok) {
+            restoreDialog.file = file
+            restoreDialog.text = preview.text
+            restoreDialog.open()
+        } else {
+            refusedDialog.text = preview.text
+            refusedDialog.open()
+        }
+    }
+
+    PasswordDialog {
+        id: unlockDialog
+        objectName: "unlockDialog"
+        property url file
+        title: qsTr("This backup is protected")
+        text: qsTr("Type the password it was made with, or its recovery code.")
+        labels: [qsTr("Password or recovery code")]
+        confirmText: qsTr("Continue")
+        onAboutToShow: error = ""
+        onEdited: error = ""
+        action: (values) => {
+            if (!AppServices.backups.unlock(file, values[0])) {
+                error = qsTr("This is neither its password nor its recovery code.")
+                return false
             }
+            root.preview(file)
+            return true
         }
     }
 

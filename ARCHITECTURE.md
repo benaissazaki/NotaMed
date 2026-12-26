@@ -88,8 +88,8 @@ Dependencies only point left.
 
 ## Data
 
-- SQLite through SQLiteCpp with its bundled amalgamation (same SQLite everywhere); Qt Sql
-  is not used.
+- SQLite through SQLiteCpp, over the amalgamation of SQLite3 Multiple Ciphers (same SQLite
+  everywhere, which can also encrypt); Qt Sql is not used.
 - Connection: `foreign_keys = ON` (checked), WAL, `synchronous = NORMAL`, busy timeout.
   One connection per thread. Statements always bind parameters.
 - Primary keys are UUIDv7 text; rows carry created/updated timestamps.
@@ -100,6 +100,14 @@ Dependencies only point left.
   enforced with `CHECK (col IS date(col))`.
 - Repositories normalize, validate (`ValidationError<Problem>`) and store domain types;
   SQLite errors become `DataError` (`detail::guarded`).
+- Encryption is optional (`Encryption.h`). A random key encrypts the database and its backups;
+  it is stored only locked, by the password and by a recovery code, in `notamed.sqlite.key`
+  and in each backup (Argon2id and XChaCha20-Poly1305, from Monocypher). SQLite cannot copy
+  between a plain and an encrypted database: a copy changes key first (`changeFileKey()`).
+  `main.cpp` asks for the password (`Unlocker`, `UnlockWindow`) before there is a database; a
+  lost key file is found again in the backups (`backupLocks()`). Restoring a backup never turns encryption on or
+  off. Nothing about a patient may be written in clear anywhere, temporary files included.
+- `tests/data/v1.4.0` holds files written by that release: later versions must take them over.
 - User files (attachments, images) are copied into a `FileStore` next to the database,
   readable by the user only.
 - Data and settings live under the technical name (`notamed`); the display name can change

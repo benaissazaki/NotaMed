@@ -1,4 +1,5 @@
 notamed_add_test(tst_database       SOURCES tst_database.cpp       LIBS notamed_data)
+notamed_add_test(tst_encryption     SOURCES tst_encryption.cpp     LIBS notamed_data)
 notamed_add_test(tst_migrator       SOURCES tst_migrator.cpp       LIBS notamed_data)
 notamed_add_test(tst_sqlconversions SOURCES tst_sqlconversions.cpp LIBS notamed_data)
 notamed_add_test(tst_file_store     SOURCES tst_file_store.cpp     LIBS notamed_data)
@@ -7,3 +8,5 @@ notamed_add_test(tst_medication_repository SOURCES tst_medication_repository.cpp
 notamed_add_test(tst_consultation_repository SOURCES tst_consultation_repository.cpp LIBS notamed_data)
 notamed_add_test(tst_practice_repository SOURCES tst_practice_repository.cpp LIBS notamed_data)
 notamed_add_test(tst_backups SOURCES tst_backups.cpp LIBS notamed_data)
+target_compile_definitions(tst_encryption PRIVATE
+    NOTAMED_TEST_DATA="${CMAKE_CURRENT_SOURCE_DIR}")

@@ -134,6 +134,8 @@ QStringList SupportReport::data()
         return lines << tr("Database: damaged (%1)").arg(state.problem);
     }
     return lines << tr("Database: intact, version %1").arg(state.version)
+                 << (services->database().encryption() ? tr("Encryption: on")
+                                                       : tr("Encryption: off"))
                  << tr("Patients: %1").arg(state.patients)
                  << tr("Consultations: %1").arg(state.consultations)
                  << tr("Medications: %1").arg(state.medications);

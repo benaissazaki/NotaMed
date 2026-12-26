@@ -30,7 +30,7 @@ AppServices::AppServices(data::Database& db, QString filesDirectory, QObject* pa
     , m_images(m_filesDirectory + QStringLiteral("/images"),
                {QStringLiteral("png"), QStringLiteral("jpg"), QStringLiteral("jpeg")},
                kMaxImageSize)
-    , m_backups(db, m_images.directory(), m_filesDirectory + QStringLiteral("/backups"))
+    , m_backups(db, m_images.directory(), fallbackBackupFolder(m_filesDirectory))
 {
     connect(&m_backups, &BackupManager::restored, this, [this] {
         emit patientsChanged();
