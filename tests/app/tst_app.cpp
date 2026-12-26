@@ -556,6 +556,47 @@ private slots:
         QTRY_VERIFY(!encryption->enabled());
     }
 
+    void officialMedications()
+    {
+        m_env->services->completeOnboarding();
+        auto& medications = m_env->services->medications();
+        medications.restoreOfficial(); // the test starts without it
+        notamed::core::Medication mine;
+        mine.name = QStringLiteral("Tisane");
+        medications.create(mine);
+        const auto all = medications.list().size();
+
+        start();
+        setLanguage(QStringLiteral("fr"));
+        QVERIFY(QMetaObject::invokeMethod(findPage("AppShell"), "openSettings",
+                                          Q_ARG(QVariant, QStringLiteral("prescriptions"))));
+        QTest::qWait(600);
+        // Down to the end of the page.
+        const auto toTheEnd = [this] {
+            auto* item = qobject_cast<QQuickItem*>(findPage("SettingsPrescriptionsTab"));
+            while (item && !item->inherits("QQuickFlickable")) {
+                item = item->parentItem();
+            }
+            QVERIFY(item);
+            item->setProperty("contentY",
+                              item->property("contentHeight").toDouble() - item->height());
+            QTest::qWait(200);
+        };
+        toTheEnd();
+        clickButton(QStringLiteral("Retirer la liste officielle…"));
+        screenshot(QStringLiteral("fr-25-official-remove"));
+        clickButton(QStringLiteral("Annuler"));
+        QCOMPARE(medications.list().size(), all);
+
+        clickButton(QStringLiteral("Retirer la liste officielle…"));
+        clickButton(QStringLiteral("Retirer"));
+        QCOMPARE(medications.list().size(), std::size_t(1));
+        toTheEnd();
+        screenshot(QStringLiteral("fr-25-official-removed"));
+        clickButton(QStringLiteral("Remettre la liste officielle"));
+        QCOMPARE(medications.list().size(), all);
+    }
+
     // A backup from another computer, with its own password.
     void restoringALockedBackup()
     {

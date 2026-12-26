@@ -1,16 +1,27 @@
 #include "data/repositories/MedicationRepository.h"
 
 #include "core/text/SearchNormalizer.h"
+#include "data/Migrator.h"
 #include "data/repositories/RepositorySupport.h"
 
 #include <SQLiteCpp/Database.h>
 #include <SQLiteCpp/Statement.h>
+#include <algorithm>
+#include <string>
 
 namespace notamed::data {
 
 using core::Medication;
 
 namespace {
+
+constexpr int kOfficialMigration = 7;
+// Below this many of its 5,400 medications, the official list was removed.
+constexpr int kOfficialPresent = 2700;
+// The ids of that migration all start alike, like no other: their time is its fixed one.
+constexpr auto kIsOfficial = "id GLOB '019fba9e-d800-7*' AND created_at = updated_at";
+constexpr auto kIsPrescribed =
+    "EXISTS (SELECT 1 FROM consultation_medication WHERE medication_id = medication.id)";
 
 constexpr auto kColumns = "id, name, created_at, updated_at";
 
@@ -146,6 +157,35 @@ void MedicationRepository::remove(const QUuid& id)
             throw NotFoundError("No such medication");
         }
     });
+}
+
+OfficialMedications MedicationRepository::official() const
+{
+    return detail::guarded([&] {
+        SQLite::Statement counts(m_db, std::string("SELECT count(*), total(") + kIsPrescribed +
+                                           ") FROM medication WHERE " + kIsOfficial);
+        counts.executeStep();
+        const int all = counts.getColumn(0).getInt();
+        const int prescribed = counts.getColumn(1).getInt();
+        return OfficialMedications{.unused = all - prescribed,
+                                   .prescribed = prescribed,
+                                   .removed = all < kOfficialPresent};
+    });
+}
+
+int MedicationRepository::removeOfficial()
+{
+    return detail::guarded([&] {
+        return m_db.exec(std::string("DELETE FROM medication WHERE ") + kIsOfficial + " AND NOT " +
+                         kIsPrescribed);
+    });
+}
+
+int MedicationRepository::restoreOfficial()
+{
+    const std::vector<Migration> migrations = Migrator::loadFromDirectory();
+    const auto list = std::ranges::find(migrations, kOfficialMigration, &Migration::version);
+    return detail::guarded([&] { return m_db.exec(list->sql); }); // skips what is there
 }
 
 Medication MedicationRepository::checked(const Medication& input) const

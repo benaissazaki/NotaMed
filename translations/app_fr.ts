@@ -449,6 +449,65 @@
     </message>
 </context>
 <context>
+    <name>OfficialMedicationsCard</name>
+    <message>
+        <location filename="../src/NotaMed/App/pages/OfficialMedicationsCard.qml" line="19"/>
+        <source>Remove the official list?</source>
+        <translation>Retirer la liste officielle ?</translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../src/NotaMed/App/pages/OfficialMedicationsCard.qml" line="20"/>
+        <source>%n medication(s) will be removed.</source>
+        <translation>
+            <numerusform>%n médicament sera retiré.</numerusform>
+            <numerusform>%n médicaments seront retirés.</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../src/NotaMed/App/pages/OfficialMedicationsCard.qml" line="22"/>
+        <source>%n already prescribed will stay.</source>
+        <translation>
+            <numerusform>%n, déjà prescrit, restera.</numerusform>
+            <numerusform>%n, déjà prescrits, resteront.</numerusform>
+        </translation>
+    </message>
+    <message>
+        <location filename="../src/NotaMed/App/pages/OfficialMedicationsCard.qml" line="23"/>
+        <source>Those you added or renamed stay. You can put the list back at any time.</source>
+        <translation>Ceux que vous avez ajoutés ou renommés restent. Vous pourrez remettre la liste à tout moment.</translation>
+    </message>
+    <message>
+        <location filename="../src/NotaMed/App/pages/OfficialMedicationsCard.qml" line="24"/>
+        <source>Remove</source>
+        <translation>Retirer</translation>
+    </message>
+    <message>
+        <location filename="../src/NotaMed/App/pages/OfficialMedicationsCard.qml" line="34"/>
+        <source>Official list of medications</source>
+        <translation>Liste officielle des médicaments</translation>
+    </message>
+    <message>
+        <location filename="../src/NotaMed/App/pages/OfficialMedicationsCard.qml" line="42"/>
+        <source>The official list was removed: NotaMed only suggests the medications you add or have prescribed.</source>
+        <translation>La liste officielle a été retirée : NotaMed ne propose que les médicaments que vous ajoutez ou avez déjà prescrits.</translation>
+    </message>
+    <message>
+        <location filename="../src/NotaMed/App/pages/OfficialMedicationsCard.qml" line="43"/>
+        <source>NotaMed suggests the medications registered in Algeria, besides yours.</source>
+        <translation>NotaMed propose les médicaments enregistrés en Algérie, en plus des vôtres.</translation>
+    </message>
+    <message>
+        <location filename="../src/NotaMed/App/pages/OfficialMedicationsCard.qml" line="57"/>
+        <source>Put the official list back</source>
+        <translation>Remettre la liste officielle</translation>
+    </message>
+    <message>
+        <location filename="../src/NotaMed/App/pages/OfficialMedicationsCard.qml" line="58"/>
+        <source>Remove the official list…</source>
+        <translation>Retirer la liste officielle…</translation>
+    </message>
+</context>
+<context>
     <name>OnboardingPage</name>
     <message>
         <location filename="../src/NotaMed/App/pages/OnboardingPage.qml" line="100"/>
@@ -1743,6 +1802,19 @@
         <location filename="../src/NotaMed/App/controllers/MedicationFormController.cpp" line="86"/>
         <source>The medication could not be deleted.</source>
         <translation>Le médicament n’a pas pu être supprimé.</translation>
+    </message>
+</context>
+<context>
+    <name>notamed::app::OfficialMedicationsController</name>
+    <message>
+        <location filename="../src/NotaMed/App/controllers/OfficialMedicationsController.cpp" line="25"/>
+        <source>The list could not be removed. Nothing was changed.</source>
+        <translation>La liste n’a pas pu être retirée. Rien n’a été modifié.</translation>
+    </message>
+    <message>
+        <location filename="../src/NotaMed/App/controllers/OfficialMedicationsController.cpp" line="41"/>
+        <source>The list could not be put back. Nothing was changed.</source>
+        <translation>La liste n’a pas pu être remise. Rien n’a été modifié.</translation>
     </message>
 </context>
 <context>
