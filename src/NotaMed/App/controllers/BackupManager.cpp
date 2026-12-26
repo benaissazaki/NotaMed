@@ -48,6 +48,7 @@ BackupManager::BackupManager(data::Database& db, QString imagesDirectory, QStrin
     , m_imagesDirectory(std::move(imagesDirectory))
     , m_fallbackFolder(std::move(fallbackFolder))
 {
+    data::removeInterruptedRestore(m_fallbackFolder);
 }
 
 QDateTime BackupManager::lastBackup() const

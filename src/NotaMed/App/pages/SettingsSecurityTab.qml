@@ -143,6 +143,15 @@ ColumnLayout {
         }
     }
 
+    Text {
+        Layout.fillWidth: true
+        visible: protection.enabled && protection.foreignBackups > 0
+        text: qsTr("%n readable backup(s) in the backup folder hold none of your patients, and may come from another computer. NotaMed leaves them as they are.", "", protection.foreignBackups)
+        font: Theme.font.body
+        color: Theme.color.inkMuted
+        wrapMode: Text.Wrap
+    }
+
     Card {
         Layout.fillWidth: true
         visible: protection.enabled && (protection.plainBackups > 0 || protection.encryptingBackups)

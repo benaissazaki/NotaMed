@@ -66,8 +66,9 @@ struct DailyBackup
 
 // Before today's backup `filePath` is replaced: when it holds more patients than `db` (that of
 // another computer, on a USB stick chosen on a new one), renames it with its time,
-// "Sauvegarde 2026-12-11 09-12.notamed", so that it is kept. So is one encrypted with another
-// key: what it holds cannot be known. Throws BackupError.
+// "Sauvegarde 2026-12-11 09-12.notamed", so that it is kept. One encrypted with another key is
+// that of another computer: renamed with the start of its key's id, "Sauvegarde 2026-12-11
+// 1a2b3c4d.notamed", one a day. Throws BackupError.
 void keepFullerBackup(Database& db, const QString& filePath);
 
 // The daily backups in `folder`, newest first. Files with any other name are left out.
@@ -82,7 +83,8 @@ struct Retention
 };
 
 // Deletes the daily backups in `folder` that `retention` does not keep, counting months back
-// from `today`. Files with any other name are left alone.
+// from `today`; the same for those of each other computer (see keepFullerBackup). Also what an
+// interrupted backup left (.part). Files with any other name are left alone.
 void pruneBackups(const QString& folder, const QDate& today, const Retention& retention = {});
 
 // What a backup holds, to show before restoring it.
@@ -97,9 +99,9 @@ struct BackupInfo
 // when the file is anything else.
 [[nodiscard]] std::optional<KeyLock> backupLock(const QString& filePath);
 
-// The lock of the newest encrypted daily backup in `folders`: that of the database, when the
-// database's own key file is lost.
-[[nodiscard]] std::optional<KeyLock> latestLock(const QStringList& folders);
+// The locks of the encrypted backups in `folders`, one for each key, from the latest backup made
+// with it: that of the database is among them, when the database's own key file is lost.
+[[nodiscard]] std::vector<KeyLock> backupLocks(const QStringList& folders);
 
 // Reads the backup in `filePath` without changing it, with `key` if it is encrypted. Throws
 // BackupError, for the same reasons restoreBackup() would refuse it: not a backup, damaged, made
@@ -117,11 +119,23 @@ struct BackupInfo
 void restoreBackup(Database& db, const QString& backupFile, const QString& imagesDir,
                    const QString& workDir, const std::optional<EncryptionKey>& key = {});
 
-// The NotaMed backups in `folder`, whatever their names, that anyone can read.
-[[nodiscard]] QStringList plainBackups(const QString& folder);
+// NotaMed backups that anyone can read.
+struct PlainBackups
+{
+    QStringList own;     // of the data in the database
+    QStringList foreign; // none of its patients is in the database: another computer's, say
+};
+
+// Those in `folder`, whatever their names, including what an interrupted or failed replacement
+// left (.old).
+[[nodiscard]] PlainBackups plainBackups(Database& db, const QString& folder);
+
+// Removes from `workDir` what a restore left when the computer stopped half way.
+void removeInterruptedRestore(const QString& workDir);
 
 // Encrypts a backup made before encryption was turned on, in place. One already encrypted is left
-// as it is. On any failure the backup stays as it was. Throws BackupError.
+// as it is. On any failure the backup stays as it was, or a readable copy of it stays beside the
+// encrypted one. Throws BackupError.
 void encryptBackup(const QString& filePath, const Encryption& encryption);
 
 } // namespace notamed::data

@@ -1,5 +1,6 @@
 #include "EncryptionController.h"
 #include "TestEnvironment.h"
+#include "Unlocker.h"
 #include "data/Backups.h"
 
 #include <QDir>
@@ -155,6 +156,64 @@ private slots:
         QVERIFY(backups().restore(url(before)).value(QStringLiteral("ok")).toBool());
         QCOMPARE(patients(), 1);
         QVERIFY(encryption.enabled());
+    }
+
+    // What notamed_import kept of the database before encryption was turned on.
+    void protectsTheCopyMadeBeforeAnImport()
+    {
+        const QString copy = databaseFile() + QStringLiteral(".before-import");
+        m_env->db->backupTo(copy);
+        EncryptionController encryption;
+        QVERIFY(encryption.prepare(kPassword, kPassword));
+        QVERIFY(encryption.turnOn());
+        QCOMPARE(encryption.plainBackups(), 1);
+        encryption.encryptBackups();
+        QTRY_VERIFY(!encryption.encryptingBackups());
+        QCOMPARE(encryption.failedBackups(), 0);
+        QCOMPARE(encryption.plainBackups(), 0);
+        QVERIFY(data::Database::isEncrypted(copy));
+        const auto lock = data::KeyLock::load(data::Database::keyFilePath(copy));
+        QVERIFY(lock && lock->unlock(kPassword));
+    }
+
+    void remembersWhetherItIsOn()
+    {
+        QVERIFY(!EncryptionController::knownToBeOff()); // never open here
+        EncryptionController::remember(false);
+        QVERIFY(EncryptionController::knownToBeOff());
+        EncryptionController encryption;
+        QVERIFY(encryption.prepare(kPassword, kPassword));
+        QVERIFY(encryption.turnOn());
+        QVERIFY(!EncryptionController::knownToBeOff());
+        QVERIFY(encryption.turnOff(kPassword));
+        QVERIFY(EncryptionController::knownToBeOff());
+    }
+
+    // The key file is lost, and the backups have the locks of two computers: only the one that
+    // opens the data counts.
+    void unlocksWithTheRightLockOnly()
+    {
+        const QString otherPassword = QStringLiteral("secret02");
+        const QString changed = QStringLiteral("nouveau1");
+        const data::EncryptionKey own = data::EncryptionKey::generate();
+        const data::EncryptionKey other = data::EncryptionKey::generate();
+        const auto ownLock = data::KeyLock::create(own, kPassword);
+        const auto otherLock = data::KeyLock::create(other, otherPassword);
+        const QString keyFile = m_env->filesDir.filePath(QStringLiteral("lost.key"));
+        notamed::app::Unlocker unlocker(
+            {otherLock.lock, ownLock.lock},
+            [&own](const data::EncryptionKey& key) { return key == own; }, keyFile);
+        QVERIFY(!unlocker.unlock(otherPassword));
+        QVERIFY(!unlocker.checkCode(otherLock.recoveryCode));
+        QVERIFY(!unlocker.choosePassword(changed, changed));
+        QVERIFY(!QFile::exists(keyFile));
+        QVERIFY(!unlocker.encryption());
+
+        QVERIFY(unlocker.unlock(kPassword));
+        QVERIFY(unlocker.encryption()->key == own);
+        QVERIFY(unlocker.checkCode(ownLock.recoveryCode));
+        QVERIFY(unlocker.choosePassword(changed, changed));
+        QVERIFY(data::KeyLock::load(keyFile)->unlock(changed) == own);
     }
 
     void saysHowManyBackupsItCouldNotProtect()

@@ -1,10 +1,12 @@
 #include "data/Encryption.h"
 
 #include <QFile>
+#include <QFileInfo>
 #include <QJsonDocument>
 #include <QJsonObject>
 #include <QRandomGenerator>
 #include <QSaveFile>
+#include <QUrl>
 
 #include <SQLiteCpp/Backup.h>
 #include <algorithm>
@@ -12,6 +14,12 @@
 #include <sqlite3mc_amalgamation.h>
 #include <stdexcept>
 #include <vector>
+
+#ifdef Q_OS_WIN
+#include <io.h>
+#else
+#include <unistd.h>
+#endif
 
 namespace notamed::data {
 
@@ -325,6 +333,54 @@ void copyDatabase(SQLite::Database& to, SQLite::Database& from)
     copy.executeStep();
     if (copy.getTotalPageCount() == 0 || copy.getRemainingPageCount() != 0) {
         throw EncryptionError("The database is in use: it cannot be copied");
+    }
+}
+
+void encryptInto(SQLite::Database& from, const QString& filePath, const EncryptionKey& key)
+{
+    // As a URI, the only way to give the key of the copy. An absolute path has a slash before
+    // its drive letter, and a network path two more.
+    const QString absolute = QFileInfo(filePath).absoluteFilePath();
+    const QString path = absolute.startsWith(u'/') ? absolute : u'/' + absolute;
+    std::string raw = rawKey(key);
+    std::string sql = "VACUUM INTO 'file://" +
+                      QUrl::toPercentEncoding(path, "/:", "'").toStdString() +
+                      "?cipher=chacha20&key=" + raw + "'";
+    crypto_wipe(raw.data(), raw.size());
+    const int result = from.tryExec(sql);
+    crypto_wipe(sql.data(), sql.size());
+    if (result != SQLite::OK) {
+        throw SQLite::Exception(from.getHandle(), result);
+    }
+    // The key could have been ignored: never take the copy at its word.
+    if (!isEncryptedFile(filePath) || !opens(key, filePath)) {
+        throw EncryptionError("The copy is not encrypted");
+    }
+    // SQLite leaves that to its caller here.
+    if (QFile file(filePath); !file.open(QIODevice::ReadWrite) || !syncToDisk(file)) {
+        throw EncryptionError("The copy cannot be written to the disk");
+    }
+}
+
+bool syncToDisk(QFile& file)
+{
+#ifdef Q_OS_WIN
+    return file.flush() && _commit(file.handle()) == 0;
+#else
+    return file.flush() && fsync(file.handle()) == 0;
+#endif
+}
+
+bool opens(const EncryptionKey& key, const QString& filePath)
+{
+    try {
+        SQLite::Database db = openFile(filePath, SQLite::OPEN_READWRITE, key);
+        // Closing it must not write what a -wal holds into the database, read with a wrong key.
+        sqlite3_db_config(db.getHandle(), SQLITE_DBCONFIG_NO_CKPT_ON_CLOSE, 1, nullptr);
+        (void)db.execAndGet("SELECT count(*) FROM sqlite_schema");
+        return true;
+    } catch (const SQLite::Exception&) {
+        return false;
     }
 }
 

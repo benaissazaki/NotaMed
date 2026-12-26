@@ -6,16 +6,20 @@
 #include <QDir>
 #include <QFile>
 #include <QFileInfo>
+#include <QRegularExpression>
 #include <QTemporaryDir>
+#include <QThread>
 #include <QtEndian>
 
 #include <SQLiteCpp/Database.h>
 #include <SQLiteCpp/Statement.h>
 #include <SQLiteCpp/Transaction.h>
 #include <algorithm>
+#include <map>
 #include <set>
 #include <stdexcept>
 #include <string>
+#include <tuple>
 
 namespace notamed::data {
 
@@ -55,6 +59,13 @@ std::optional<KeyLock> readLock(QFile& file)
     return lock;
 }
 
+// The same for the file `path`; nothing when it cannot be opened.
+std::optional<KeyLock> lockOf(const QString& path)
+{
+    QFile file(path);
+    return file.open(QIODevice::ReadOnly) ? readLock(file) : std::nullopt;
+}
+
 // Copies the rest of `from` to `to`. False when either fails.
 bool copyRest(QFile& from, QFile& to)
 {
@@ -77,7 +88,8 @@ void writeEncrypted(const QString& path, const KeyLock& lock, const QString& dat
     qToBigEndian(static_cast<quint32>(json.size()), length.data());
     const QByteArray start = kMagic.toByteArray() + length + json;
     if (!source.open(QIODevice::ReadOnly) || !file.open(QIODevice::WriteOnly) ||
-        file.write(start) != start.size() || !copyRest(source, file)) {
+        file.write(start) != start.size() || !copyRest(source, file) ||
+        !syncToDisk(file)) { // a USB stick may be pulled out right after
         throw BackupError(BackupError::Reason::CannotWrite, "Cannot write the encrypted copy");
     }
     file.close();
@@ -236,6 +248,23 @@ BackupInfo check(SQLite::Database& db, int newestVersion, bool encrypted)
     }
 }
 
+// Writes the SQLite file of the plain backup `backupFile` to `path`, encrypted with `key`: it is
+// never copied in clear. The backup is checked first. Throws BackupError.
+void encryptPlain(const QString& backupFile, const QString& path, const EncryptionKey& key)
+{
+    try {
+        SQLite::Database source =
+            openFile(backupFile, SQLite::OPEN_READONLY | SQLite::OPEN_URI, {});
+        (void)check(source, Migrator::loadFromDirectory().back().version, false);
+        encryptInto(source, path, key);
+    } catch (const BackupError&) {
+        throw;
+    } catch (const std::exception& e) {
+        throw BackupError(BackupError::Reason::CannotWrite, e.what());
+    }
+    QFile::setPermissions(path, QFile::ReadOwner | QFile::WriteOwner);
+}
+
 // Checks that `copy` is a NotaMed backup that can be restored, and brings it up to date.
 void prepare(SQLite::Database& copy, bool encrypted)
 {
@@ -290,7 +319,13 @@ void restoreThrough(Database& db, const QString& backupFile, const QString& imag
         throw BackupError(BackupError::Reason::CannotWrite, "Cannot copy the backup");
     }
     const std::optional<EncryptionKey> databaseKey = keyOf(db);
-    const std::optional<EncryptionKey> workKey = extract(backupFile, work, key ? key : databaseKey);
+    std::optional<EncryptionKey> workKey;
+    if (databaseKey && !lockOf(backupFile)) {
+        encryptPlain(backupFile, work, *databaseKey);
+        workKey = databaseKey;
+    } else {
+        workKey = extract(backupFile, work, key ? key : databaseKey);
+    }
 
     try {
         SQLite::Database copy = openFile(work, SQLite::OPEN_READWRITE, workKey);
@@ -308,6 +343,21 @@ void restoreThrough(Database& db, const QString& backupFile, const QString& imag
     } catch (const std::exception& e) {
         throw BackupError(BackupError::Reason::CannotWrite, e.what());
     }
+}
+
+// The working copy of restoreBackup().
+QString restoreFile(const QString& workDir)
+{
+    return QDir(workDir).filePath(QStringLiteral("restore.part"));
+}
+
+// The day, and the computer ("" for this one), of a daily backup:
+// "Sauvegarde 2026-12-11.notamed", or "Sauvegarde 2026-12-11 1a2b3c4d.notamed".
+QRegularExpressionMatch matchDaily(const QString& name)
+{
+    static const QRegularExpression daily(
+        QStringLiteral(R"(\ASauvegarde (\d{4}-\d{2}-\d{2})(?: ([0-9a-f]{8}))?\.notamed\z)"));
+    return daily.match(name);
 }
 
 } // namespace
@@ -347,19 +397,22 @@ QString dailyBackupPath(const QString& folder, const QDate& day)
 void keepFullerBackup(Database& db, const QString& filePath)
 {
     BackupInfo info;
-    bool locked = false;
     try {
         info = inspectBackup(filePath, keyOf(db));
     } catch (const BackupError& e) {
         if (e.reason() != BackupError::Reason::Locked) {
             return; // none yet, or nothing that could be restored
         }
-        // Another computer's, on the same USB stick: what it holds cannot be known.
-        locked = true;
-        info.createdAt = QFileInfo(filePath).lastModified();
+        // Another computer's, on the same USB stick: in the place of its earlier one of that day.
+        const QFileInfo file(filePath);
+        const QByteArray keyId = lockOf(filePath).value().keyId();
+        replaceWith(filePath,
+                    file.dir().filePath(QStringLiteral("%1 %2.notamed")
+                                            .arg(file.completeBaseName(),
+                                                 QString::fromLatin1(keyId.toHex().first(8)))));
+        return;
     }
-    if (!locked &&
-        info.patients <= db.connection().execAndGet("SELECT count(*) FROM patient").getInt()) {
+    if (info.patients <= db.connection().execAndGet("SELECT count(*) FROM patient").getInt()) {
         return;
     }
     const QString kept = QFileInfo(filePath).dir().filePath(
@@ -392,48 +445,79 @@ void pruneBackups(const QString& folder, const QDate& today, const Retention& re
 {
     const auto daily = static_cast<std::size_t>(std::max(retention.daily, 1));
     const QDate oldestMonthly = today.addMonths(-std::max(retention.months, 0));
-    std::set<std::pair<int, int>> monthsKept; // (year, month) with a backup kept
-    const std::vector<DailyBackup> backups = dailyBackups(folder); // newest first
-    for (std::size_t i = 0; i < backups.size(); ++i) {
-        const DailyBackup& backup = backups.at(i);
-        const std::pair month{backup.day.year(), backup.day.month()};
-        const bool recent = i < daily;
-        const bool newestOfItsMonth = backup.day >= oldestMonthly && !monthsKept.contains(month);
-        if (recent || newestOfItsMonth) {
-            monthsKept.insert(month);
-        } else {
-            QFile::remove(backup.path);
+    const QDir dir(folder);
+    std::map<QString, std::vector<DailyBackup>> computers;
+    for (const QString& name : dir.entryList({QStringLiteral("*.notamed")}, QDir::Files)) {
+        const QRegularExpressionMatch match = matchDaily(name);
+        const QDate day = QDate::fromString(match.captured(1), Qt::ISODate);
+        if (day.isValid()) {
+            computers[match.captured(2)].push_back({.day = day, .path = dir.filePath(name)});
+        }
+    }
+    for (auto& [computer, backups] : computers) {
+        std::ranges::sort(backups, std::ranges::greater(), &DailyBackup::day); // newest first
+        std::set<std::pair<int, int>> monthsKept; // (year, month) with a backup kept
+        for (std::size_t i = 0; i < backups.size(); ++i) {
+            const DailyBackup& backup = backups.at(i);
+            const std::pair month{backup.day.year(), backup.day.month()};
+            const bool recent = i < daily;
+            const bool newestOfItsMonth =
+                backup.day >= oldestMonthly && !monthsKept.contains(month);
+            if (recent || newestOfItsMonth) {
+                monthsKept.insert(month);
+            } else {
+                QFile::remove(backup.path);
+            }
+        }
+    }
+    // Not today's: another computer may be writing it.
+    for (const QFileInfo& part :
+         dir.entryInfoList({QStringLiteral("Sauvegarde *.notamed.part")}, QDir::Files)) {
+        if (part.lastModified().date() < today) {
+            QFile::remove(part.filePath());
         }
     }
 }
 
 std::optional<KeyLock> backupLock(const QString& filePath)
 {
-    QFile file(filePath);
     try {
-        return file.open(QIODevice::ReadOnly) ? readLock(file) : std::nullopt;
+        return lockOf(filePath);
     } catch (const BackupError&) {
         return std::nullopt; // damaged
     }
 }
 
-std::optional<KeyLock> latestLock(const QStringList& folders)
+std::vector<KeyLock> backupLocks(const QStringList& folders)
 {
-    std::optional<KeyLock> latest;
-    QDate latestDay;
+    struct Backup
+    {
+        QDate day; // of its name first: copying the file changes its time
+        QDateTime modified;
+        QString path;
+    };
+    std::vector<Backup> backups;
     for (const QString& folder : folders) {
-        for (const DailyBackup& backup : dailyBackups(folder)) { // newest first
-            if (latestDay.isValid() && backup.day <= latestDay) {
-                break;
-            }
-            if (auto lock = backupLock(backup.path)) {
-                latest = std::move(lock);
-                latestDay = backup.day;
-                break;
-            }
+        for (const QFileInfo& file :
+             QDir(folder).entryInfoList({QStringLiteral("*.notamed")}, QDir::Files)) {
+            const QDate day =
+                QDate::fromString(matchDaily(file.fileName()).captured(1), Qt::ISODate);
+            backups.push_back({.day = day.isValid() ? day : file.lastModified().date(),
+                               .modified = file.lastModified(),
+                               .path = file.filePath()});
         }
     }
-    return latest;
+    std::ranges::sort(backups, [](const Backup& a, const Backup& b) {
+        return std::tie(a.day, a.modified) > std::tie(b.day, b.modified);
+    });
+    std::vector<KeyLock> locks;
+    for (const Backup& backup : backups) {
+        const std::optional<KeyLock> lock = backupLock(backup.path);
+        if (lock && std::ranges::find(locks, lock->keyId(), &KeyLock::keyId) == locks.end()) {
+            locks.push_back(*lock);
+        }
+    }
+    return locks;
 }
 
 BackupInfo inspectBackup(const QString& filePath, const std::optional<EncryptionKey>& key)
@@ -443,7 +527,7 @@ BackupInfo inspectBackup(const QString& filePath, const std::optional<Encryption
     }
     try {
         const int newest = Migrator::loadFromDirectory().back().version;
-        if (QFile file(filePath); file.open(QIODevice::ReadOnly) && readLock(file)) {
+        if (lockOf(filePath)) {
             // SQLite cannot read it inside the backup: from a copy, encrypted as well.
             const QTemporaryDir dir;
             const QString copy = dir.filePath(QStringLiteral("backup.sqlite"));
@@ -465,36 +549,52 @@ void restoreBackup(Database& db, const QString& backupFile, const QString& image
         throw BackupError(BackupError::Reason::NotABackup, "No such file");
     }
     // The backup itself is never changed: the work is done on a copy, removed in any case.
-    const QString work = QDir(workDir).filePath(QStringLiteral("restore.part"));
-    const auto removeWork = [&work] {
-        QFile::remove(work);
-        QFile::remove(work + QStringLiteral("-journal"));
-    };
-    removeWork();
+    removeInterruptedRestore(workDir);
     try {
-        restoreThrough(db, backupFile, imagesDir, work, key);
+        restoreThrough(db, backupFile, imagesDir, restoreFile(workDir), key);
     } catch (...) {
-        removeWork();
+        removeInterruptedRestore(workDir);
         throw;
     }
-    removeWork();
+    removeInterruptedRestore(workDir);
 }
 
-QStringList plainBackups(const QString& folder)
+void removeInterruptedRestore(const QString& workDir)
 {
-    QStringList backups;
-    for (const QFileInfo& file :
-         QDir(folder).entryInfoList({QStringLiteral("*.notamed")}, QDir::Files)) {
-        if (file.size() == 0 || isEncryptedFile(file.filePath())) {
+    const QString work = restoreFile(workDir);
+    QFile::remove(work);
+    QFile::remove(work + QStringLiteral("-journal"));
+}
+
+PlainBackups plainBackups(Database& db, const QString& folder)
+{
+    PlainBackups backups;
+    SQLite::Statement known(db.connection(), "SELECT 1 FROM patient WHERE id = ?");
+    for (const QFileInfo& file : QDir(folder).entryInfoList(
+             {QStringLiteral("*.notamed"), QStringLiteral("*.notamed.old")}, QDir::Files)) {
+        const QString path = file.filePath();
+        if (file.size() == 0 || isEncryptedFile(path)) {
             continue; // encrypted, or not a database
         }
         try {
-            SQLite::Database db(file.filePath().toStdString(), SQLite::OPEN_READONLY);
-            if (isNotaMedBackup(db)) {
-                backups << file.filePath();
+            SQLite::Database backup(path.toStdString(), SQLite::OPEN_READONLY);
+            if (!isNotaMedBackup(backup)) {
+                continue;
             }
-        } catch (const SQLite::Exception&) { // cannot be opened: not one to encrypt
-            continue;
+            bool patients = false;
+            bool own = false;
+            if (backup.tableExists("patient")) {
+                SQLite::Statement ids(backup, "SELECT id FROM patient");
+                while (!own && ids.executeStep()) {
+                    patients = true;
+                    known.bind(1, ids.getColumn(0).getString());
+                    own = known.executeStep();
+                    known.reset();
+                }
+            }
+            (own || !patients ? backups.own : backups.foreign) << path;
+        } catch (const SQLite::Exception&) {
+            backups.own << path; // damaged: said when it cannot be encrypted
         }
     }
     return backups;
@@ -502,22 +602,35 @@ QStringList plainBackups(const QString& folder)
 
 void encryptBackup(const QString& filePath, const Encryption& encryption)
 {
-    if (backupLock(filePath)) {
+    const QString old = QStringLiteral(".old");
+    if (filePath.endsWith(old) && !QFile::exists(filePath)) {
+        return; // gone when the backup it was set aside for was encrypted
+    }
+    if (lockOf(filePath)) {
         return;
     }
-    (void)inspectBackup(filePath); // refused as it would be for a restore
     const QString part = filePath + QStringLiteral(".part");
     QFile::remove(part);
     try {
         const QTemporaryDir staging;
         const QString copy = staging.filePath(QStringLiteral("backup.sqlite"));
-        extract(filePath, copy, {});
-        changeFileKey(copy, {}, encryption.key);
+        encryptPlain(filePath, copy, encryption.key);
         writeEncrypted(part, encryption.lock, copy);
         replaceWith(part, filePath);
+    } catch (const BackupError&) {
+        QFile::remove(part);
+        throw;
     } catch (const std::exception& e) {
         QFile::remove(part);
         throw BackupError(BackupError::Reason::CannotWrite, e.what());
+    }
+    // The readable one, set aside meanwhile: another program (an antivirus) may still hold it.
+    for (int tries = 0; QFile::exists(filePath + old); ++tries) {
+        if (tries == 5) {
+            throw BackupError(BackupError::Reason::CannotWrite, "A readable copy is left");
+        }
+        QThread::msleep(200);
+        QFile::remove(filePath + old);
     }
 }
 

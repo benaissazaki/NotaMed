@@ -61,9 +61,6 @@ ApplicationWindow {
         anchors.margins: Theme.spacing.xxl
         spacing: Theme.spacing.lg
 
-        Keys.onReturnPressed: window.submit()
-        Keys.onEnterPressed: window.submit()
-
         Text {
             Layout.fillWidth: true
             text: window.step === "password" ? qsTr("Your data is protected")
@@ -95,6 +92,7 @@ ApplicationWindow {
                 objectName: "password"
                 error: window.unlocker.error.length > 0
                 onTextEdited: window.unlocker.clearError()
+                onAccepted: window.submit()
             }
         }
 
@@ -111,6 +109,7 @@ ApplicationWindow {
                 placeholderText: "XXXX-XXXX-XXXX-XXXX-XXXX-XXXX"
                 error: window.unlocker.error.length > 0
                 onTextEdited: window.unlocker.clearError()
+                onAccepted: window.submit()
             }
         }
 
@@ -123,6 +122,7 @@ ApplicationWindow {
                 id: newPassword
                 objectName: "newPassword"
                 onTextEdited: window.unlocker.clearError()
+                onAccepted: window.submit()
             }
         }
 
@@ -137,6 +137,7 @@ ApplicationWindow {
                 objectName: "repeated"
                 error: window.unlocker.error.length > 0
                 onTextEdited: window.unlocker.clearError()
+                onAccepted: window.submit()
             }
         }
 
@@ -144,6 +145,8 @@ ApplicationWindow {
             visible: window.step !== "newPassword"
             text: window.step === "password" ? qsTr("I forgot my password")
                                              : qsTr("Back to the password")
+            Keys.onReturnPressed: clicked()
+            Keys.onEnterPressed: clicked()
             onClicked: window.showStep(window.step === "password" ? "code" : "password")
         }
 
@@ -163,6 +166,8 @@ ApplicationWindow {
             Button {
                 text: window.step === "code" ? qsTr("Continue") : qsTr("Open NotaMed")
                 highlighted: true
+                Keys.onReturnPressed: clicked()
+                Keys.onEnterPressed: clicked()
                 onClicked: window.submit()
             }
         }

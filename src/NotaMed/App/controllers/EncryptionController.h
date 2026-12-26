@@ -31,6 +31,8 @@ class EncryptionController : public QObject
     Q_PROPERTY(QString error READ error NOTIFY errorChanged FINAL)
     // Backups that anyone can still read, while encryption is on.
     Q_PROPERTY(int plainBackups READ plainBackups NOTIFY plainBackupsChanged FINAL)
+    // Others, with none of the patients of the data (another computer's): left as they are.
+    Q_PROPERTY(int foreignBackups READ foreignBackups NOTIFY plainBackupsChanged FINAL)
     Q_PROPERTY(bool encryptingBackups READ encryptingBackups NOTIFY plainBackupsChanged FINAL)
     // How many could not be encrypted the last time.
     Q_PROPERTY(int failedBackups READ failedBackups NOTIFY plainBackupsChanged FINAL)
@@ -38,11 +40,18 @@ class EncryptionController : public QObject
 public:
     explicit EncryptionController(QObject* parent = nullptr);
 
+    // Whether the data was encrypted when it was last open, kept in the settings: tells a damaged
+    // plain database from an encrypted one whose key file is lost.
+    static void remember(bool encrypted);
+    // False when it was never open on this computer.
+    [[nodiscard]] static bool knownToBeOff();
+
     [[nodiscard]] bool enabled() const;
     [[nodiscard]] static int minimumLength();
     [[nodiscard]] QString recoveryCode() const { return m_recoveryCode; }
     [[nodiscard]] QString error() const { return m_error; }
     [[nodiscard]] int plainBackups() const { return static_cast<int>(m_plainBackups.size()); }
+    [[nodiscard]] int foreignBackups() const { return m_foreignBackups; }
     [[nodiscard]] bool encryptingBackups() const { return m_encryptingBackups; }
     [[nodiscard]] int failedBackups() const { return m_failedBackups; }
 
@@ -64,7 +73,8 @@ public:
     // Encrypts the backups counted by `plainBackups`, one at a time so that the window stays
     // alive. Those left when the settings are closed are counted again the next time.
     Q_INVOKABLE void encryptBackups();
-    // Counts them again, in the chosen folder and the one on this computer.
+    // Counts them again: in the chosen folder and the one on this computer, and the copy of the
+    // database that notamed_import made.
     Q_INVOKABLE void findPlainBackups();
     Q_INVOKABLE void clearError() { setError({}); }
 
@@ -86,6 +96,7 @@ private:
     QStringList m_plainBackups;
     QStringList m_queue;
     bool m_encryptingBackups = false;
+    int m_foreignBackups = 0;
     int m_failedBackups = 0;
 };
 

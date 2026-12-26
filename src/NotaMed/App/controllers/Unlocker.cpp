@@ -7,42 +7,60 @@
 namespace notamed::app {
 
 Unlocker::Unlocker(data::KeyLock lock, QString keyFile, QObject* parent)
+    : Unlocker(std::vector{std::move(lock)}, {}, std::move(keyFile), parent)
+{
+}
+
+Unlocker::Unlocker(std::vector<data::KeyLock> locks, Check check, QString keyFile, QObject* parent)
     : QObject(parent)
-    , m_lock(std::move(lock))
+    , m_locks(std::move(locks))
+    , m_check(std::move(check))
     , m_keyFile(std::move(keyFile))
 {
 }
 
+std::optional<data::Encryption> Unlocker::find(
+    const std::function<std::optional<data::EncryptionKey>(const data::KeyLock&)>& open) const
+{
+    for (const data::KeyLock& lock : m_locks) {
+        const auto key = open(lock);
+        if (key && (!m_check || m_check(*key))) {
+            return data::Encryption{*key, lock};
+        }
+    }
+    return std::nullopt;
+}
+
 bool Unlocker::unlock(const QString& password)
 {
-    const auto key = m_lock.unlock(password);
-    if (!key) {
+    auto found = find([&password](const data::KeyLock& lock) { return lock.unlock(password); });
+    if (!found) {
         setError(tr("This is not the password. Check the Caps Lock key and the keyboard."));
         return false;
     }
     setError({});
-    m_encryption = data::Encryption{*key, m_lock};
+    m_encryption = std::move(found);
     emit unlocked();
     return true;
 }
 
 bool Unlocker::checkCode(const QString& code)
 {
-    m_key = m_lock.unlockWithCode(code);
-    setError(m_key ? QString() : tr("This is not the recovery code. Check each character."));
-    return m_key.has_value();
+    m_found = find([&code](const data::KeyLock& lock) { return lock.unlockWithCode(code); });
+    setError(m_found ? QString() : tr("This is not the recovery code. Check each character."));
+    return m_found.has_value();
 }
 
 bool Unlocker::choosePassword(const QString& password, const QString& repeated)
 {
-    if (!m_key) {
+    if (!m_found) {
         return false;
     }
     if (const QString problem = PasswordRules::problem(password, repeated); !problem.isEmpty()) {
         setError(problem);
         return false;
     }
-    data::KeyLock lock = m_lock.withPassword(*m_key, password);
+    data::KeyLock lock = m_found->lock.withPassword(m_found->key, password);
     try {
         lock.save(m_keyFile);
     } catch (const data::EncryptionError& e) {
@@ -51,7 +69,7 @@ bool Unlocker::choosePassword(const QString& password, const QString& repeated)
         return false;
     }
     setError({});
-    m_encryption = data::Encryption{*m_key, std::move(lock)};
+    m_encryption = data::Encryption{m_found->key, std::move(lock)};
     emit unlocked();
     return true;
 }

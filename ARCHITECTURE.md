@@ -105,7 +105,7 @@ Dependencies only point left.
   and in each backup (Argon2id and XChaCha20-Poly1305, from Monocypher). SQLite cannot copy
   between a plain and an encrypted database: a copy changes key first (`changeFileKey()`).
   `main.cpp` asks for the password (`Unlocker`, `UnlockWindow`) before there is a database; a
-  lost key file is found again in the backups. Restoring a backup never turns encryption on or
+  lost key file is found again in the backups (`backupLocks()`). Restoring a backup never turns encryption on or
   off. Nothing about a patient may be written in clear anywhere, temporary files included.
 - `tests/data/v1.4.0` holds files written by that release: later versions must take them over.
 - User files (attachments, images) are copied into a `FileStore` next to the database,

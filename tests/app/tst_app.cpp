@@ -541,6 +541,14 @@ private slots:
         QVERIFY(m_env->db->encryption()->lock.unlock(QStringLiteral("secret03")));
         screenshot(QStringLiteral("fr-24-security-changed"));
 
+        // Enter on « Annuler » cancels, whatever was typed.
+        clickButton(QStringLiteral("Retirer la protection…"));
+        type("secret03");
+        QTest::keyClick(window(), Qt::Key_Tab);
+        QTest::keyClick(window(), Qt::Key_Return);
+        QTest::qWait(400);
+        QVERIFY(encryption->enabled());
+
         clickButton(QStringLiteral("Retirer la protection…"));
         type("secret03");
         screenshot(QStringLiteral("fr-24-security-remove"));
@@ -620,7 +628,10 @@ private slots:
         // Forgotten: the code, then a new password.
         notamed::app::Unlocker withCode(created.lock, keyFile);
         open(withCode);
-        clickButton(QStringLiteral("J’ai oublié mon mot de passe"));
+        QTest::keyClick(window(), Qt::Key_Tab); // « J’ai oublié mon mot de passe »
+        QTest::keyClick(window(), Qt::Key_Return);
+        QTest::qWait(200);
+        QVERIFY(withCode.error().isEmpty()); // not taken for the password
         type("0000");
         QTest::keyClick(window(), Qt::Key_Return);
         QTest::qWait(200);

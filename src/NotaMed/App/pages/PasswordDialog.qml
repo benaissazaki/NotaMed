@@ -66,13 +66,12 @@ ModalPopup {
         PasswordField {
             id: field
             onTextEdited: row.typed()
+            onAccepted: dialog.submit()
         }
     }
 
     contentItem: ColumnLayout {
         spacing: Theme.spacing.lg
-        Keys.onReturnPressed: dialog.submit()
-        Keys.onEnterPressed: dialog.submit()
 
         Text {
             Layout.fillWidth: true
@@ -118,11 +117,15 @@ ModalPopup {
             Item { Layout.fillWidth: true }
             Button {
                 text: qsTr("Cancel")
+                Keys.onReturnPressed: clicked()
+                Keys.onEnterPressed: clicked()
                 onClicked: dialog.close()
             }
             Button {
                 text: dialog.confirmText
                 highlighted: true
+                Keys.onReturnPressed: clicked()
+                Keys.onEnterPressed: clicked()
                 onClicked: dialog.submit()
             }
         }

@@ -11,6 +11,8 @@
 #include <optional>
 #include <string>
 
+class QFile;
+
 namespace notamed::data {
 
 // Encryption is optional. When it is on, the database and its backups are encrypted with a
@@ -74,6 +76,8 @@ public:
     // The same lock and recovery code, with another password. `key` must be the one locked.
     [[nodiscard]] KeyLock withPassword(const EncryptionKey& key, const QString& password) const;
 
+    // Of the key locked: see EncryptionKey::id().
+    [[nodiscard]] const QByteArray& keyId() const { return m_keyId; }
     // Whether this is the lock of `key`.
     [[nodiscard]] bool isFor(const EncryptionKey& key) const { return key.id() == m_keyId; }
 
@@ -132,6 +136,17 @@ struct Encryption
 
 // Copies the whole of `from` over `to`. SQLite refuses it between plain and encrypted.
 void copyDatabase(SQLite::Database& to, SQLite::Database& from);
+
+// Writes a copy of the plain database `from`, encrypted with `key`, to `filePath`, which must not
+// exist, and is on the disk for good after. Nothing is written in clear on the way. `from` must
+// accept URIs (SQLite::OPEN_URI).
+void encryptInto(SQLite::Database& from, const QString& filePath, const EncryptionKey& key);
+
+// Waits until what was written to `file` is on the disk for good. False when it fails.
+[[nodiscard]] bool syncToDisk(QFile& file);
+
+// Whether `key` opens the encrypted database in `filePath`, which a wrong one leaves as it is.
+[[nodiscard]] bool opens(const EncryptionKey& key, const QString& filePath);
 
 // Encrypts, decrypts or changes the key of the SQLite file, which nothing else may be using,
 // then reads it through. Do it to a copy: a failure may leave the file unusable.

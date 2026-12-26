@@ -20,7 +20,7 @@ namespace {
 // Not a constant: SQLiteCpp sets its flags at startup, maybe after this file.
 int openFlags()
 {
-    return SQLite::OPEN_READWRITE | SQLite::OPEN_CREATE;
+    return SQLite::OPEN_READWRITE | SQLite::OPEN_CREATE | SQLite::OPEN_URI;
 }
 
 // How many rows each table has.
@@ -41,6 +41,7 @@ Database::Database(const QString& filePath)
     : m_filePath(filePath)
     , m_db(openFile(filePath, openFlags(), {}))
 {
+    removeConversion();
     configure();
 }
 
@@ -49,12 +50,20 @@ Database::Database(const QString& filePath, Encryption encryption)
     , m_encryption(std::move(encryption))
     , m_db(openFile(filePath, openFlags(), key()))
 {
+    removeConversion();
     configure();
 }
 
 std::optional<EncryptionKey> Database::key() const
 {
     return m_encryption ? std::optional(m_encryption->key) : std::nullopt;
+}
+
+void Database::removeConversion() const
+{
+    for (const char* suffix : {"", "-journal", "-wal", "-shm"}) {
+        QFile::remove(m_filePath + QStringLiteral(".convert") + QLatin1StringView(suffix));
+    }
 }
 
 void Database::configure()
@@ -153,15 +162,14 @@ void Database::convert(const std::optional<EncryptionKey>& newKey)
         throw EncryptionError("The database is not a file");
     }
     const QString copyPath = m_filePath + QStringLiteral(".convert");
-    const auto removeCopy = [&copyPath] {
-        for (const char* suffix : {"", "-journal", "-wal", "-shm"}) {
-            QFile::remove(copyPath + QLatin1StringView(suffix));
-        }
-    };
-    removeCopy(); // left by a computer that stopped half way
+    removeConversion();
     try {
-        backupTo(copyPath);
-        changeFileKey(copyPath, key(), newKey);
+        if (newKey && !m_encryption) {
+            encryptInto(m_db, copyPath, *newKey);
+        } else {
+            backupTo(copyPath);
+            changeFileKey(copyPath, key(), newKey);
+        }
         {
             SQLite::Database copy = openFile(copyPath, SQLite::OPEN_READONLY, newKey);
             if (rowCounts(copy) != rowCounts(m_db)) {
@@ -187,10 +195,10 @@ void Database::convert(const std::optional<EncryptionKey>& newKey)
         }
         reopen(current);
     } catch (const EncryptionError&) {
-        removeCopy();
+        removeConversion();
         throw;
     } catch (const std::exception& e) {
-        removeCopy();
+        removeConversion();
         throw EncryptionError(e.what());
     }
 }

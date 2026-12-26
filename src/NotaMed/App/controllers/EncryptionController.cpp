@@ -7,7 +7,9 @@
 #include "data/Database.h"
 #include "print/RecoverySheet.h"
 
+#include <QFile>
 #include <QPrinter>
+#include <QSettings>
 #include <QTimer>
 
 #include <utility>
@@ -15,6 +17,10 @@
 namespace notamed::app {
 
 namespace {
+
+constexpr QLatin1StringView kEncryptedKey("data/encrypted");
+// What notamed_import adds to the name of the database, for its safety copy.
+constexpr QLatin1StringView kBeforeImport(".before-import");
 
 data::Database& database()
 {
@@ -27,6 +33,16 @@ EncryptionController::EncryptionController(QObject* parent)
     : QObject(parent)
 {
     findPlainBackups();
+}
+
+void EncryptionController::remember(bool encrypted)
+{
+    QSettings().setValue(kEncryptedKey, encrypted);
+}
+
+bool EncryptionController::knownToBeOff()
+{
+    return !QSettings().value(kEncryptedKey, true).toBool();
 }
 
 bool EncryptionController::enabled() const
@@ -99,6 +115,7 @@ bool EncryptionController::turnOn()
         return false;
     }
     qInfo("Encryption turned on");
+    remember(true);
     forget();
     emit enabledChanged();
     AppServices::instance()->backups()->backUpNow();
@@ -138,6 +155,7 @@ bool EncryptionController::turnOff(const QString& password)
         return false;
     }
     qInfo("Encryption turned off");
+    remember(false);
     setError({});
     emit enabledChanged();
     AppServices::instance()->backups()->backUpNow();
@@ -170,12 +188,19 @@ bool EncryptionController::changePassword(const QString& current, const QString&
 void EncryptionController::findPlainBackups()
 {
     m_plainBackups.clear();
+    m_foreignBackups = 0;
     if (enabled()) {
         const BackupManager* backups = AppServices::instance()->backups();
         QStringList folders{BackupSettings().folder(), backups->fallbackFolder()};
         folders.removeDuplicates();
         for (const QString& folder : std::as_const(folders)) {
-            m_plainBackups << data::plainBackups(folder);
+            const data::PlainBackups found = data::plainBackups(database(), folder);
+            m_plainBackups << found.own;
+            m_foreignBackups += static_cast<int>(found.foreign.size());
+        }
+        const QString beforeImport = database().filePath() + kBeforeImport;
+        if (QFile::exists(beforeImport) && !data::Database::isEncrypted(beforeImport)) {
+            m_plainBackups << beforeImport;
         }
     }
     emit plainBackupsChanged();
@@ -202,9 +227,13 @@ void EncryptionController::encryptNextBackup()
     }
     const QString file = m_queue.takeFirst();
     try {
-        data::encryptBackup(file, *database().encryption());
+        if (file.endsWith(kBeforeImport)) { // a database, not a backup
+            data::Database(file).encrypt(*database().encryption());
+        } else {
+            data::encryptBackup(file, *database().encryption());
+        }
         m_plainBackups.removeOne(file);
-    } catch (const data::BackupError& e) {
+    } catch (const std::exception& e) {
         qWarning("Cannot encrypt an earlier backup: %s", e.what());
         ++m_failedBackups;
     }

@@ -134,6 +134,9 @@ int main(int argc, char* argv[])
                 return 2;
             }
             open(dbPath)->backupTo(safety);
+            if (encryption) { // the key file of the database may change, or go
+                encryption->lock.save(data::Database::keyFilePath(safety));
+            }
             out << "Saved " << safety << "\n";
         }
 

@@ -44,6 +44,7 @@ public:
     // Whether the database in `filePath` needs a key: unlock the lock in its keyFilePath() first.
     [[nodiscard]] static bool isEncrypted(const QString& filePath);
     [[nodiscard]] static QString keyFilePath(const QString& filePath);
+    [[nodiscard]] QString filePath() const { return m_filePath; }
 
     [[nodiscard]] const std::optional<Encryption>& encryption() const { return m_encryption; }
     // Turn encryption on, or off, for a database that is a file. The work is done on a copy, which
@@ -73,6 +74,8 @@ public:
 
 private:
     [[nodiscard]] std::optional<EncryptionKey> key() const;
+    // Removes the copy that a computer stopped while converting left: it may be in clear.
+    void removeConversion() const;
     // Sets up the connection for the application.
     void configure();
     // Opens the file again after it was closed to be replaced. Ends the program if it cannot.

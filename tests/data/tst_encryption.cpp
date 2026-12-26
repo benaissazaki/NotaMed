@@ -434,8 +434,17 @@ private slots:
         data::keepFullerBackup(*m_db, today);
         QVERIFY(!QFile::exists(today));
         const QStringList kept = QDir(folder).entryList(QDir::Files);
-        QCOMPARE(kept.size(), 1);
+        QCOMPARE(kept, QStringList{QStringLiteral("Sauvegarde 2026-12-26 %1.notamed")
+                                       .arg(QString::fromLatin1(m_key.id().toHex().first(8)))});
         QCOMPARE(contentOf(QDir(folder).filePath(kept.first())), bytes);
+
+        // A later one of the same day takes its place.
+        addPatient(*other, QStringLiteral("Autre"));
+        data::writeBackup(*other, m_images, today, kNow);
+        const QByteArray later = contentOf(today);
+        data::keepFullerBackup(*m_db, today);
+        QCOMPARE(QDir(folder).entryList(QDir::Files), kept);
+        QCOMPARE(contentOf(QDir(folder).filePath(kept.first())), later);
 
         // Its own is replaced, as before.
         m_db->encrypt(encryption());
@@ -444,27 +453,142 @@ private slots:
         QVERIFY(QFile::exists(today));
     }
 
+    // Those of the other computer go as this one's do; those kept on purpose stay.
+    void prunesTheBackupsOfAnotherComputer()
+    {
+        const QDir folder(path("prune"));
+        QVERIFY(QDir().mkpath(folder.path()));
+        for (int i = 0; i < 40; ++i) {
+            const QString day = kNow.date().addDays(-i).toString(Qt::ISODate);
+            write(folder.filePath(QStringLiteral("Sauvegarde %1.notamed").arg(day)), "x");
+            write(folder.filePath(QStringLiteral("Sauvegarde %1 1a2b3c4d.notamed").arg(day)), "x");
+            write(folder.filePath(QStringLiteral("Sauvegarde %1 09-12.notamed").arg(day)), "x");
+        }
+        data::pruneBackups(folder.path(), kNow.date(), {.daily = 7, .months = 0});
+        const auto count = [&folder](const char* name) {
+            return folder.entryList({QString::fromLatin1(name)}, QDir::Files).size();
+        };
+        QCOMPARE(count("Sauvegarde 20[0-9][0-9]-[0-9][0-9]-[0-9][0-9].notamed"), 7);
+        QCOMPARE(count("* 1a2b3c4d.notamed"), 7);
+        QCOMPARE(count("* 09-12.notamed"), 40);
+    }
+
+    // What a computer that stopped half way left, maybe in clear, goes.
+    void removesInterruptedWork()
+    {
+        const QString convert = m_file + QStringLiteral(".convert");
+        write(convert, "Benali");
+        m_db = nullptr;
+        m_db = std::make_unique<data::Database>(m_file);
+        QVERIFY(!QFile::exists(convert));
+
+        const QDir work(path("work"));
+        QVERIFY(QDir().mkpath(work.path()));
+        write(work.filePath(QStringLiteral("restore.part")), "Benali");
+        data::removeInterruptedRestore(work.path());
+        QVERIFY(!work.exists(QStringLiteral("restore.part")));
+
+        const QString part = work.filePath(QStringLiteral("Sauvegarde 2026-12-20.notamed.part"));
+        write(part, "Benali");
+        const QDate written = QFileInfo(part).lastModified().date();
+        data::pruneBackups(work.path(), written);
+        QVERIFY(QFile::exists(part)); // maybe being written
+        data::pruneBackups(work.path(), written.addDays(1));
+        QVERIFY(!QFile::exists(part));
+    }
+
+    void tellsItsOwnPlainBackupsFromOthers()
+    {
+        const QDir folder(path("mixed"));
+        const QString own = folder.filePath(QStringLiteral("own.notamed"));
+        const QString old = own + QStringLiteral(".old"); // could not be removed
+        const QString lone = folder.filePath(QStringLiteral("lone.notamed.old"));
+        const QString foreign = folder.filePath(QStringLiteral("foreign.notamed"));
+        data::writeBackup(*m_db, m_images, own, kNow);
+        QVERIFY(QFile::copy(own, old));
+        QVERIFY(QFile::copy(own, lone));
+        auto other = newDatabase(path("other.sqlite"));
+        addPatient(*other, QStringLiteral("Autre"));
+        data::writeBackup(*other, m_images, foreign, kNow);
+
+        m_db->encrypt(encryption());
+        const data::PlainBackups found = data::plainBackups(*m_db, folder.path());
+        QStringList files = found.own;
+        files.sort();
+        QCOMPARE(files, (QStringList{lone, own, old}));
+        QCOMPARE(found.foreign, QStringList{foreign});
+        for (const QString& file : std::as_const(files)) {
+            data::encryptBackup(file, encryption());
+        }
+        QVERIFY(data::plainBackups(*m_db, folder.path()).own.isEmpty());
+        QVERIFY(data::backupLock(own));
+        QVERIFY(data::backupLock(lone));
+        QVERIFY(!QFile::exists(old));
+    }
+
+    // Signs that mean something in a URI or in SQL, and accents.
+    void encryptsWhateverTheFolder()
+    {
+        const QDir folder(path("L'été 100% #1 & co+"));
+        QVERIFY(QDir().mkpath(folder.path()));
+        const QString file = folder.filePath(QStringLiteral("données.sqlite"));
+        auto db = newDatabase(file);
+        addPatient(*db, QStringLiteral("Benali"));
+        db->encrypt(encryption());
+        QVERIFY(data::Database::isEncrypted(file));
+        QCOMPARE(names(*db), QStringList{"Benali"});
+        QVERIFY(folder.entryList({QStringLiteral("*.convert*")}, QDir::Files).isEmpty());
+    }
+
     // The key file is lost: the newest encrypted backup has the same lock.
     void findsTheLockInTheBackups()
     {
         const QString stick = path("stick");
         const QString computer = path("computer");
-        QVERIFY(!data::latestLock({stick, computer}));
+        QVERIFY(data::backupLocks({stick, computer}).empty());
         data::writeBackup(*m_db, m_images, data::dailyBackupPath(stick, kNow.date()), kNow);
-        QVERIFY(!data::latestLock({stick, computer})); // plain
+        QVERIFY(data::backupLocks({stick, computer}).empty()); // plain
         m_db->encrypt(encryption());
         data::writeBackup(*m_db, m_images, data::dailyBackupPath(stick, kNow.date().addDays(-3)),
                           kNow);
-        QVERIFY(data::latestLock({stick, computer}) == m_created->lock);
+        QVERIFY(data::backupLocks({stick, computer}) == std::vector{m_created->lock});
         m_db->changePassword(QStringLiteral("nouveau"));
         data::writeBackup(*m_db, m_images, data::dailyBackupPath(computer, kNow.date().addDays(-1)),
                           kNow);
         for (const QStringList& folders :
              {QStringList{stick, computer}, QStringList{computer, stick}}) {
-            const auto lock = data::latestLock(folders);
-            QVERIFY(lock);
-            QVERIFY(lock->unlock(QStringLiteral("nouveau")) == m_key);
+            const auto locks = data::backupLocks(folders);
+            QCOMPARE(locks.size(), std::size_t(1)); // the latest one of this key
+            QVERIFY(locks.front().unlock(QStringLiteral("nouveau")) == m_key);
         }
+
+        // Another computer's, made later: both are found.
+        auto other = newDatabase(path("other.sqlite"));
+        const data::EncryptionKey key = data::EncryptionKey::generate();
+        other->encrypt({key, data::KeyLock::create(key, QStringLiteral("autre")).lock});
+        data::writeBackup(*other, m_images, data::dailyBackupPath(stick, kNow.date()), kNow);
+        const auto locks = data::backupLocks({stick, computer});
+        QCOMPARE(locks.size(), std::size_t(2));
+        QVERIFY(locks.front().isFor(key));
+        QVERIFY(locks.back().isFor(m_key));
+    }
+
+    // Trying a wrong key on a database whose last changes are still in its -wal (the computer
+    // stopped) loses nothing.
+    void tellsTheRightKey()
+    {
+        m_db->encrypt(encryption());
+        addPatient(*m_db, QStringLiteral("Zerrouki"));
+        const QString copy = path("stopped.sqlite");
+        QVERIFY(QFile(m_file + QStringLiteral("-wal")).size() > 0);
+        QVERIFY(QFile::copy(m_file, copy));
+        QVERIFY(QFile::copy(m_file + QStringLiteral("-wal"), copy + QStringLiteral("-wal")));
+        const QByteArray bytes = contentOf(copy);
+        QVERIFY(!data::opens(data::EncryptionKey::generate(), copy));
+        QCOMPARE(contentOf(copy), bytes);
+        QVERIFY(data::opens(m_key, copy));
+        data::Database db(copy, encryption());
+        QCOMPARE(names(db), (QStringList{"Benali", "Zerrouki"}));
     }
 
     // --- An existing setup
