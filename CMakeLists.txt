@@ -3,7 +3,7 @@ cmake_minimum_required(VERSION 3.25)
 project(NotaMed
     VERSION 1.5.0
     DESCRIPTION "NotaMed"
-    LANGUAGES CXX
+    LANGUAGES C CXX
 )
 
 set(CMAKE_CXX_STANDARD 20)

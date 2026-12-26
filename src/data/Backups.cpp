@@ -6,6 +6,8 @@
 #include <QDir>
 #include <QFile>
 #include <QFileInfo>
+#include <QTemporaryDir>
+#include <QtEndian>
 
 #include <SQLiteCpp/Database.h>
 #include <SQLiteCpp/Statement.h>
@@ -21,12 +23,107 @@ namespace {
 
 constexpr auto kApplication = "notamed";
 
+std::optional<EncryptionKey> keyOf(const Database& db)
+{
+    return db.encryption() ? std::optional(db.encryption()->key) : std::nullopt;
+}
+
+// --- Encrypted backups: kMagic, the length of the lock (4 bytes, big endian), the lock, then
+// the SQLite file, encrypted.
+
+constexpr QByteArrayView kMagic("NotaMed encrypted backup 1\n");
+constexpr quint32 kMaxLockSize = 64 * 1024;
+constexpr qint64 kChunk = 1024 * 1024;
+
+// Reads the lock at the start of `file`, which is left where the SQLite file starts. Nothing when
+// it is not an encrypted backup. Throws BackupError when it is a damaged one.
+std::optional<KeyLock> readLock(QFile& file)
+{
+    if (file.read(kMagic.size()) != kMagic) {
+        return std::nullopt;
+    }
+    const QByteArray length = file.read(sizeof(quint32));
+    const quint32 size =
+        length.size() == sizeof(quint32) ? qFromBigEndian<quint32>(length.constData()) : 0;
+    std::optional<KeyLock> lock;
+    if (size > 0 && size <= kMaxLockSize) {
+        lock = KeyLock::fromJson(file.read(size));
+    }
+    if (!lock) {
+        throw BackupError(BackupError::Reason::Damaged, "The lock of the backup is damaged");
+    }
+    return lock;
+}
+
+// Copies the rest of `from` to `to`. False when either fails.
+bool copyRest(QFile& from, QFile& to)
+{
+    while (!from.atEnd()) {
+        const QByteArray chunk = from.read(kChunk);
+        if (chunk.isEmpty() || to.write(chunk) != chunk.size()) {
+            return false;
+        }
+    }
+    return to.flush() && from.error() == QFile::NoError;
+}
+
+// Writes the encrypted backup `path` from the encrypted SQLite file `database`, and reads it back.
+void writeEncrypted(const QString& path, const KeyLock& lock, const QString& database)
+{
+    QFile source(database);
+    QFile file(path);
+    const QByteArray json = lock.toJson();
+    QByteArray length(sizeof(quint32), Qt::Uninitialized);
+    qToBigEndian(static_cast<quint32>(json.size()), length.data());
+    const QByteArray start = kMagic.toByteArray() + length + json;
+    if (!source.open(QIODevice::ReadOnly) || !file.open(QIODevice::WriteOnly) ||
+        file.write(start) != start.size() || !copyRest(source, file)) {
+        throw BackupError(BackupError::Reason::CannotWrite, "Cannot write the encrypted copy");
+    }
+    file.close();
+
+    // An unchecked backup is not a backup: read it back through.
+    source.seek(0);
+    bool same = file.open(QIODevice::ReadOnly) && readLock(file) == lock &&
+                file.size() - file.pos() == source.size();
+    while (same && !source.atEnd()) {
+        const QByteArray chunk = source.read(kChunk);
+        same = !chunk.isEmpty() && file.read(chunk.size()) == chunk;
+    }
+    if (!same) {
+        throw BackupError(BackupError::Reason::CannotWrite, "The copy is damaged");
+    }
+}
+
+// Copies the SQLite file in the backup `backupFile` to `path`. Returns the key it needs: `key` if
+// the backup is encrypted, else none. Throws BackupError, Locked when `key` is not the right one.
+std::optional<EncryptionKey> extract(const QString& backupFile, const QString& path,
+                                     const std::optional<EncryptionKey>& key)
+{
+    QFile source(backupFile);
+    if (!source.open(QIODevice::ReadOnly)) {
+        throw BackupError(BackupError::Reason::CannotWrite, "Cannot read the backup");
+    }
+    const std::optional<KeyLock> lock = readLock(source);
+    if (!lock) {
+        source.seek(0);
+    } else if (!key || !lock->isFor(*key)) {
+        throw BackupError(BackupError::Reason::Locked, "The backup needs its password");
+    }
+    QFile file(path);
+    if (!file.open(QIODevice::WriteOnly) || !copyRest(source, file)) {
+        throw BackupError(BackupError::Reason::CannotWrite, "Cannot copy the backup");
+    }
+    file.setPermissions(QFile::ReadOwner | QFile::WriteOwner);
+    return lock ? key : std::nullopt;
+}
+
 // Writes the backup into `path`: the database, then what marks it as a backup, then the
 // images. Checks the result. Throws on any failure.
 void writeCopy(Database& db, const QString& imagesDir, const QString& path, const QDateTime& now)
 {
     db.backupTo(path); // a consistent copy, while the database stays in use
-    SQLite::Database copy(path.toStdString(), SQLite::OPEN_READWRITE);
+    SQLite::Database copy = openFile(path, SQLite::OPEN_READWRITE, keyOf(db));
     copy.exec("PRAGMA journal_mode = DELETE"); // one file: no -wal beside it
 
     SQLite::Transaction transaction(copy);
@@ -99,10 +196,14 @@ bool isNotaMedBackup(SQLite::Database& db)
 }
 
 // Reads `db` as a backup that this version can restore, and returns what it holds.
+// `encrypted` when it was, and has been opened with its own key: then it is a backup for sure.
 // Throws BackupError: not a backup, damaged, or made by a newer version.
-BackupInfo check(SQLite::Database& db, int newestVersion)
+BackupInfo check(SQLite::Database& db, int newestVersion, bool encrypted)
 {
     if (!isNotaMedBackup(db)) {
+        if (encrypted) {
+            throw BackupError(BackupError::Reason::Damaged, "The backup is damaged");
+        }
         throw BackupError(BackupError::Reason::NotABackup, "Not a NotaMed backup");
     }
     try {
@@ -136,10 +237,10 @@ BackupInfo check(SQLite::Database& db, int newestVersion)
 }
 
 // Checks that `copy` is a NotaMed backup that can be restored, and brings it up to date.
-void prepare(SQLite::Database& copy)
+void prepare(SQLite::Database& copy, bool encrypted)
 {
     const std::vector<Migration> migrations = Migrator::loadFromDirectory();
-    (void)check(copy, migrations.back().version);
+    (void)check(copy, migrations.back().version, encrypted);
     try {
         copy.exec("PRAGMA foreign_keys = ON"); // as the application migrates
         Migrator(copy).migrate(migrations);
@@ -183,22 +284,26 @@ void unpack(SQLite::Database& copy, const QString& imagesDir)
 
 // restoreBackup(), through the working copy `work`.
 void restoreThrough(Database& db, const QString& backupFile, const QString& imagesDir,
-                    const QString& work)
+                    const QString& work, const std::optional<EncryptionKey>& key)
 {
-    if (!QDir().mkpath(QFileInfo(work).absolutePath()) || !QFile::copy(backupFile, work)) {
+    if (!QDir().mkpath(QFileInfo(work).absolutePath())) {
         throw BackupError(BackupError::Reason::CannotWrite, "Cannot copy the backup");
     }
-    QFile::setPermissions(work, QFile::ReadOwner | QFile::WriteOwner);
+    const std::optional<EncryptionKey> databaseKey = keyOf(db);
+    const std::optional<EncryptionKey> workKey = extract(backupFile, work, key ? key : databaseKey);
 
     try {
-        SQLite::Database copy(work.toStdString(), SQLite::OPEN_READWRITE);
-        prepare(copy);
+        SQLite::Database copy = openFile(work, SQLite::OPEN_READWRITE, workKey);
+        prepare(copy, workKey.has_value());
         unpack(copy, imagesDir);
     } catch (const SQLite::Exception& e) { // its images cannot be read
         throw BackupError(BackupError::Reason::Damaged, e.what());
     } // closed before it is loaded
 
     try {
+        if (workKey != databaseKey) { // SQLite only copies between two alike
+            changeFileKey(work, workKey, databaseKey);
+        }
         db.restoreFrom(work);
     } catch (const std::exception& e) {
         throw BackupError(BackupError::Reason::CannotWrite, e.what());
@@ -217,7 +322,15 @@ void writeBackup(Database& db, const QString& imagesDir, const QString& filePath
     const QString part = filePath + QStringLiteral(".part");
     QFile::remove(part);
     try {
-        writeCopy(db, imagesDir, part, now);
+        if (db.encryption()) {
+            // Made on this computer first: SQLite's own temporary files stay off the USB stick.
+            const QTemporaryDir staging;
+            const QString copy = staging.filePath(QStringLiteral("backup.sqlite"));
+            writeCopy(db, imagesDir, copy, now);
+            writeEncrypted(part, db.encryption()->lock, copy);
+        } else {
+            writeCopy(db, imagesDir, part, now);
+        }
         replaceWith(part, filePath);
     } catch (const std::exception& e) {
         QFile::remove(part);
@@ -234,12 +347,19 @@ QString dailyBackupPath(const QString& folder, const QDate& day)
 void keepFullerBackup(Database& db, const QString& filePath)
 {
     BackupInfo info;
+    bool locked = false;
     try {
-        info = inspectBackup(filePath);
-    } catch (const BackupError&) {
-        return; // none yet, or nothing that could be restored
+        info = inspectBackup(filePath, keyOf(db));
+    } catch (const BackupError& e) {
+        if (e.reason() != BackupError::Reason::Locked) {
+            return; // none yet, or nothing that could be restored
+        }
+        // Another computer's, on the same USB stick: what it holds cannot be known.
+        locked = true;
+        info.createdAt = QFileInfo(filePath).lastModified();
     }
-    if (info.patients <= db.connection().execAndGet("SELECT count(*) FROM patient").getInt()) {
+    if (!locked &&
+        info.patients <= db.connection().execAndGet("SELECT count(*) FROM patient").getInt()) {
         return;
     }
     const QString kept = QFileInfo(filePath).dir().filePath(
@@ -287,21 +407,40 @@ void pruneBackups(const QString& folder, const QDate& today, const Retention& re
     }
 }
 
-BackupInfo inspectBackup(const QString& filePath)
+std::optional<KeyLock> backupLock(const QString& filePath)
+{
+    QFile file(filePath);
+    try {
+        return file.open(QIODevice::ReadOnly) ? readLock(file) : std::nullopt;
+    } catch (const BackupError&) {
+        return std::nullopt; // damaged
+    }
+}
+
+BackupInfo inspectBackup(const QString& filePath, const std::optional<EncryptionKey>& key)
 {
     if (!QFileInfo(filePath).isFile()) {
         throw BackupError(BackupError::Reason::NotABackup, "No such file");
     }
     try {
+        const int newest = Migrator::loadFromDirectory().back().version;
+        if (QFile file(filePath); file.open(QIODevice::ReadOnly) && readLock(file)) {
+            // SQLite cannot read it inside the backup: from a copy, encrypted as well.
+            const QTemporaryDir dir;
+            const QString copy = dir.filePath(QStringLiteral("backup.sqlite"));
+            const std::optional<EncryptionKey> copyKey = extract(filePath, copy, key);
+            SQLite::Database db = openFile(copy, SQLite::OPEN_READONLY, copyKey);
+            return check(db, newest, true);
+        }
         SQLite::Database db(filePath.toStdString(), SQLite::OPEN_READONLY);
-        return check(db, Migrator::loadFromDirectory().back().version);
+        return check(db, newest, false);
     } catch (const SQLite::Exception& e) { // cannot even be opened
         throw BackupError(BackupError::Reason::NotABackup, e.what());
     }
 }
 
 void restoreBackup(Database& db, const QString& backupFile, const QString& imagesDir,
-                   const QString& workDir)
+                   const QString& workDir, const std::optional<EncryptionKey>& key)
 {
     if (!QFileInfo(backupFile).isFile()) {
         throw BackupError(BackupError::Reason::NotABackup, "No such file");
@@ -314,12 +453,33 @@ void restoreBackup(Database& db, const QString& backupFile, const QString& image
     };
     removeWork();
     try {
-        restoreThrough(db, backupFile, imagesDir, work);
+        restoreThrough(db, backupFile, imagesDir, work, key);
     } catch (...) {
         removeWork();
         throw;
     }
     removeWork();
+}
+
+void encryptBackup(const QString& filePath, const Encryption& encryption)
+{
+    if (backupLock(filePath)) {
+        return;
+    }
+    (void)inspectBackup(filePath); // refused as it would be for a restore
+    const QString part = filePath + QStringLiteral(".part");
+    QFile::remove(part);
+    try {
+        const QTemporaryDir staging;
+        const QString copy = staging.filePath(QStringLiteral("backup.sqlite"));
+        extract(filePath, copy, {});
+        changeFileKey(copy, {}, encryption.key);
+        writeEncrypted(part, encryption.lock, copy);
+        replaceWith(part, filePath);
+    } catch (const std::exception& e) {
+        QFile::remove(part);
+        throw BackupError(BackupError::Reason::CannotWrite, e.what());
+    }
 }
 
 } // namespace notamed::data

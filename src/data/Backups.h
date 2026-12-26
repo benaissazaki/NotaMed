@@ -1,11 +1,13 @@
 #pragma once
 
 #include "data/DataError.h"
+#include "data/Encryption.h"
 
 #include <QDate>
 #include <QDateTime>
 #include <QString>
 
+#include <optional>
 #include <vector>
 
 namespace notamed::data {
@@ -15,6 +17,10 @@ class Database;
 // A backup is one file: a copy of the database made while it is in use, with the user's
 // images (the logo) stored inside it, and a `backup_info` table that marks it as NotaMed's
 // and says when it was made. It holds everything, so it can be copied anywhere.
+//
+// The backup of an encrypted database is encrypted with the same key: a file of NotaMed's own,
+// with the locked key, then that copy. So the password or the recovery code is enough to read it
+// on another computer. Nothing is ever written in clear where it goes.
 
 class BackupError : public DataError
 {
@@ -25,6 +31,7 @@ public:
         NotABackup,
         Damaged,
         TooNew, // made by a newer version of the application
+        Locked, // encrypted, and the key given (if any) is not its own
     };
 
     BackupError(Reason reason, const std::string& message)
@@ -58,7 +65,8 @@ struct DailyBackup
 
 // Before today's backup `filePath` is replaced: when it holds more patients than `db` (that of
 // another computer, on a USB stick chosen on a new one), renames it with its time,
-// "Sauvegarde 2026-12-11 09-12.notamed", so that it is kept. Throws BackupError.
+// "Sauvegarde 2026-12-11 09-12.notamed", so that it is kept. So is one encrypted with another
+// key: what it holds cannot be known. Throws BackupError.
 void keepFullerBackup(Database& db, const QString& filePath);
 
 // The daily backups in `folder`, newest first. Files with any other name are left out.
@@ -84,16 +92,28 @@ struct BackupInfo
     int consultations = 0;
 };
 
-// Reads the backup in `filePath` without changing it. Throws BackupError, for the same
-// reasons restoreBackup() would refuse it: not a backup, damaged, or made by a newer
-// version.
-[[nodiscard]] BackupInfo inspectBackup(const QString& filePath);
+// The lock of an encrypted backup, to get its key with the password or the recovery code; nothing
+// when the file is anything else.
+[[nodiscard]] std::optional<KeyLock> backupLock(const QString& filePath);
+
+// Reads the backup in `filePath` without changing it, with `key` if it is encrypted. Throws
+// BackupError, for the same reasons restoreBackup() would refuse it: not a backup, damaged, made
+// by a newer version, or locked.
+[[nodiscard]] BackupInfo inspectBackup(const QString& filePath,
+                                       const std::optional<EncryptionKey>& key = {});
 
 // Replaces everything in `db` with the backup in `backupFile`, and puts its images that are
 // missing back into `imagesDir`. The backup is checked, brought up to date (if an older
 // version of the application made it) and cleaned in a working copy in `workDir`, then
 // loaded in one step: on any failure, `db` stays as it was. Throws BackupError.
+//
+// `key` opens an encrypted backup; without one, the key of `db` is tried. `db` stays encrypted, or
+// plain, as it was, whatever the backup is.
 void restoreBackup(Database& db, const QString& backupFile, const QString& imagesDir,
-                   const QString& workDir);
+                   const QString& workDir, const std::optional<EncryptionKey>& key = {});
+
+// Encrypts a backup made before encryption was turned on, in place. One already encrypted is left
+// as it is. On any failure the backup stays as it was. Throws BackupError.
+void encryptBackup(const QString& filePath, const Encryption& encryption);
 
 } // namespace notamed::data

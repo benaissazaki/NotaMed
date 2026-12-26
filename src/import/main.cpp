@@ -87,6 +87,11 @@ int main(int argc, char* argv[])
             return 2;
         }
 
+        if (exists && data::Database::isEncrypted(dbPath)) {
+            err << "This database is protected by a password (or damaged): nothing can be "
+                   "imported into it.\n";
+            return 2;
+        }
         // Before anything is written, not even the safety copy.
         const int existing = exists ? data::Database(dbPath).state().patients : 0;
         if (existing > 0 && !parser.isSet(QStringLiteral("add-to-existing"))) {

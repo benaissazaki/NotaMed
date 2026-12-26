@@ -1,6 +1,7 @@
 #include "BackupManager.h"
 
 #include "data/Backups.h"
+#include "data/Database.h"
 
 #include <QDir>
 #include <QFile>
@@ -25,10 +26,18 @@ QString refusal(const data::BackupError& e)
     case data::BackupError::Reason::TooNew:
         return BackupManager::tr("This backup comes from a newer version of NotaMed. Update "
                                  "NotaMed to restore it.");
+    case data::BackupError::Reason::Locked:
+        return BackupManager::tr("This backup is protected by a password.");
     case data::BackupError::Reason::CannotWrite:
         break;
     }
     return BackupManager::tr("The backup could not be restored. Your data was not changed.");
+}
+
+// Backups made here are read with the key of the database.
+std::optional<data::EncryptionKey> keyOf(const data::Database& db)
+{
+    return db.encryption() ? std::optional(db.encryption()->key) : std::nullopt;
 }
 
 QVariantMap result(bool ok, const QString& text)
@@ -130,7 +139,7 @@ void BackupManager::backUpIfDue()
 QVariantMap BackupManager::preview(const QUrl& file) const
 {
     try {
-        const data::BackupInfo info = data::inspectBackup(file.toLocalFile());
+        const data::BackupInfo info = data::inspectBackup(file.toLocalFile(), keyOf(m_db));
         return result(
             true, tr("Backup of %1 at %2: %3, %4.")
                           .arg(info.createdAt.toString(QStringLiteral("dd/MM/yyyy")),
@@ -170,7 +179,8 @@ QVariantMap BackupManager::restore(const QUrl& file)
 {
     const QString path = file.toLocalFile();
     try {
-        const data::BackupInfo info = data::inspectBackup(path); // refused before any copy
+        const data::BackupInfo info =
+            data::inspectBackup(path, keyOf(m_db)); // refused before any copy
         const QString copy = backUpBeforeRestore(m_clock());
         if (copy.isEmpty()) {
             return result(false, tr("The current data could not be copied first, so nothing "

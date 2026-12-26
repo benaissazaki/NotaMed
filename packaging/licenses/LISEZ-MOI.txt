@@ -22,6 +22,12 @@ Qt 6.10.3 - https://www.qt.io
 SQLite - https://www.sqlite.org
     Domaine public.
 
+SQLite3 Multiple Ciphers - https://github.com/utelle/SQLite3MultipleCiphers
+    Licence MIT : voir SQLite3MultipleCiphers\LICENSE.txt
+
+Monocypher - https://monocypher.org
+    Licence BSD à 2 clauses : voir Monocypher\LICENCE.txt
+
 SQLiteCpp - https://github.com/SRombauts/SQLiteCpp
     Licence MIT : voir SQLiteCpp\LICENSE.txt
 

@@ -2,6 +2,8 @@
 qt_add_library(notamed_data STATIC
     Database.h
     Database.cpp
+    Encryption.h
+    Encryption.cpp
     Migrator.h
     Migrator.cpp
     SqlConversions.h
@@ -42,4 +44,5 @@ qt_add_resources(notamed_data "migrations"
 
 target_include_directories(notamed_data PUBLIC "${PROJECT_SOURCE_DIR}/src")
 target_link_libraries(notamed_data PUBLIC notamed_core Qt6::Core SQLiteCpp)
+target_link_libraries(notamed_data PRIVATE monocypher SQLite::SQLite3)
 notamed_enable_warnings(notamed_data)

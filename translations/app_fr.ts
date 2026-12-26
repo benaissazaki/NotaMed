@@ -886,17 +886,17 @@
         <translation>Violet</translation>
     </message>
     <message>
-        <location filename="../src/NotaMed/App/pages/PrintColorField.qml" line="44"/>
+        <location filename="../src/NotaMed/App/pages/PrintColorField.qml" line="50"/>
         <source>Another color</source>
         <translation>Autre couleur</translation>
     </message>
     <message>
-        <location filename="../src/NotaMed/App/pages/PrintColorField.qml" line="51"/>
+        <location filename="../src/NotaMed/App/pages/PrintColorField.qml" line="57"/>
         <source>Another color…</source>
         <translation>Autre couleur…</translation>
     </message>
     <message>
-        <location filename="../src/NotaMed/App/pages/PrintColorField.qml" line="57"/>
+        <location filename="../src/NotaMed/App/pages/PrintColorField.qml" line="64"/>
         <source>Choose the color</source>
         <translation>Choisir la couleur</translation>
     </message>
@@ -1231,62 +1231,67 @@
 <context>
     <name>notamed::app::BackupManager</name>
     <message>
-        <location filename="../src/NotaMed/App/controllers/BackupManager.cpp" line="22"/>
+        <location filename="../src/NotaMed/App/controllers/BackupManager.cpp" line="23"/>
         <source>This file is not a NotaMed backup.</source>
         <translation>Ce fichier n’est pas une sauvegarde NotaMed.</translation>
     </message>
     <message>
-        <location filename="../src/NotaMed/App/controllers/BackupManager.cpp" line="24"/>
+        <location filename="../src/NotaMed/App/controllers/BackupManager.cpp" line="25"/>
         <source>This backup is damaged: it cannot be restored.</source>
         <translation>Cette sauvegarde est endommagée&#xa0;: elle ne peut pas être restaurée.</translation>
     </message>
     <message>
-        <location filename="../src/NotaMed/App/controllers/BackupManager.cpp" line="26"/>
+        <location filename="../src/NotaMed/App/controllers/BackupManager.cpp" line="27"/>
         <source>This backup comes from a newer version of NotaMed. Update NotaMed to restore it.</source>
         <translation>Cette sauvegarde vient d’une version plus récente de NotaMed. Mettez NotaMed à jour pour la restaurer.</translation>
     </message>
     <message>
-        <location filename="../src/NotaMed/App/controllers/BackupManager.cpp" line="31"/>
+        <location filename="../src/NotaMed/App/controllers/BackupManager.cpp" line="30"/>
+        <source>This backup is protected by a password.</source>
+        <translation>Cette sauvegarde est protégée par un mot de passe.</translation>
+    </message>
+    <message>
+        <location filename="../src/NotaMed/App/controllers/BackupManager.cpp" line="34"/>
         <source>The backup could not be restored. Your data was not changed.</source>
         <translation>La sauvegarde n’a pas pu être restaurée. Vos données n’ont pas changé.</translation>
     </message>
     <message>
-        <location filename="../src/NotaMed/App/controllers/BackupManager.cpp" line="59"/>
+        <location filename="../src/NotaMed/App/controllers/BackupManager.cpp" line="68"/>
         <source>No backup yet.</source>
         <translation>Aucune sauvegarde pour l’instant.</translation>
     </message>
     <message>
-        <location filename="../src/NotaMed/App/controllers/BackupManager.cpp" line="63"/>
+        <location filename="../src/NotaMed/App/controllers/BackupManager.cpp" line="72"/>
         <source>Last backup: today at %1.</source>
         <translation>Dernière sauvegarde&#xa0;: aujourd’hui à %1.</translation>
     </message>
     <message>
-        <location filename="../src/NotaMed/App/controllers/BackupManager.cpp" line="65"/>
+        <location filename="../src/NotaMed/App/controllers/BackupManager.cpp" line="74"/>
         <source>Last backup: %1 at %2.</source>
         <translation>Dernière sauvegarde&#xa0;: le %1 à %2.</translation>
     </message>
     <message>
-        <location filename="../src/NotaMed/App/controllers/BackupManager.cpp" line="82"/>
+        <location filename="../src/NotaMed/App/controllers/BackupManager.cpp" line="91"/>
         <source>No backup in the folder %1 since %2.</source>
         <translation>Aucune sauvegarde dans le dossier %1 depuis le %2.</translation>
     </message>
     <message>
-        <location filename="../src/NotaMed/App/controllers/BackupManager.cpp" line="109"/>
+        <location filename="../src/NotaMed/App/controllers/BackupManager.cpp" line="118"/>
         <source>The folder %1 cannot be reached: today&apos;s backup was kept on this computer, in %2.</source>
         <translation>Le dossier %1 est introuvable&#xa0;: la sauvegarde du jour a été gardée sur cet ordinateur, dans %2.</translation>
     </message>
     <message>
-        <location filename="../src/NotaMed/App/controllers/BackupManager.cpp" line="113"/>
+        <location filename="../src/NotaMed/App/controllers/BackupManager.cpp" line="122"/>
         <source>The backup could not be written.</source>
         <translation>La sauvegarde n’a pas pu être enregistrée.</translation>
     </message>
     <message>
-        <location filename="../src/NotaMed/App/controllers/BackupManager.cpp" line="135"/>
+        <location filename="../src/NotaMed/App/controllers/BackupManager.cpp" line="144"/>
         <source>Backup of %1 at %2: %3, %4.</source>
         <translation>Sauvegarde du %1 à %2&#xa0;: %3, %4.</translation>
     </message>
     <message numerus="yes">
-        <location filename="../src/NotaMed/App/controllers/BackupManager.cpp" line="138"/>
+        <location filename="../src/NotaMed/App/controllers/BackupManager.cpp" line="147"/>
         <source>%Ln patient(s)</source>
         <translation>
             <numerusform>%Ln patient</numerusform>
@@ -1294,7 +1299,7 @@
         </translation>
     </message>
     <message numerus="yes">
-        <location filename="../src/NotaMed/App/controllers/BackupManager.cpp" line="139"/>
+        <location filename="../src/NotaMed/App/controllers/BackupManager.cpp" line="148"/>
         <source>%Ln consultation(s)</source>
         <translation>
             <numerusform>%Ln consultation</numerusform>
@@ -1302,17 +1307,17 @@
         </translation>
     </message>
     <message>
-        <location filename="../src/NotaMed/App/controllers/BackupManager.cpp" line="141"/>
+        <location filename="../src/NotaMed/App/controllers/BackupManager.cpp" line="150"/>
         <source>The current data will be replaced. A copy of it is kept first, in the backup folder.</source>
         <translation>Les données actuelles seront remplacées. Une copie en est gardée d’abord, dans le dossier des sauvegardes.</translation>
     </message>
     <message>
-        <location filename="../src/NotaMed/App/controllers/BackupManager.cpp" line="176"/>
+        <location filename="../src/NotaMed/App/controllers/BackupManager.cpp" line="186"/>
         <source>The current data could not be copied first, so nothing was restored.</source>
         <translation>Les données actuelles n’ont pas pu être copiées d’abord, donc rien n’a été restauré.</translation>
     </message>
     <message>
-        <location filename="../src/NotaMed/App/controllers/BackupManager.cpp" line="182"/>
+        <location filename="../src/NotaMed/App/controllers/BackupManager.cpp" line="192"/>
         <source>The backup of %1 at %2 was restored. The data from before is in « %3 ».</source>
         <translation>La sauvegarde du %1 à %2 a été restaurée. Les données d’avant sont dans «&#xa0;%3&#xa0;».</translation>
     </message>
