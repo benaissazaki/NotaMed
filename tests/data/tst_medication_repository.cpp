@@ -1,6 +1,8 @@
 #include "data/Database.h"
 #include "data/Migrator.h"
+#include "data/repositories/ConsultationRepository.h"
 #include "data/repositories/MedicationRepository.h"
+#include "data/repositories/PatientRepository.h"
 
 #include <QTest>
 
@@ -63,6 +65,58 @@ private slots:
     {
         m_repo.reset();
         m_db.reset();
+    }
+
+    void takesTheOfficialListOutAndPutsItBack()
+    {
+        data::Database db(data::Database::inMemory());
+        data::Migrator(db.connection()).migrate(data::Migrator::loadFromDirectory());
+        data::MedicationRepository repo(db.connection());
+        const auto all = static_cast<int>(repo.list().size());
+        const QString prescribed = QStringLiteral("Doliprane 1000 mg comprimé");
+
+        repo.create(medication(QStringLiteral("Tisane")));
+        Medication renamed = *repo.findByName(QStringLiteral("Zytrex 10 mg comprimé pelliculé"));
+        renamed.name = QStringLiteral("Zytrex");
+        repo.update(renamed);
+        core::Patient patient;
+        patient.lastName = QStringLiteral("Benali");
+        patient.firstName = QStringLiteral("Fatima");
+        const QDate day(2026, 12, 26);
+        patient.insertionDate = day;
+        core::Consultation consultation;
+        consultation.patientId = data::PatientRepository(db.connection()).create(patient, day).id;
+        consultation.date = day;
+        core::ConsultationLine line;
+        line.medicationName = prescribed;
+        line.quantity = QStringLiteral("1");
+        consultation.lines = {line};
+        data::ConsultationRepository consultations(db.connection());
+        consultations.create(consultation, day);
+
+        data::OfficialMedications official = repo.official();
+        QCOMPARE(official.unused, all - 2);
+        QCOMPARE(official.prescribed, 1);
+        QVERIFY(!official.removed);
+
+        QCOMPARE(repo.removeOfficial(), all - 2);
+        QCOMPARE(names(repo.list()), (QStringList{prescribed, "Tisane", "Zytrex"}));
+        official = repo.official();
+        QCOMPARE(official.unused, 0);
+        QCOMPARE(official.prescribed, 1);
+        QVERIFY(official.removed);
+        // An update does not bring it back.
+        data::Migrator(db.connection()).migrate(data::Migrator::loadFromDirectory());
+        QCOMPARE(repo.list().size(), std::size_t(3));
+
+        // One typed meanwhile is not doubled.
+        repo.create(medication(QStringLiteral("amlor 5 mg GELULE")));
+        QCOMPARE(repo.restoreOfficial(), all - 3);
+        QCOMPARE(repo.list().size(), std::size_t(all + 1));
+        QVERIFY(!repo.official().removed);
+        QCOMPARE(repo.list(QStringLiteral("amlor 5")).size(), std::size_t(1));
+        QVERIFY(repo.findByName(QStringLiteral("Zytrex")));
+        QCOMPARE(repo.restoreOfficial(), 0);
     }
 
     void startsWithTheOfficialMedications()

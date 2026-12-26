@@ -16,6 +16,7 @@ qt_add_qml_module(notamed_appmodule
         pages/MedicationField.qml
         pages/MedicationDialog.qml
         pages/MedicationsPage.qml
+        pages/OfficialMedicationsCard.qml
         pages/OnboardingPage.qml
         pages/PatientConsultations.qml
         pages/PatientDetail.qml
@@ -54,6 +55,8 @@ qt_add_qml_module(notamed_appmodule
         models/PatientListModel.cpp
         controllers/MedicationFormController.h
         controllers/MedicationFormController.cpp
+        controllers/OfficialMedicationsController.h
+        controllers/OfficialMedicationsController.cpp
         models/MedicationListModel.h
         models/MedicationListModel.cpp
         controllers/ConsultationFormController.h

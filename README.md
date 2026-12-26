@@ -17,7 +17,8 @@ The interface is in French.
   file.
 - **Medicines.** The list starts with the 5,400 medicines of Algeria's official nomenclature
   (see [The medicine list](#the-medicine-list)). The doctor can add their own, rename or remove
-  any of them. Typing a few letters, or a dose such as `5mg`, finds the right one.
+  any of them, or take the whole official list out and put it back (Réglages › Ordonnances).
+  Typing a few letters, or a dose such as `5mg`, finds the right one.
 - **Prescriptions.** Printed on A5 (half a page) or A4, under the doctor's name, speciality,
   address and logo, in black or the colour of their choice.
 - **Renewing.** One click starts a new consultation with the medicines of the patient's latest
@@ -126,7 +127,9 @@ the abbreviations of the forms and puts the doses in a uniform shape:
 
 The script needs Python 3 and `openpyxl`. For a newer list, make a new migration with only the
 medicines that are not in the earlier ones, never an edit of this one: a medicine that a doctor
-has renamed or removed is not touched by a migration that holds only what is new.
+has renamed or removed is not touched by a migration that holds only what is new. It must add
+nothing where the official list was taken out (`MedicationRepository::official()`), and its
+medicines must be known there as official too.
 
 ## Releasing a version
 

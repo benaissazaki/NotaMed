@@ -239,4 +239,8 @@ ColumnLayout {
             }
         }
     }
+
+    OfficialMedicationsCard {
+        Layout.fillWidth: true
+    }
 }

@@ -17,6 +17,16 @@ namespace notamed::data {
 
 using InvalidMedicationError = ValidationError<core::MedicationProblem>;
 
+// The medications of the official list (migration 0007) in the database. One that the doctor has
+// renamed is theirs: not counted.
+struct OfficialMedications
+{
+    int unused = 0;     // never given at a consultation
+    int prescribed = 0; // the others: consultations need them
+    // Whether the list was taken out: most of it is missing, not just a few deleted by hand.
+    bool removed = false;
+};
+
 // Stores medications. Errors are DataError (InvalidMedicationError when validation fails
 // or the name is taken, NotFoundError for an unknown id).
 class MedicationRepository
@@ -39,6 +49,12 @@ public:
     core::Medication update(const core::Medication& input);
     // Refused (InUse) once a consultation gives the medication.
     void remove(const QUuid& id);
+
+    [[nodiscard]] OfficialMedications official() const;
+    // Removes the unused ones. Returns how many.
+    int removeOfficial();
+    // Adds those that are missing, except the names already in the list. Returns how many.
+    int restoreOfficial();
 
 private:
     // Normalizes and validates `input`, including that no other medication has its name.
