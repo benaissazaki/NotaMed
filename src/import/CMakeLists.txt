@@ -5,6 +5,8 @@ qt_add_library(notamed_import_lib STATIC
     Csv.cpp
     Importer.h
     Importer.cpp
+    HiddenInput.h
+    HiddenInput.cpp
 )
 target_include_directories(notamed_import_lib PUBLIC "${PROJECT_SOURCE_DIR}/src")
 target_link_libraries(notamed_import_lib PUBLIC notamed_data)

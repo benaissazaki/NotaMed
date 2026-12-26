@@ -25,6 +25,7 @@ qt_add_qml_module(notamed_components
         ModalPopup.qml
         NavButton.qml
         NumberField.qml
+        PasswordField.qml
         SearchField.qml
         SegmentedControl.qml
         StatCard.qml

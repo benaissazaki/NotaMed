@@ -24,6 +24,9 @@ The interface is in French.
   prescription.
 - **Backups.** A copy of all the data is saved every day in a folder the doctor chooses, such as
   a USB stick, and can be restored from Réglages.
+- **Password** (optional). Encrypts the data and the backups, from Réglages › Sécurité: NotaMed
+  asks for it each time it opens. A recovery code, printed when it is turned on, opens them if
+  the password is forgotten. Without either, nobody can.
 - **Shortcuts** for the usual actions: `Ctrl+N` new, `Ctrl+F` search, `Ctrl+S` save,
   `Ctrl+P` print, `Ctrl+Tab` change tab.
 
@@ -93,7 +96,9 @@ Close NotaMed first, then run it from a terminal:
 Without `--commit` nothing is written: it imports into a copy and reports what it would do.
 With it, the database is first saved as `notamed.sqlite.before-import`. `--db FILE` picks
 another database. It refuses to run while NotaMed is open, and when the database already has
-patients (running it twice would duplicate them) unless `--add-to-existing` is given.
+patients (running it twice would duplicate them) unless `--add-to-existing` is given. When the
+data is protected by a password, it asks for it (or for the recovery code), and the copies it
+makes are encrypted too.
 
 A row that cannot be stored (bad date, missing name, unknown or repeated `ref`) is reported
 with its row number and reason, never the patient's data, and skipped; the exit code is then 1.

@@ -6,6 +6,7 @@
 #include <QDate>
 #include <QDateTime>
 #include <QString>
+#include <QStringList>
 
 #include <optional>
 #include <vector>
@@ -96,6 +97,10 @@ struct BackupInfo
 // when the file is anything else.
 [[nodiscard]] std::optional<KeyLock> backupLock(const QString& filePath);
 
+// The lock of the newest encrypted daily backup in `folders`: that of the database, when the
+// database's own key file is lost.
+[[nodiscard]] std::optional<KeyLock> latestLock(const QStringList& folders);
+
 // Reads the backup in `filePath` without changing it, with `key` if it is encrypted. Throws
 // BackupError, for the same reasons restoreBackup() would refuse it: not a backup, damaged, made
 // by a newer version, or locked.
@@ -111,6 +116,9 @@ struct BackupInfo
 // plain, as it was, whatever the backup is.
 void restoreBackup(Database& db, const QString& backupFile, const QString& imagesDir,
                    const QString& workDir, const std::optional<EncryptionKey>& key = {});
+
+// The NotaMed backups in `folder`, whatever their names, that anyone can read.
+[[nodiscard]] QStringList plainBackups(const QString& folder);
 
 // Encrypts a backup made before encryption was turned on, in place. One already encrypted is left
 // as it is. On any failure the backup stays as it was. Throws BackupError.

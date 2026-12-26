@@ -417,6 +417,25 @@ std::optional<KeyLock> backupLock(const QString& filePath)
     }
 }
 
+std::optional<KeyLock> latestLock(const QStringList& folders)
+{
+    std::optional<KeyLock> latest;
+    QDate latestDay;
+    for (const QString& folder : folders) {
+        for (const DailyBackup& backup : dailyBackups(folder)) { // newest first
+            if (latestDay.isValid() && backup.day <= latestDay) {
+                break;
+            }
+            if (auto lock = backupLock(backup.path)) {
+                latest = std::move(lock);
+                latestDay = backup.day;
+                break;
+            }
+        }
+    }
+    return latest;
+}
+
 BackupInfo inspectBackup(const QString& filePath, const std::optional<EncryptionKey>& key)
 {
     if (!QFileInfo(filePath).isFile()) {
@@ -459,6 +478,26 @@ void restoreBackup(Database& db, const QString& backupFile, const QString& image
         throw;
     }
     removeWork();
+}
+
+QStringList plainBackups(const QString& folder)
+{
+    QStringList backups;
+    for (const QFileInfo& file :
+         QDir(folder).entryInfoList({QStringLiteral("*.notamed")}, QDir::Files)) {
+        if (file.size() == 0 || isEncryptedFile(file.filePath())) {
+            continue; // encrypted, or not a database
+        }
+        try {
+            SQLite::Database db(file.filePath().toStdString(), SQLite::OPEN_READONLY);
+            if (isNotaMedBackup(db)) {
+                backups << file.filePath();
+            }
+        } catch (const SQLite::Exception&) { // cannot be opened: not one to encrypt
+            continue;
+        }
+    }
+    return backups;
 }
 
 void encryptBackup(const QString& filePath, const Encryption& encryption)

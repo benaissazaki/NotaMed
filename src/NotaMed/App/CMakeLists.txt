@@ -6,6 +6,7 @@ qt_add_qml_module(notamed_appmodule
     QML_FILES
         Main.qml
         StartupError.qml
+        UnlockWindow.qml
         SupportReportPanel.qml
         pages/AppShell.qml
         pages/BackupFolderField.qml
@@ -25,6 +26,9 @@ qt_add_qml_module(notamed_appmodule
         pages/SettingsPage.qml
         pages/SettingsBackupsTab.qml
         pages/SettingsPrescriptionsTab.qml
+        pages/SettingsSecurityTab.qml
+        pages/TurnOnEncryptionDialog.qml
+        pages/PasswordDialog.qml
         pages/SettingsSupportTab.qml
         pages/Sidebar.qml
         pages/WelcomePage.qml
@@ -39,10 +43,11 @@ qt_add_qml_module(notamed_appmodule
         controllers/BackupManager.cpp
         controllers/BackupSettings.h
         controllers/BackupSettings.cpp
+        controllers/EncryptionController.h
+        controllers/EncryptionController.cpp
         controllers/FormDates.h
         controllers/LanguageManager.h
         controllers/LanguageManager.cpp
-        controllers/PreviewFiles.h
         controllers/PatientFormController.h
         controllers/PatientFormController.cpp
         models/PatientListModel.h
@@ -59,6 +64,9 @@ qt_add_qml_module(notamed_appmodule
         controllers/PrescriptionPrinter.cpp
         controllers/SupportReport.h
         controllers/SupportReport.cpp
+        controllers/PasswordRules.h
+        controllers/Unlocker.h
+        controllers/Unlocker.cpp
         models/ConsultationLinesModel.h
         models/ConsultationLinesModel.cpp
         models/ConsultationListModel.h

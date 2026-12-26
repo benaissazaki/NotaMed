@@ -75,6 +75,8 @@ private:
     [[nodiscard]] std::optional<EncryptionKey> key() const;
     // Sets up the connection for the application.
     void configure();
+    // Opens the file again after it was closed to be replaced. Ends the program if it cannot.
+    void reopen(const std::optional<EncryptionKey>& key);
     // Replaces the file with a copy encrypted with `key`, or plain.
     void convert(const std::optional<EncryptionKey>& key);
 

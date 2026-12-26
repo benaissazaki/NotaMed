@@ -212,6 +212,14 @@ std::optional<EncryptionKey> KeyLock::unlockWithCode(const QString& code) const
     return open(m_recovery, secretOfCode(code));
 }
 
+std::optional<EncryptionKey> KeyLock::unlockWithEither(const QString& secret) const
+{
+    if (auto key = unlock(secret)) {
+        return key;
+    }
+    return secretOfCode(secret).size() == kCodeLength ? unlockWithCode(secret) : std::nullopt;
+}
+
 KeyLock KeyLock::withPassword(const EncryptionKey& key, const QString& password) const
 {
     if (password.isEmpty() || !isFor(key)) {

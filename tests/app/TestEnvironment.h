@@ -21,7 +21,8 @@ struct TestEnvironment
     std::unique_ptr<notamed::data::Database> db;
     std::unique_ptr<notamed::app::AppServices> services;
 
-    TestEnvironment()
+    // `onDisk`: in a file of filesDir, as the application's (encryption needs one).
+    explicit TestEnvironment(bool onDisk = false)
     {
         QCoreApplication::setOrganizationName(QStringLiteral("notamed-tests"));
         QCoreApplication::setApplicationName(QStringLiteral("notamed-tests"));
@@ -32,7 +33,9 @@ struct TestEnvironment
         }
         QSettings().setValue(QStringLiteral("backup/folder"), backupDir.path());
 
-        db = std::make_unique<notamed::data::Database>(notamed::data::Database::inMemory());
+        db = std::make_unique<notamed::data::Database>(
+            onDisk ? filesDir.filePath(QStringLiteral("notamed.sqlite"))
+                   : notamed::data::Database::inMemory());
         notamed::data::Migrator(db->connection())
             .migrate(notamed::data::Migrator::loadFromDirectory());
         // Without the official medications, so that each test knows the list it has.

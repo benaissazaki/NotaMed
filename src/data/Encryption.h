@@ -68,6 +68,9 @@ public:
     // matter, nor O for 0 and I or L for 1.
     [[nodiscard]] std::optional<EncryptionKey> unlockWithCode(const QString& code) const;
 
+    // With either, where one field takes both.
+    [[nodiscard]] std::optional<EncryptionKey> unlockWithEither(const QString& secret) const;
+
     // The same lock and recovery code, with another password. `key` must be the one locked.
     [[nodiscard]] KeyLock withPassword(const EncryptionKey& key, const QString& password) const;
 

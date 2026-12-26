@@ -25,7 +25,8 @@ class PrescriptionPrinter : public QObject
     // Setting it prepares the prescription and its preview.
     Q_PROPERTY(QString consultationId READ consultationId WRITE setConsultationId NOTIFY
                    consultationIdChanged FINAL)
-    // The pages, as images to show; empty when the consultation cannot be read.
+    // The pages, as images to show (data: URLs, never files: they name the patient); empty when the
+    // consultation cannot be read.
     Q_PROPERTY(QList<QUrl> pages READ pages NOTIFY pagesChanged FINAL)
     // The page print() prints, from 1; past the last one once all are printed. One page at a
     // time, so that the sheet can be turned over in between: even pages are backs.
@@ -43,11 +44,6 @@ class PrescriptionPrinter : public QObject
 
 public:
     explicit PrescriptionPrinter(QObject* parent = nullptr);
-    ~PrescriptionPrinter() override;
-    PrescriptionPrinter(const PrescriptionPrinter&) = delete;
-    PrescriptionPrinter& operator=(const PrescriptionPrinter&) = delete;
-    PrescriptionPrinter(PrescriptionPrinter&&) = delete;
-    PrescriptionPrinter& operator=(PrescriptionPrinter&&) = delete;
 
     [[nodiscard]] QString consultationId() const { return m_consultationId; }
     void setConsultationId(const QString& id);
@@ -81,7 +77,6 @@ signals:
 private:
     void findPrinters();
     void preparePreview();
-    void removePreviewFiles();
     void setNextPage(int page);
     void setError(const QString& error);
 

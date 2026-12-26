@@ -34,12 +34,6 @@ QString refusal(const data::BackupError& e)
     return BackupManager::tr("The backup could not be restored. Your data was not changed.");
 }
 
-// Backups made here are read with the key of the database.
-std::optional<data::EncryptionKey> keyOf(const data::Database& db)
-{
-    return db.encryption() ? std::optional(db.encryption()->key) : std::nullopt;
-}
-
 QVariantMap result(bool ok, const QString& text)
 {
     return {{QStringLiteral("ok"), ok}, {QStringLiteral("text"), text}};
@@ -139,7 +133,8 @@ void BackupManager::backUpIfDue()
 QVariantMap BackupManager::preview(const QUrl& file) const
 {
     try {
-        const data::BackupInfo info = data::inspectBackup(file.toLocalFile(), keyOf(m_db));
+        const data::BackupInfo info =
+            data::inspectBackup(file.toLocalFile(), keyOf(file.toLocalFile()));
         return result(
             true, tr("Backup of %1 at %2: %3, %4.")
                           .arg(info.createdAt.toString(QStringLiteral("dd/MM/yyyy")),
@@ -150,9 +145,30 @@ QVariantMap BackupManager::preview(const QUrl& file) const
                       tr("The current data will be replaced. A copy of it is kept first, in the "
                          "backup folder."));
     } catch (const data::BackupError& e) {
+        if (e.reason() == data::BackupError::Reason::Locked) {
+            QVariantMap locked = result(false, refusal(e));
+            locked.insert(QStringLiteral("locked"), true);
+            return locked;
+        }
         qWarning("Cannot restore the chosen file: %s", e.what());
         return result(false, refusal(e));
     }
+}
+
+bool BackupManager::unlock(const QUrl& file, const QString& secret)
+{
+    const auto lock = data::backupLock(file.toLocalFile());
+    m_restoreKey = lock ? lock->unlockWithEither(secret) : std::nullopt;
+    return m_restoreKey.has_value();
+}
+
+std::optional<data::EncryptionKey> BackupManager::keyOf(const QString& path) const
+{
+    const auto lock = data::backupLock(path);
+    if (lock && m_db.encryption() && lock->isFor(m_db.encryption()->key)) {
+        return m_db.encryption()->key;
+    }
+    return lock && m_restoreKey && lock->isFor(*m_restoreKey) ? m_restoreKey : std::nullopt;
 }
 
 QString BackupManager::backUpBeforeRestore(const QDateTime& now)
@@ -178,16 +194,17 @@ QString BackupManager::backUpBeforeRestore(const QDateTime& now)
 QVariantMap BackupManager::restore(const QUrl& file)
 {
     const QString path = file.toLocalFile();
+    const std::optional<data::EncryptionKey> key = keyOf(path);
     try {
-        const data::BackupInfo info =
-            data::inspectBackup(path, keyOf(m_db)); // refused before any copy
+        const data::BackupInfo info = data::inspectBackup(path, key); // refused before any copy
         const QString copy = backUpBeforeRestore(m_clock());
         if (copy.isEmpty()) {
             return result(false, tr("The current data could not be copied first, so nothing "
                                     "was restored."));
         }
         QDir().mkpath(m_fallbackFolder); // where the backup is prepared
-        data::restoreBackup(m_db, path, m_imagesDirectory, m_fallbackFolder);
+        data::restoreBackup(m_db, path, m_imagesDirectory, m_fallbackFolder, key);
+        m_restoreKey.reset();
         emit restored();
         return result(true, tr("The backup of %1 at %2 was restored. The data from before is "
                                "in « %3 ».")

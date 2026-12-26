@@ -1,10 +1,14 @@
 #include "AppServices.h"
+#include "BackupSettings.h"
 #include "LogFile.h"
 #include "SingleInstance.h"
+#include "Unlocker.h"
+#include "data/Backups.h"
 #include "data/Database.h"
 #include "data/FileStore.h"
 #include "data/Migrator.h"
 
+#include <QEventLoop>
 #include <QGuiApplication>
 #include <QIcon>
 #include <QQmlApplicationEngine>
@@ -15,6 +19,8 @@
 
 #include <exception>
 #include <memory>
+#include <optional>
+#include <stdexcept>
 
 #ifdef Q_OS_WIN
 #include <qt_windows.h>
@@ -51,6 +57,36 @@ int showStartupError(const notamed::app::SingleInstance& instance, const std::ex
         QGuiApplication::exec();
     }
     return 1;
+}
+
+// Asks for the password of the encrypted database, until it is given or the window is closed.
+std::optional<notamed::data::Encryption> askPassword(const notamed::app::SingleInstance& instance,
+                                                     const notamed::data::KeyLock& lock,
+                                                     const QString& keyFile)
+{
+    notamed::app::Unlocker unlocker(lock, keyFile);
+    QQmlApplicationEngine engine;
+    engine.setInitialProperties({{QStringLiteral("unlocker"), QVariant::fromValue(&unlocker)}});
+    engine.loadFromModule("NotaMed.App", "UnlockWindow");
+    auto* window = qobject_cast<QQuickWindow*>(engine.rootObjects().value(0));
+    if (window == nullptr) {
+        throw std::runtime_error("Cannot ask for the password");
+    }
+    showWhenStartedAgain(instance, window);
+    // Its own loop: closing this window must not quit the application before it starts.
+    QGuiApplication::setQuitOnLastWindowClosed(false);
+    QEventLoop loop;
+    QObject::connect(&unlocker, &notamed::app::Unlocker::unlocked, &loop, &QEventLoop::quit);
+    QObject::connect(window, &QWindow::visibleChanged, &loop, [&loop](bool visible) {
+        if (!visible) {
+            loop.quit();
+        }
+    });
+    QObject::connect(qApp, &QCoreApplication::aboutToQuit, &loop, &QEventLoop::quit);
+    loop.exec();
+    window->hide();
+    QGuiApplication::setQuitOnLastWindowClosed(true);
+    return unlocker.encryption();
 }
 
 } // namespace
@@ -94,8 +130,32 @@ int main(int argc, char* argv[])
 
     std::unique_ptr<notamed::data::Database> database;
     try {
-        database =
-            std::make_unique<notamed::data::Database>(notamed::data::Database::defaultFilePath());
+        using notamed::data::Database;
+        const QString path = Database::defaultFilePath();
+        if (Database::isEncrypted(path)) {
+            const QString keyFile = Database::keyFilePath(path);
+            auto lock = notamed::data::KeyLock::load(keyFile);
+            const bool keyFileLost = !lock;
+            if (keyFileLost) { // the backups have it too
+                lock = notamed::data::latestLock(
+                    {notamed::app::BackupSettings().folder(),
+                     notamed::app::AppServices::fallbackBackupFolder(dataDirectory)});
+            }
+            if (!lock) {
+                throw std::runtime_error("The database is damaged, or its key file is missing");
+            }
+            const auto encryption = askPassword(instance, *lock, keyFile);
+            if (!encryption) {
+                return 0; // closed without the password
+            }
+            database = std::make_unique<Database>(path, *encryption);
+            if (keyFileLost) { // only now: the lock is the right one
+                qWarning("The key file was lost: written again from a backup");
+                encryption->lock.save(keyFile);
+            }
+        } else {
+            database = std::make_unique<Database>(path);
+        }
         notamed::data::Migrator(database->connection())
             .migrate(notamed::data::Migrator::loadFromDirectory());
     } catch (const std::exception& e) {

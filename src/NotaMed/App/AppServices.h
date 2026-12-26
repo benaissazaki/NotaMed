@@ -42,6 +42,12 @@ public:
     AppServices(data::Database& db, QString filesDirectory, QObject* parent = nullptr);
     ~AppServices() override;
 
+    // Where backups go when the chosen folder cannot be reached.
+    [[nodiscard]] static QString fallbackBackupFolder(const QString& filesDirectory)
+    {
+        return filesDirectory + QStringLiteral("/backups");
+    }
+
     // The instance used by QML and by C++ types created from QML.
     static void setInstance(AppServices* services);
     [[nodiscard]] static AppServices* instance();

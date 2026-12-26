@@ -1,9 +1,8 @@
 #include "PrescriptionPrinter.h"
 
 #include "AppServices.h"
-#include "PreviewFiles.h"
 
-#include <QFile>
+#include <QBuffer>
 #include <QImage>
 #include <QPrinter>
 #include <QPrinterInfo>
@@ -59,11 +58,6 @@ PrescriptionPrinter::PrescriptionPrinter(QObject* parent)
                                                                               : QPageSize::A5)
 {
     findPrinters();
-}
-
-PrescriptionPrinter::~PrescriptionPrinter()
-{
-    removePreviewFiles();
 }
 
 void PrescriptionPrinter::setConsultationId(const QString& id)
@@ -186,33 +180,23 @@ void PrescriptionPrinter::setNextPage(int page)
 
 void PrescriptionPrinter::preparePreview()
 {
-    removePreviewFiles();
+    m_pages.clear();
     setNextPage(1);
     m_data = prescriptionData(m_consultationId);
     if (m_data) {
         m_data->pageSize = m_paper;
         const QList<QImage> images =
             print::renderPages(print::prescription(*m_data), kPreviewDpi, m_data->pageSize);
-        // A new name each time, so the view never shows an older image it kept.
-        const QString stem = QUuid::createUuid().toString(QUuid::WithoutBraces);
-        for (int i = 0; i < images.size(); ++i) {
-            const QString path = previewPath(QStringLiteral("%1-%2.png").arg(stem).arg(i + 1));
-            if (path.isEmpty() || !images.at(i).save(path)) {
-                qWarning("Cannot write the prescription preview");
-                break;
-            }
-            m_pages << QUrl::fromLocalFile(path);
+        for (const QImage& image : images) {
+            QByteArray png;
+            QBuffer buffer(&png);
+            buffer.open(QIODevice::WriteOnly);
+            image.save(&buffer, "PNG");
+            m_pages << QUrl(QStringLiteral("data:image/png;base64,") +
+                            QString::fromLatin1(png.toBase64()));
         }
     }
     emit pagesChanged();
-}
-
-void PrescriptionPrinter::removePreviewFiles()
-{
-    for (const QUrl& page : std::as_const(m_pages)) {
-        QFile::remove(page.toLocalFile());
-    }
-    m_pages.clear();
 }
 
 void PrescriptionPrinter::setError(const QString& error)

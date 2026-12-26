@@ -444,6 +444,29 @@ private slots:
         QVERIFY(QFile::exists(today));
     }
 
+    // The key file is lost: the newest encrypted backup has the same lock.
+    void findsTheLockInTheBackups()
+    {
+        const QString stick = path("stick");
+        const QString computer = path("computer");
+        QVERIFY(!data::latestLock({stick, computer}));
+        data::writeBackup(*m_db, m_images, data::dailyBackupPath(stick, kNow.date()), kNow);
+        QVERIFY(!data::latestLock({stick, computer})); // plain
+        m_db->encrypt(encryption());
+        data::writeBackup(*m_db, m_images, data::dailyBackupPath(stick, kNow.date().addDays(-3)),
+                          kNow);
+        QVERIFY(data::latestLock({stick, computer}) == m_created->lock);
+        m_db->changePassword(QStringLiteral("nouveau"));
+        data::writeBackup(*m_db, m_images, data::dailyBackupPath(computer, kNow.date().addDays(-1)),
+                          kNow);
+        for (const QStringList& folders :
+             {QStringList{stick, computer}, QStringList{computer, stick}}) {
+            const auto lock = data::latestLock(folders);
+            QVERIFY(lock);
+            QVERIFY(lock->unlock(QStringLiteral("nouveau")) == m_key);
+        }
+    }
+
     // --- An existing setup
 
     // Files written by NotaMed 1.4.0 (tests/data/v1.4.0): see its README.

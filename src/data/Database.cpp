@@ -4,6 +4,7 @@
 #include <QFile>
 #include <QFileInfo>
 #include <QStandardPaths>
+#include <QThread>
 
 #include <SQLiteCpp/Statement.h>
 #include <filesystem>
@@ -99,7 +100,12 @@ void Database::encrypt(const Encryption& encryption)
     // First: an encrypted database without its key would be lost. Beside a plain one, the
     // file does nothing.
     encryption.lock.save(keyFilePath(m_filePath));
-    convert(encryption.key);
+    try {
+        convert(encryption.key);
+    } catch (...) {
+        QFile::remove(keyFilePath(m_filePath)); // the database is still plain
+        throw;
+    }
     m_encryption = encryption;
 }
 
@@ -121,6 +127,24 @@ void Database::changePassword(const QString& password)
     KeyLock lock = m_encryption->lock.withPassword(m_encryption->key, password);
     lock.save(keyFilePath(m_filePath));
     m_encryption->lock = std::move(lock);
+}
+
+void Database::reopen(const std::optional<EncryptionKey>& key)
+{
+    for (int tries = 5;; --tries) {
+        try {
+            m_db = openFile(m_filePath, openFlags(), key);
+            configure();
+            return;
+        } catch (const std::exception& e) {
+            if (tries == 0) {
+                // The data is safe in its file. Going on without it would show an empty
+                // application, and back that up.
+                qFatal("Cannot open the database again: %s", e.what());
+            }
+            QThread::msleep(300); // an antivirus may be reading the new file
+        }
+    }
 }
 
 void Database::convert(const std::optional<EncryptionKey>& newKey)
@@ -158,12 +182,10 @@ void Database::convert(const std::optional<EncryptionKey>& newKey)
                                     QFileInfo(m_filePath).filesystemFilePath());
             current = newKey;
         } catch (...) {
-            m_db = openFile(m_filePath, openFlags(), current);
-            configure();
+            reopen(current);
             throw;
         }
-        m_db = openFile(m_filePath, openFlags(), current);
-        configure();
+        reopen(current);
     } catch (const EncryptionError&) {
         removeCopy();
         throw;
